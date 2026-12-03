@@ -14188,6 +14188,114 @@ const nl: LocaleDictionary = {
     "Een gemeld bestand verwijderen wordt op dit platform niet ondersteund. Markeer het in plaats daarvan als slecht.",
   "error.reason.MEDIA_RESTORE_MATCHES_BAD_FILE":
     "Dit item is een bestand dat als slecht is gemarkeerd voor de titel. Bevestig om het te herstellen en de markering op te heffen.",
+  "error.reason.OIDC_NOT_CONFIGURED":
+    "Single sign-on is niet ingesteld op deze server.",
+  "error.reason.OIDC_SIGN_IN_UNAVAILABLE":
+    "Inloggen is uitgeschakeld op deze server, dus single sign-on is ook niet beschikbaar.",
+  "error.reason.OIDC_PUBLIC_URL_REQUIRED":
+    "Stel onder Netwerk de openbare URL in voordat je single sign-on gebruikt. Scryer maakt daarmee de redirect-URI.",
+  "error.reason.OIDC_SETTINGS_INCOMPLETE":
+    "Vul een issuer-URL, een client-ID en een knoplabel in om single sign-on in te schakelen.",
+  "error.reason.OIDC_ISSUER_URL_INVALID":
+    "De issuer-URL moet een absolute http- of https-URL zijn zonder gebruikersnaam, wachtwoord, query of fragment.",
+  "error.reason.OIDC_SETTINGS_INVALID":
+    "Een single-sign-on-instelling is te lang, of een scope, claim of groepsnaam bevat tekens die niet zijn toegestaan.",
+  "error.reason.OIDC_DISCOVERY_FAILED":
+    "Scryer kon het discovery-document of de ondertekeningssleutels van de provider niet lezen. Controleer de issuer-URL en of Scryer de provider kan bereiken.",
+  "error.reason.OIDC_STATE_INVALID":
+    "Dit inlogverzoek is verlopen, al gebruikt of in een andere browser gestart. Begin opnieuw.",
+  "error.reason.OIDC_PROVIDER_ERROR":
+    "De identiteitsprovider heeft het inloggen geweigerd of geannuleerd.",
+  "error.reason.OIDC_TOKEN_EXCHANGE_FAILED":
+    "De identiteitsprovider heeft het inloggen niet voltooid. Controleer de client-ID en het clientgeheim.",
+  "error.reason.OIDC_ID_TOKEN_INVALID":
+    "Het antwoord van de identiteitsprovider kon niet worden geverifieerd.",
+  "error.reason.OIDC_GROUP_NOT_ALLOWED":
+    "Je account zit niet in een groep die bij Scryer mag inloggen.",
+  "error.reason.OIDC_ACCOUNT_NOT_PROVISIONED":
+    "Er is geen Scryer-account aan deze login gekoppeld en nieuwe accounts worden niet automatisch aangemaakt. Vraag een beheerder om toegang.",
+  "error.reason.OIDC_ACCOUNT_DISABLED":
+    "Het Scryer-account dat aan deze login is gekoppeld, mag niet inloggen.",
+  "error.reason.OIDC_TICKET_INVALID":
+    "Deze login is verlopen of al gebruikt. Log opnieuw in.",
+  "error.reason.OIDC_IDENTITY_LINKED_ELSEWHERE":
+    "Dit account is al aan een andere Scryer-gebruiker gekoppeld.",
+  "error.reason.OIDC_ALREADY_LINKED":
+    "Je hebt al een account van deze provider gekoppeld.",
+  "error.reason.OIDC_LINK_INTENT_INVALID":
+    "Dit koppelverzoek is verlopen of al gebruikt. Begin opnieuw vanuit je profiel.",
+  "error.reason.OIDC_USERNAME_UNAVAILABLE":
+    "Scryer kon geen vrije gebruikersnaam voor je nieuwe account vinden. Vraag een beheerder om het aan te maken.",
+  "error.reason.OIDC_IDENTITY_NOT_FOUND":
+    "Dat gekoppelde account is niet gevonden. Misschien is het al ontkoppeld.",
+  "error.reason.OIDC_LAST_SIGN_IN_METHOD":
+    "Dit is je enige manier om in te loggen. Stel een wachtwoord in of koppel een ander account voordat je het ontkoppelt.",
+  "error.reason.OIDC_START_FAILED":
+    "Scryer kon het inloggen niet starten. Probeer het opnieuw.",
+  "auth.signInWithOidc": "Inloggen met {{name}}",
+  "auth.oidcRedirecting": "{{name}} openen…",
+  "auth.oidcCompleting": "Inloggen voltooien…",
+  "auth.oidcSignInFailed": "Single sign-on mislukt. Probeer het opnieuw.",
+  "settings.oidcTitle": "OpenID Connect (single sign-on)",
+  "settings.oidcHelp":
+    "Laat mensen inloggen met een OpenID Connect-provider zoals Authentik. Als het aanmaken van gebruikers aan staat, wordt bij de eerste login een Scryer-gebruiker aangemaakt. Leden van de beheergroepen worden beheerder; andere nieuwe gebruikers hebben geen toegang tot bibliotheken tot je die verleent.",
+  "settings.oidcEnabled": "Inloggen met OpenID Connect toestaan",
+  "settings.oidcDisplayName": "Knoplabel",
+  "settings.oidcDisplayNameHelp":
+    "De providernaam op de inlogknop, zoals in ‘Inloggen met Authentik’.",
+  "settings.oidcIssuerUrl": "Issuer-URL",
+  "settings.oidcTestDiscovery": "Discovery testen",
+  "settings.oidcDiscoveryOk": "Issuer {{issuer}} gevonden",
+  "settings.oidcDiscoveryFailed": "Discovery mislukt.",
+  "settings.oidcClientId": "Client-ID",
+  "settings.oidcClientSecret": "Clientgeheim",
+  "settings.oidcClientSecretSaved": "Er is een geheim opgeslagen",
+  "settings.oidcClientSecretKeepHelp":
+    "Laat leeg om het opgeslagen geheim te behouden.",
+  "settings.oidcClientSecretClear": "Geheim wissen",
+  "settings.oidcClientSecretWillClear":
+    "Het opgeslagen geheim wordt verwijderd wanneer je opslaat.",
+  "settings.oidcClientSecretKeep": "Geheim behouden",
+  "settings.oidcScopes": "Extra scopes",
+  "settings.oidcScopesHelp": "Scheid scopes met spaties of komma's.",
+  "settings.oidcGroupsClaim": "Groepsclaim",
+  "settings.oidcGroupsClaimHelp":
+    "De claim in het ID-token met de groepen van de gebruiker.",
+  "settings.oidcAllowedGroups": "Toegestane groepen",
+  "settings.oidcAllowedGroupsHelp":
+    "Alleen leden van deze groepen mogen inloggen. Laat leeg om iedereen toe te laten. Scheid groepen met komma's.",
+  "settings.oidcAdminGroups": "Beheergroepen",
+  "settings.oidcAdminGroupsHelp":
+    "Leden van deze groepen worden beheerder. Scheid groepen met komma's.",
+  "settings.oidcAutoCreateUsers": "Gebruikers aanmaken bij eerste login",
+  "settings.oidcAutoCreateUsersHelp":
+    "Als dit uit staat, kunnen alleen mensen inloggen van wie het Scryer-account al gekoppeld is.",
+  "settings.oidcRedirectUri": "Redirect-URI",
+  "settings.oidcRedirectUriHelp":
+    "Registreer deze URI bij je identiteitsprovider.",
+  "settings.oidcRedirectUriNeedsPublicUrl":
+    "Stel eerst onder Netwerk de openbare URL in. De redirect-URI wordt daarmee gemaakt.",
+  "settings.oidcCopyRedirectUri": "Redirect-URI kopiëren",
+  "settings.oidcRedirectUriCopied": "Redirect-URI gekopieerd.",
+  "settings.oidcCopyFailed":
+    "Kopiëren is mislukt. De URI is geselecteerd zodat je hem zelf kunt kopiëren.",
+  "settings.oidcSaved": "Single-sign-on-instellingen opgeslagen.",
+  "settings.oidcSaveFailed": "Kon single-sign-on-instellingen niet opslaan.",
+  "settings.oidcLoadFailed": "Kon single-sign-on-instellingen niet laden.",
+  "profile.oidcTitle": "Single sign-on",
+  "profile.oidcDescription":
+    "Koppel je {{name}}-account om daarmee bij Scryer in te loggen.",
+  "profile.oidcLink": "{{name}}-account koppelen",
+  "profile.oidcLinked": "Single-sign-on-account gekoppeld.",
+  "profile.oidcLinkFailed": "Kon account niet koppelen.",
+  "profile.oidcLoadFailed": "Kon je single-sign-on-accounts niet laden.",
+  "profile.oidcLastSignIn": "Laatst ingelogd: {{date}}",
+  "profile.oidcNeverSignedIn": "Nog niet gebruikt om in te loggen",
+  "profile.oidcUnlinkTitle": "Dit account ontkoppelen?",
+  "profile.oidcUnlinkDescription":
+    "Je kunt dan niet meer met {{name}} bij Scryer inloggen. Je kunt het later opnieuw koppelen.",
+  "profile.oidcUnlinked": "Account ontkoppeld.",
+  "profile.oidcUnlinkFailed": "Kon account niet ontkoppelen.",
 };
 
 export default nl;

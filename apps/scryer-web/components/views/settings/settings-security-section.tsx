@@ -70,6 +70,8 @@ type SettingsSecuritySectionProps = {
   canManageLocalTrust: boolean;
   /** Who can reach Scryer, its public URL and trusted proxies. */
   networkPanel: React.ReactNode;
+  /** OpenID Connect single sign-on, for those who manage system settings. */
+  oidcPanel: React.ReactNode;
   oauthApplicationsPanel: React.ReactNode;
 };
 
@@ -116,6 +118,7 @@ export function SettingsSecuritySection({
   onAllowedHostsSubmit,
   canManageLocalTrust,
   networkPanel,
+  oidcPanel,
   oauthApplicationsPanel,
 }: SettingsSecuritySectionProps) {
   const t = useTranslate();
@@ -489,6 +492,7 @@ export function SettingsSecuritySection({
         ) : null}
 
         {networkPanel}
+        {oidcPanel}
         {oauthApplicationsPanel}
       </div>
 

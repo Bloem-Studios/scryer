@@ -14382,6 +14382,119 @@ const fr: LocaleDictionary = {
     "La suppression d'un fichier signalé n'est pas prise en charge sur cette plateforme. Marquez-le plutôt comme défectueux.",
   "error.reason.MEDIA_RESTORE_MATCHES_BAD_FILE":
     "Cet élément est un fichier marqué comme défectueux pour son titre. Confirmez pour le restaurer et retirer ce marquage.",
+  "error.reason.OIDC_NOT_CONFIGURED":
+    "L'authentification unique n'est pas configurée sur ce serveur.",
+  "error.reason.OIDC_SIGN_IN_UNAVAILABLE":
+    "La connexion est désactivée sur ce serveur, l'authentification unique n'est donc pas disponible non plus.",
+  "error.reason.OIDC_PUBLIC_URL_REQUIRED":
+    "Définissez l'URL publique dans Réseau avant d'utiliser l'authentification unique. Scryer en déduit son URI de redirection.",
+  "error.reason.OIDC_SETTINGS_INCOMPLETE":
+    "Pour activer l'authentification unique, saisissez une URL d'émetteur, un identifiant client et un libellé de bouton.",
+  "error.reason.OIDC_ISSUER_URL_INVALID":
+    "L'URL de l'émetteur doit être une URL http ou https absolue, sans nom d'utilisateur, mot de passe, requête ni fragment.",
+  "error.reason.OIDC_SETTINGS_INVALID":
+    "Un paramètre d'authentification unique est trop long, ou un scope, une revendication ou un nom de groupe contient des caractères non autorisés.",
+  "error.reason.OIDC_DISCOVERY_FAILED":
+    "Scryer n'a pas pu lire le document de découverte ou les clés de signature du fournisseur. Vérifiez l'URL de l'émetteur et que Scryer peut joindre le fournisseur.",
+  "error.reason.OIDC_STATE_INVALID":
+    "Cette demande de connexion a expiré, a déjà été utilisée ou a été lancée dans un autre navigateur. Recommencez.",
+  "error.reason.OIDC_PROVIDER_ERROR":
+    "Le fournisseur d'identité a refusé ou annulé la connexion.",
+  "error.reason.OIDC_TOKEN_EXCHANGE_FAILED":
+    "Le fournisseur d'identité n'a pas terminé la connexion. Vérifiez l'identifiant client et le secret client.",
+  "error.reason.OIDC_ID_TOKEN_INVALID":
+    "La réponse du fournisseur d'identité n'a pas pu être vérifiée.",
+  "error.reason.OIDC_GROUP_NOT_ALLOWED":
+    "Votre compte ne fait partie d'aucun groupe autorisé à se connecter à Scryer.",
+  "error.reason.OIDC_ACCOUNT_NOT_PROVISIONED":
+    "Aucun compte Scryer n'est lié à cette connexion et les nouveaux comptes ne sont pas créés automatiquement. Demandez l'accès à un administrateur.",
+  "error.reason.OIDC_ACCOUNT_DISABLED":
+    "Le compte Scryer lié à cette connexion n'est pas autorisé à se connecter.",
+  "error.reason.OIDC_TICKET_INVALID":
+    "Cette connexion a expiré ou a déjà été utilisée. Connectez-vous à nouveau.",
+  "error.reason.OIDC_IDENTITY_LINKED_ELSEWHERE":
+    "Ce compte est déjà lié à un autre utilisateur Scryer.",
+  "error.reason.OIDC_ALREADY_LINKED":
+    "Vous avez déjà lié un compte de ce fournisseur.",
+  "error.reason.OIDC_LINK_INTENT_INVALID":
+    "Cette demande de liaison a expiré ou a déjà été utilisée. Recommencez depuis votre profil.",
+  "error.reason.OIDC_USERNAME_UNAVAILABLE":
+    "Scryer n'a pas trouvé de nom d'utilisateur libre pour votre nouveau compte. Demandez à un administrateur de le créer.",
+  "error.reason.OIDC_IDENTITY_NOT_FOUND":
+    "Ce compte lié est introuvable. Il a peut-être déjà été dissocié.",
+  "error.reason.OIDC_LAST_SIGN_IN_METHOD":
+    "C'est votre seul moyen de connexion. Définissez un mot de passe ou liez un autre compte avant de le dissocier.",
+  "error.reason.OIDC_START_FAILED":
+    "Scryer n'a pas pu lancer la connexion. Réessayez.",
+  "auth.signInWithOidc": "Se connecter avec {{name}}",
+  "auth.oidcRedirecting": "Ouverture de {{name}}…",
+  "auth.oidcCompleting": "Finalisation de la connexion…",
+  "auth.oidcSignInFailed": "L'authentification unique a échoué. Réessayez.",
+  "settings.oidcTitle": "OpenID Connect (authentification unique)",
+  "settings.oidcHelp":
+    "Permet de se connecter avec un fournisseur OpenID Connect tel qu'Authentik. Lorsque la création d'utilisateurs est activée, un utilisateur Scryer est créé à la première connexion. Les membres des groupes d'administration deviennent administrateurs ; les autres nouveaux utilisateurs n'ont accès à aucune bibliothèque tant que vous ne l'accordez pas.",
+  "settings.oidcEnabled": "Autoriser la connexion avec OpenID Connect",
+  "settings.oidcDisplayName": "Libellé du bouton",
+  "settings.oidcDisplayNameHelp":
+    "Le nom du fournisseur sur le bouton de connexion, comme « Se connecter avec Authentik ».",
+  "settings.oidcIssuerUrl": "URL de l'émetteur",
+  "settings.oidcTestDiscovery": "Tester la découverte",
+  "settings.oidcDiscoveryOk": "Émetteur {{issuer}} trouvé",
+  "settings.oidcDiscoveryFailed": "La découverte a échoué.",
+  "settings.oidcClientId": "Identifiant client",
+  "settings.oidcClientSecret": "Secret client",
+  "settings.oidcClientSecretSaved": "Un secret est enregistré",
+  "settings.oidcClientSecretKeepHelp":
+    "Laissez vide pour conserver le secret enregistré.",
+  "settings.oidcClientSecretClear": "Effacer le secret",
+  "settings.oidcClientSecretWillClear":
+    "Le secret enregistré sera supprimé à l'enregistrement.",
+  "settings.oidcClientSecretKeep": "Conserver le secret",
+  "settings.oidcScopes": "Scopes supplémentaires",
+  "settings.oidcScopesHelp":
+    "Séparez les scopes par des espaces ou des virgules.",
+  "settings.oidcGroupsClaim": "Revendication des groupes",
+  "settings.oidcGroupsClaimHelp":
+    "La revendication du jeton d'identité qui liste les groupes de l'utilisateur.",
+  "settings.oidcAllowedGroups": "Groupes autorisés",
+  "settings.oidcAllowedGroupsHelp":
+    "Seuls les membres de ces groupes peuvent se connecter. Laissez vide pour autoriser tout le monde. Séparez les groupes par des virgules.",
+  "settings.oidcAdminGroups": "Groupes d'administration",
+  "settings.oidcAdminGroupsHelp":
+    "Les membres de ces groupes deviennent administrateurs. Séparez les groupes par des virgules.",
+  "settings.oidcAutoCreateUsers":
+    "Créer les utilisateurs à la première connexion",
+  "settings.oidcAutoCreateUsersHelp":
+    "Si cette option est désactivée, seules les personnes dont le compte Scryer est déjà lié peuvent se connecter.",
+  "settings.oidcRedirectUri": "URI de redirection",
+  "settings.oidcRedirectUriHelp":
+    "Enregistrez cette URI auprès de votre fournisseur d'identité.",
+  "settings.oidcRedirectUriNeedsPublicUrl":
+    "Définissez d'abord l'URL publique dans Réseau. L'URI de redirection en est déduite.",
+  "settings.oidcCopyRedirectUri": "Copier l'URI de redirection",
+  "settings.oidcRedirectUriCopied": "URI de redirection copiée.",
+  "settings.oidcCopyFailed":
+    "Copie impossible. L'URI est sélectionnée pour que vous puissiez la copier vous-même.",
+  "settings.oidcSaved": "Paramètres d'authentification unique enregistrés.",
+  "settings.oidcSaveFailed":
+    "Impossible d'enregistrer les paramètres d'authentification unique.",
+  "settings.oidcLoadFailed":
+    "Impossible de charger les paramètres d'authentification unique.",
+  "profile.oidcTitle": "Authentification unique",
+  "profile.oidcDescription":
+    "Liez votre compte {{name}} pour vous connecter à Scryer avec.",
+  "profile.oidcLink": "Lier le compte {{name}}",
+  "profile.oidcLinked": "Compte d'authentification unique lié.",
+  "profile.oidcLinkFailed": "Impossible de lier le compte.",
+  "profile.oidcLoadFailed":
+    "Impossible de charger vos comptes d'authentification unique.",
+  "profile.oidcLastSignIn": "Dernière connexion : {{date}}",
+  "profile.oidcNeverSignedIn": "Pas encore utilisé pour se connecter",
+  "profile.oidcUnlinkTitle": "Dissocier ce compte ?",
+  "profile.oidcUnlinkDescription":
+    "Vous ne pourrez plus vous connecter à Scryer avec {{name}}. Vous pourrez le lier à nouveau plus tard.",
+  "profile.oidcUnlinked": "Compte dissocié.",
+  "profile.oidcUnlinkFailed": "Impossible de dissocier le compte.",
 };
 
 export default fr;

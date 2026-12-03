@@ -12646,6 +12646,101 @@ const zh_CN: LocaleDictionary = {
     "此平台不支持删除被报告的文件。请改为标记为不良。",
   "error.reason.MEDIA_RESTORE_MATCHES_BAD_FILE":
     "此项目是已被标记为其作品不良文件的文件。确认后会还原并取消标记。",
+  "error.reason.OIDC_NOT_CONFIGURED": "此服务器尚未设置单点登录。",
+  "error.reason.OIDC_SIGN_IN_UNAVAILABLE":
+    "此服务器已关闭登录，因此单点登录也不可用。",
+  "error.reason.OIDC_PUBLIC_URL_REQUIRED":
+    "使用单点登录前，请先在“网络”中设置公共 URL。Scryer 会据此生成重定向 URI。",
+  "error.reason.OIDC_SETTINGS_INCOMPLETE":
+    "要启用单点登录，请填写颁发者 URL、客户端 ID 和按钮标签。",
+  "error.reason.OIDC_ISSUER_URL_INVALID":
+    "颁发者 URL 必须是不含用户名、密码、查询或片段的绝对 http 或 https URL。",
+  "error.reason.OIDC_SETTINGS_INVALID":
+    "某项单点登录设置过长，或某个作用域、声明或组名包含不允许的字符。",
+  "error.reason.OIDC_DISCOVERY_FAILED":
+    "Scryer 无法读取提供方的发现文档或签名密钥。请检查颁发者 URL，并确认 Scryer 能访问该提供方。",
+  "error.reason.OIDC_STATE_INVALID":
+    "此登录请求已过期、已被使用或是在其他浏览器中发起的。请重新开始。",
+  "error.reason.OIDC_PROVIDER_ERROR": "身份提供方拒绝或取消了登录。",
+  "error.reason.OIDC_TOKEN_EXCHANGE_FAILED":
+    "身份提供方未完成登录。请检查客户端 ID 和客户端密钥。",
+  "error.reason.OIDC_ID_TOKEN_INVALID": "无法验证身份提供方的响应。",
+  "error.reason.OIDC_GROUP_NOT_ALLOWED":
+    "你的账号不在允许登录 Scryer 的任何组中。",
+  "error.reason.OIDC_ACCOUNT_NOT_PROVISIONED":
+    "没有 Scryer 账号关联到此登录，且不会自动创建新账号。请向管理员申请访问权限。",
+  "error.reason.OIDC_ACCOUNT_DISABLED":
+    "关联到此登录的 Scryer 账号不允许登录。",
+  "error.reason.OIDC_TICKET_INVALID": "此登录已过期或已被使用。请重新登录。",
+  "error.reason.OIDC_IDENTITY_LINKED_ELSEWHERE":
+    "此账号已关联到另一个 Scryer 用户。",
+  "error.reason.OIDC_ALREADY_LINKED": "你已关联了此提供方的账号。",
+  "error.reason.OIDC_LINK_INTENT_INVALID":
+    "此关联请求已过期或已被使用。请从个人资料重新开始。",
+  "error.reason.OIDC_USERNAME_UNAVAILABLE":
+    "Scryer 找不到可用于你新账号的用户名。请让管理员创建该账号。",
+  "error.reason.OIDC_IDENTITY_NOT_FOUND":
+    "找不到该关联账号。它可能已被取消关联。",
+  "error.reason.OIDC_LAST_SIGN_IN_METHOD":
+    "这是你唯一的登录方式。取消关联前，请先设置密码或关联其他账号。",
+  "error.reason.OIDC_START_FAILED": "Scryer 无法开始登录。请重试。",
+  "auth.signInWithOidc": "使用 {{name}} 登录",
+  "auth.oidcRedirecting": "正在打开 {{name}}…",
+  "auth.oidcCompleting": "正在完成登录…",
+  "auth.oidcSignInFailed": "单点登录失败。请重试。",
+  "settings.oidcTitle": "OpenID Connect（单点登录）",
+  "settings.oidcHelp":
+    "允许用户通过 Authentik 等 OpenID Connect 提供方登录。启用创建用户后，用户首次登录时会创建 Scryer 用户。管理员组的成员会成为管理员；其他新用户在你授予权限前无法访问任何媒体库。",
+  "settings.oidcEnabled": "允许使用 OpenID Connect 登录",
+  "settings.oidcDisplayName": "按钮标签",
+  "settings.oidcDisplayNameHelp":
+    "登录按钮上显示的提供方名称，例如“使用 Authentik 登录”。",
+  "settings.oidcIssuerUrl": "颁发者 URL",
+  "settings.oidcTestDiscovery": "测试发现",
+  "settings.oidcDiscoveryOk": "已找到颁发者 {{issuer}}",
+  "settings.oidcDiscoveryFailed": "发现失败。",
+  "settings.oidcClientId": "客户端 ID",
+  "settings.oidcClientSecret": "客户端密钥",
+  "settings.oidcClientSecretSaved": "已保存密钥",
+  "settings.oidcClientSecretKeepHelp": "留空以保留已保存的密钥。",
+  "settings.oidcClientSecretClear": "清除密钥",
+  "settings.oidcClientSecretWillClear": "保存时将删除已保存的密钥。",
+  "settings.oidcClientSecretKeep": "保留密钥",
+  "settings.oidcScopes": "附加作用域",
+  "settings.oidcScopesHelp": "用空格或逗号分隔作用域。",
+  "settings.oidcGroupsClaim": "组声明",
+  "settings.oidcGroupsClaimHelp": "ID 令牌中列出用户所属组的声明。",
+  "settings.oidcAllowedGroups": "允许的组",
+  "settings.oidcAllowedGroupsHelp":
+    "只有这些组的成员可以登录。留空则允许所有人。用逗号分隔各组。",
+  "settings.oidcAdminGroups": "管理员组",
+  "settings.oidcAdminGroupsHelp": "这些组的成员会成为管理员。用逗号分隔各组。",
+  "settings.oidcAutoCreateUsers": "首次登录时创建用户",
+  "settings.oidcAutoCreateUsersHelp":
+    "关闭后，只有已关联 Scryer 账号的人才能登录。",
+  "settings.oidcRedirectUri": "重定向 URI",
+  "settings.oidcRedirectUriHelp": "请在你的身份提供方中注册此 URI。",
+  "settings.oidcRedirectUriNeedsPublicUrl":
+    "请先在“网络”中设置公共 URL。重定向 URI 会据此生成。",
+  "settings.oidcCopyRedirectUri": "复制重定向 URI",
+  "settings.oidcRedirectUriCopied": "已复制重定向 URI。",
+  "settings.oidcCopyFailed": "无法复制。已选中该 URI，请手动复制。",
+  "settings.oidcSaved": "已保存单点登录设置。",
+  "settings.oidcSaveFailed": "无法保存单点登录设置。",
+  "settings.oidcLoadFailed": "无法加载单点登录设置。",
+  "profile.oidcTitle": "单点登录",
+  "profile.oidcDescription": "关联你的 {{name}} 账号，即可用它登录 Scryer。",
+  "profile.oidcLink": "关联 {{name}} 账号",
+  "profile.oidcLinked": "已关联单点登录账号。",
+  "profile.oidcLinkFailed": "关联账号失败。",
+  "profile.oidcLoadFailed": "无法加载你的单点登录账号。",
+  "profile.oidcLastSignIn": "上次登录：{{date}}",
+  "profile.oidcNeverSignedIn": "尚未用于登录",
+  "profile.oidcUnlinkTitle": "取消关联此账号？",
+  "profile.oidcUnlinkDescription":
+    "你将无法再使用 {{name}} 登录 Scryer。之后可以重新关联。",
+  "profile.oidcUnlinked": "已取消关联账号。",
+  "profile.oidcUnlinkFailed": "取消关联账号失败。",
 };
 
 export default zh_CN;

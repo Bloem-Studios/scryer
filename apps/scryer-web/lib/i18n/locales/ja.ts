@@ -14078,6 +14078,116 @@ const ja: LocaleDictionary = {
     "このプラットフォームでは報告されたファイルの削除はサポートされていません。代わりに不良としてマークしてください。",
   "error.reason.MEDIA_RESTORE_MATCHES_BAD_FILE":
     "この項目はタイトルの不良ファイルとしてマークされています。復元してマークを解除するには確認してください。",
+  "error.reason.OIDC_NOT_CONFIGURED":
+    "このサーバーではシングルサインオンが設定されていません。",
+  "error.reason.OIDC_SIGN_IN_UNAVAILABLE":
+    "このサーバーではサインインがオフになっているため、シングルサインオンも利用できません。",
+  "error.reason.OIDC_PUBLIC_URL_REQUIRED":
+    "シングルサインオンを使う前に、ネットワークで公開 URL を設定してください。Scryer はそこからリダイレクト URI を作成します。",
+  "error.reason.OIDC_SETTINGS_INCOMPLETE":
+    "シングルサインオンをオンにするには、発行者 URL、クライアント ID、ボタンのラベルを入力してください。",
+  "error.reason.OIDC_ISSUER_URL_INVALID":
+    "発行者 URL は、ユーザー名、パスワード、クエリ、フラグメントを含まない絶対 http または https URL である必要があります。",
+  "error.reason.OIDC_SETTINGS_INVALID":
+    "シングルサインオンの設定が長すぎるか、スコープ、クレーム、グループ名に使用できない文字が含まれています。",
+  "error.reason.OIDC_DISCOVERY_FAILED":
+    "Scryer はプロバイダーのディスカバリードキュメントまたは署名鍵を読み取れませんでした。発行者 URL と、Scryer からプロバイダーに接続できるかを確認してください。",
+  "error.reason.OIDC_STATE_INVALID":
+    "このサインイン要求は期限切れ、使用済み、または別のブラウザーで開始されたものです。最初からやり直してください。",
+  "error.reason.OIDC_PROVIDER_ERROR":
+    "ID プロバイダーがサインインを拒否またはキャンセルしました。",
+  "error.reason.OIDC_TOKEN_EXCHANGE_FAILED":
+    "ID プロバイダーがサインインを完了しませんでした。クライアント ID とクライアントシークレットを確認してください。",
+  "error.reason.OIDC_ID_TOKEN_INVALID":
+    "ID プロバイダーの応答を検証できませんでした。",
+  "error.reason.OIDC_GROUP_NOT_ALLOWED":
+    "あなたのアカウントは Scryer へのサインインが許可されたグループに属していません。",
+  "error.reason.OIDC_ACCOUNT_NOT_PROVISIONED":
+    "このサインインにリンクされた Scryer アカウントはなく、新しいアカウントは自動作成されません。管理者にアクセスを依頼してください。",
+  "error.reason.OIDC_ACCOUNT_DISABLED":
+    "このサインインにリンクされた Scryer アカウントはサインインを許可されていません。",
+  "error.reason.OIDC_TICKET_INVALID":
+    "このサインインは期限切れか使用済みです。もう一度サインインしてください。",
+  "error.reason.OIDC_IDENTITY_LINKED_ELSEWHERE":
+    "このアカウントは別の Scryer ユーザーにリンク済みです。",
+  "error.reason.OIDC_ALREADY_LINKED":
+    "このプロバイダーのアカウントはすでにリンクされています。",
+  "error.reason.OIDC_LINK_INTENT_INVALID":
+    "このリンク要求は期限切れか使用済みです。プロフィールから最初からやり直してください。",
+  "error.reason.OIDC_USERNAME_UNAVAILABLE":
+    "Scryer は新しいアカウントに使える空きユーザー名を見つけられませんでした。管理者に作成を依頼してください。",
+  "error.reason.OIDC_IDENTITY_NOT_FOUND":
+    "リンク済みのアカウントが見つかりません。すでにリンク解除されている可能性があります。",
+  "error.reason.OIDC_LAST_SIGN_IN_METHOD":
+    "これがあなたの唯一のサインイン方法です。リンクを解除する前に、パスワードを設定するか別のアカウントをリンクしてください。",
+  "error.reason.OIDC_START_FAILED":
+    "Scryer はサインインを開始できませんでした。もう一度お試しください。",
+  "auth.signInWithOidc": "{{name}} でサインイン",
+  "auth.oidcRedirecting": "{{name}} を開いています…",
+  "auth.oidcCompleting": "サインインを完了しています…",
+  "auth.oidcSignInFailed":
+    "シングルサインオンに失敗しました。もう一度お試しください。",
+  "settings.oidcTitle": "OpenID Connect（シングルサインオン）",
+  "settings.oidcHelp":
+    "Authentik などの OpenID Connect プロバイダーでサインインできるようにします。ユーザー作成がオンの場合、初回サインイン時に Scryer ユーザーが作成されます。管理者グループのメンバーは管理者になり、その他の新規ユーザーはアクセスを許可するまでライブラリにアクセスできません。",
+  "settings.oidcEnabled": "OpenID Connect でのサインインを許可",
+  "settings.oidcDisplayName": "ボタンのラベル",
+  "settings.oidcDisplayNameHelp":
+    "サインインボタンに表示するプロバイダー名です（例：「Authentik でサインイン」）。",
+  "settings.oidcIssuerUrl": "発行者 URL",
+  "settings.oidcTestDiscovery": "ディスカバリーをテスト",
+  "settings.oidcDiscoveryOk": "発行者 {{issuer}} が見つかりました",
+  "settings.oidcDiscoveryFailed": "ディスカバリーに失敗しました。",
+  "settings.oidcClientId": "クライアント ID",
+  "settings.oidcClientSecret": "クライアントシークレット",
+  "settings.oidcClientSecretSaved": "シークレットは保存済みです",
+  "settings.oidcClientSecretKeepHelp":
+    "保存済みのシークレットを維持するには空欄のままにします。",
+  "settings.oidcClientSecretClear": "シークレットを消去",
+  "settings.oidcClientSecretWillClear":
+    "保存時に保存済みのシークレットが削除されます。",
+  "settings.oidcClientSecretKeep": "シークレットを維持",
+  "settings.oidcScopes": "追加のスコープ",
+  "settings.oidcScopesHelp": "スコープはスペースまたはカンマで区切ります。",
+  "settings.oidcGroupsClaim": "グループクレーム",
+  "settings.oidcGroupsClaimHelp":
+    "ユーザーのグループを列挙する ID トークンのクレームです。",
+  "settings.oidcAllowedGroups": "許可するグループ",
+  "settings.oidcAllowedGroupsHelp":
+    "これらのグループのメンバーだけがサインインできます。全員を許可するには空欄のままにします。グループはカンマで区切ります。",
+  "settings.oidcAdminGroups": "管理者グループ",
+  "settings.oidcAdminGroupsHelp":
+    "これらのグループのメンバーは管理者になります。グループはカンマで区切ります。",
+  "settings.oidcAutoCreateUsers": "初回サインイン時にユーザーを作成",
+  "settings.oidcAutoCreateUsersHelp":
+    "オフの場合、Scryer アカウントがすでにリンクされている人だけがサインインできます。",
+  "settings.oidcRedirectUri": "リダイレクト URI",
+  "settings.oidcRedirectUriHelp":
+    "この URI を ID プロバイダーに登録してください。",
+  "settings.oidcRedirectUriNeedsPublicUrl":
+    "まずネットワークで公開 URL を設定してください。リダイレクト URI はそこから作成されます。",
+  "settings.oidcCopyRedirectUri": "リダイレクト URI をコピー",
+  "settings.oidcRedirectUriCopied": "リダイレクト URI をコピーしました。",
+  "settings.oidcCopyFailed":
+    "コピーできませんでした。URI を選択したので手動でコピーしてください。",
+  "settings.oidcSaved": "シングルサインオンの設定を保存しました。",
+  "settings.oidcSaveFailed": "シングルサインオンの設定を保存できませんでした。",
+  "settings.oidcLoadFailed": "シングルサインオンの設定を読み込めませんでした。",
+  "profile.oidcTitle": "シングルサインオン",
+  "profile.oidcDescription":
+    "{{name}} アカウントをリンクすると、それを使って Scryer にサインインできます。",
+  "profile.oidcLink": "{{name}} アカウントをリンク",
+  "profile.oidcLinked": "シングルサインオンのアカウントをリンクしました。",
+  "profile.oidcLinkFailed": "アカウントをリンクできませんでした。",
+  "profile.oidcLoadFailed":
+    "シングルサインオンのアカウントを読み込めませんでした。",
+  "profile.oidcLastSignIn": "最終サインイン：{{date}}",
+  "profile.oidcNeverSignedIn": "まだサインインに使用されていません",
+  "profile.oidcUnlinkTitle": "このアカウントのリンクを解除しますか？",
+  "profile.oidcUnlinkDescription":
+    "{{name}} で Scryer にサインインできなくなります。後で再度リンクできます。",
+  "profile.oidcUnlinked": "アカウントのリンクを解除しました。",
+  "profile.oidcUnlinkFailed": "アカウントのリンクを解除できませんでした。",
 };
 
 export default ja;

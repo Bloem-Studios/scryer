@@ -4,6 +4,7 @@ import { useClient } from "urql";
 import { toast } from "sonner";
 import { NetworkSettingsGroup } from "@/components/containers/settings/network-settings-group";
 import { OAuthClientRegistrationsPanel } from "@/components/containers/settings/oauth-client-registrations-panel";
+import { OidcSettingsPanel } from "@/components/containers/settings/oidc-settings-panel";
 import { SettingsSecuritySection } from "@/components/views/settings/settings-security-section";
 import { disposeWsClient } from "@/lib/graphql/ws-client";
 import {
@@ -1094,6 +1095,7 @@ export function SettingsSecurityContainer() {
       onAllowedHostsSubmit={handleAllowedHostsSubmit}
       canManageLocalTrust={canManageOAuthApplications}
       networkPanel={<NetworkSettingsGroup />}
+      oidcPanel={canManageOAuthApplications ? <OidcSettingsPanel /> : null}
       oauthApplicationsPanel={
         canManageOAuthApplications ? <OAuthClientRegistrationsPanel /> : null
       }

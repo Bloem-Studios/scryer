@@ -3517,6 +3517,52 @@ export const externalAuthRuntimeSettingsQuery = `query ExternalAuthRuntimeSettin
       linkingEnabled
       embyConnectEnabled
     }
+    oidc {
+      displayName
+    }
+  }
+}`;
+
+/** The external-account sources invites offer; it has no use for single sign-on. */
+export const externalAuthInviteSourcesQuery = `query ExternalAuthInviteSources {
+  externalAuthRuntimeSettings {
+    loginProviders
+    linkingProviders
+    connections {
+      id
+      provider
+      displayName
+      loginEnabled
+      linkingEnabled
+      embyConnectEnabled
+    }
+  }
+}`;
+
+export const oidcSettingsQuery = `query OidcSettings {
+  oidcSettings {
+    enabled
+    displayName
+    issuerUrl
+    clientId
+    clientSecretSet
+    scopes
+    groupsClaim
+    allowedGroups
+    adminGroups
+    autoCreateUsers
+    redirectUri
+  }
+}`;
+
+export const myOidcIdentitiesQuery = `query MyOidcIdentities {
+  myOidcIdentities {
+    id
+    issuer
+    username
+    email
+    displayName
+    lastLoginAt
   }
 }`;
 

@@ -14239,6 +14239,115 @@ const pt_BR: LocaleDictionary = {
     "Excluir um arquivo relatado não é compatível com esta plataforma. Marque-o como ruim.",
   "error.reason.MEDIA_RESTORE_MATCHES_BAD_FILE":
     "Este item é um arquivo marcado como ruim para o título. Confirme para restaurá-lo e desmarcá-lo.",
+  "error.reason.OIDC_NOT_CONFIGURED":
+    "O login único não está configurado neste servidor.",
+  "error.reason.OIDC_SIGN_IN_UNAVAILABLE":
+    "O login está desativado neste servidor, então o login único também não está disponível.",
+  "error.reason.OIDC_PUBLIC_URL_REQUIRED":
+    "Defina a URL pública em Rede antes de usar o login único. O Scryer monta o URI de redirecionamento a partir dela.",
+  "error.reason.OIDC_SETTINGS_INCOMPLETE":
+    "Para ativar o login único, informe uma URL do emissor, um ID do cliente e um rótulo para o botão.",
+  "error.reason.OIDC_ISSUER_URL_INVALID":
+    "A URL do emissor deve ser uma URL http ou https absoluta, sem nome de usuário, senha, consulta ou fragmento.",
+  "error.reason.OIDC_SETTINGS_INVALID":
+    "Uma configuração de login único é longa demais, ou um escopo, claim ou nome de grupo contém caracteres não permitidos.",
+  "error.reason.OIDC_DISCOVERY_FAILED":
+    "O Scryer não conseguiu ler o documento de descoberta ou as chaves de assinatura do provedor. Verifique a URL do emissor e se o Scryer consegue acessar o provedor.",
+  "error.reason.OIDC_STATE_INVALID":
+    "Esta solicitação de login expirou, já foi usada ou foi iniciada em outro navegador. Comece de novo.",
+  "error.reason.OIDC_PROVIDER_ERROR":
+    "O provedor de identidade recusou ou cancelou o login.",
+  "error.reason.OIDC_TOKEN_EXCHANGE_FAILED":
+    "O provedor de identidade não concluiu o login. Verifique o ID do cliente e o segredo do cliente.",
+  "error.reason.OIDC_ID_TOKEN_INVALID":
+    "Não foi possível verificar a resposta do provedor de identidade.",
+  "error.reason.OIDC_GROUP_NOT_ALLOWED":
+    "Sua conta não está em nenhum grupo autorizado a entrar no Scryer.",
+  "error.reason.OIDC_ACCOUNT_NOT_PROVISIONED":
+    "Nenhuma conta do Scryer está vinculada a este login, e novas contas não são criadas automaticamente. Peça acesso a um administrador.",
+  "error.reason.OIDC_ACCOUNT_DISABLED":
+    "A conta do Scryer vinculada a este login não tem permissão para entrar.",
+  "error.reason.OIDC_TICKET_INVALID":
+    "Este login expirou ou já foi usado. Entre novamente.",
+  "error.reason.OIDC_IDENTITY_LINKED_ELSEWHERE":
+    "Esta conta já está vinculada a outro usuário do Scryer.",
+  "error.reason.OIDC_ALREADY_LINKED":
+    "Você já tem uma conta deste provedor vinculada.",
+  "error.reason.OIDC_LINK_INTENT_INVALID":
+    "Esta solicitação de vínculo expirou ou já foi usada. Comece de novo pelo seu perfil.",
+  "error.reason.OIDC_USERNAME_UNAVAILABLE":
+    "O Scryer não encontrou um nome de usuário livre para sua nova conta. Peça a um administrador para criá-la.",
+  "error.reason.OIDC_IDENTITY_NOT_FOUND":
+    "Essa conta vinculada não foi encontrada. Talvez ela já tenha sido desvinculada.",
+  "error.reason.OIDC_LAST_SIGN_IN_METHOD":
+    "Esta é sua única forma de entrar. Defina uma senha ou vincule outra conta antes de desvinculá-la.",
+  "error.reason.OIDC_START_FAILED":
+    "O Scryer não conseguiu iniciar o login. Tente novamente.",
+  "auth.signInWithOidc": "Entrar com {{name}}",
+  "auth.oidcRedirecting": "Abrindo {{name}}…",
+  "auth.oidcCompleting": "Concluindo o login…",
+  "auth.oidcSignInFailed": "Falha no login único. Tente novamente.",
+  "settings.oidcTitle": "OpenID Connect (login único)",
+  "settings.oidcHelp":
+    "Permite entrar com um provedor OpenID Connect, como o Authentik. Com a criação de usuários ativada, um usuário do Scryer é criado no primeiro login. Membros dos grupos de administração viram administradores; os demais novos usuários não têm acesso a nenhuma biblioteca até você conceder.",
+  "settings.oidcEnabled": "Permitir login com OpenID Connect",
+  "settings.oidcDisplayName": "Rótulo do botão",
+  "settings.oidcDisplayNameHelp":
+    "O nome do provedor no botão de login, como em “Entrar com Authentik”.",
+  "settings.oidcIssuerUrl": "URL do emissor",
+  "settings.oidcTestDiscovery": "Testar descoberta",
+  "settings.oidcDiscoveryOk": "Emissor {{issuer}} encontrado",
+  "settings.oidcDiscoveryFailed": "Falha na descoberta.",
+  "settings.oidcClientId": "ID do cliente",
+  "settings.oidcClientSecret": "Segredo do cliente",
+  "settings.oidcClientSecretSaved": "Há um segredo salvo",
+  "settings.oidcClientSecretKeepHelp":
+    "Deixe em branco para manter o segredo salvo.",
+  "settings.oidcClientSecretClear": "Limpar segredo",
+  "settings.oidcClientSecretWillClear":
+    "O segredo salvo será removido ao salvar.",
+  "settings.oidcClientSecretKeep": "Manter segredo",
+  "settings.oidcScopes": "Escopos adicionais",
+  "settings.oidcScopesHelp": "Separe os escopos com espaços ou vírgulas.",
+  "settings.oidcGroupsClaim": "Claim de grupos",
+  "settings.oidcGroupsClaimHelp":
+    "O claim do token de ID que lista os grupos do usuário.",
+  "settings.oidcAllowedGroups": "Grupos permitidos",
+  "settings.oidcAllowedGroupsHelp":
+    "Somente membros destes grupos podem entrar. Deixe em branco para permitir todos. Separe os grupos com vírgulas.",
+  "settings.oidcAdminGroups": "Grupos de administração",
+  "settings.oidcAdminGroupsHelp":
+    "Membros destes grupos viram administradores. Separe os grupos com vírgulas.",
+  "settings.oidcAutoCreateUsers": "Criar usuários no primeiro login",
+  "settings.oidcAutoCreateUsersHelp":
+    "Quando desativado, só podem entrar pessoas cuja conta do Scryer já está vinculada.",
+  "settings.oidcRedirectUri": "URI de redirecionamento",
+  "settings.oidcRedirectUriHelp":
+    "Registre este URI no seu provedor de identidade.",
+  "settings.oidcRedirectUriNeedsPublicUrl":
+    "Primeiro defina a URL pública em Rede. O URI de redirecionamento é montado a partir dela.",
+  "settings.oidcCopyRedirectUri": "Copiar URI de redirecionamento",
+  "settings.oidcRedirectUriCopied": "URI de redirecionamento copiado.",
+  "settings.oidcCopyFailed":
+    "Não foi possível copiar. O URI está selecionado para você copiar manualmente.",
+  "settings.oidcSaved": "Configurações de login único salvas.",
+  "settings.oidcSaveFailed": "Falha ao salvar as configurações de login único.",
+  "settings.oidcLoadFailed":
+    "Falha ao carregar as configurações de login único.",
+  "profile.oidcTitle": "Login único",
+  "profile.oidcDescription":
+    "Vincule sua conta {{name}} para entrar no Scryer com ela.",
+  "profile.oidcLink": "Vincular conta {{name}}",
+  "profile.oidcLinked": "Conta de login único vinculada.",
+  "profile.oidcLinkFailed": "Falha ao vincular a conta.",
+  "profile.oidcLoadFailed": "Falha ao carregar suas contas de login único.",
+  "profile.oidcLastSignIn": "Último login: {{date}}",
+  "profile.oidcNeverSignedIn": "Ainda não usada para entrar",
+  "profile.oidcUnlinkTitle": "Desvincular esta conta?",
+  "profile.oidcUnlinkDescription":
+    "Você não poderá mais entrar no Scryer com {{name}}. Você pode vinculá-la de novo depois.",
+  "profile.oidcUnlinked": "Conta desvinculada.",
+  "profile.oidcUnlinkFailed": "Falha ao desvincular a conta.",
 };
 
 export default pt_BR;

@@ -12,6 +12,10 @@ import { notifyExternalAccountInviteSourcesChanged } from "@/components/containe
 import { sanitizeTotpCode } from "@/components/auth/totp-code-form";
 import { ApiKeysPanel } from "@/components/containers/settings/api-keys-panel";
 import { ProfileListAccounts } from "@/components/containers/settings/profile-list-accounts";
+import {
+  ProfileOidcIdentities,
+  useOidcLinkResult,
+} from "@/components/containers/settings/profile-oidc-identities";
 import { SettingsProfileSection } from "@/components/views/settings/settings-profile-section";
 import { Button } from "@/components/ui/button";
 import {
@@ -281,6 +285,7 @@ export function SettingsProfileContainer({ userId, username }: Props) {
     authUser,
     APP_PERMISSIONS.manageSystemSettings,
   );
+  useOidcLinkResult();
 
   const formatPasskeyError = useCallback(
     (error: unknown) => {
@@ -1820,6 +1825,12 @@ export function SettingsProfileContainer({ userId, username }: Props) {
         onSubmitPlexLink={handleSubmitPlexLink}
         onUnlinkExternalAccount={handleUnlinkExternalAccount}
       />
+      {userId && externalAuthSettings.oidc ? (
+        <ProfileOidcIdentities
+          key={userId}
+          loginOption={externalAuthSettings.oidc}
+        />
+      ) : null}
       {userId ? <ProfileListAccounts key={userId} /> : null}
       <ApiKeysPanel adoptSession={adoptSession} />
       <Dialog

@@ -14218,6 +14218,116 @@ const ru: LocaleDictionary = {
     "Другой тайтл или его файл больше не существует.",
   "error.reason.FILM_LINK_UNEXPECTED_FAILURE":
     "Общий файл фильма не удалось обработать из-за непредвиденной ошибки.",
+  "error.reason.OIDC_NOT_CONFIGURED":
+    "Единый вход на этом сервере не настроен.",
+  "error.reason.OIDC_SIGN_IN_UNAVAILABLE":
+    "Вход на этом сервере отключён, поэтому единый вход тоже недоступен.",
+  "error.reason.OIDC_PUBLIC_URL_REQUIRED":
+    "Перед использованием единого входа задайте публичный URL в разделе «Сеть». Scryer строит по нему URI перенаправления.",
+  "error.reason.OIDC_SETTINGS_INCOMPLETE":
+    "Чтобы включить единый вход, укажите URL издателя, ID клиента и подпись кнопки.",
+  "error.reason.OIDC_ISSUER_URL_INVALID":
+    "URL издателя должен быть абсолютным URL http или https без имени пользователя, пароля, запроса и фрагмента.",
+  "error.reason.OIDC_SETTINGS_INVALID":
+    "Одна из настроек единого входа слишком длинная, или scope, claim либо имя группы содержит недопустимые символы.",
+  "error.reason.OIDC_DISCOVERY_FAILED":
+    "Scryer не удалось прочитать discovery-документ или ключи подписи провайдера. Проверьте URL издателя и доступность провайдера для Scryer.",
+  "error.reason.OIDC_STATE_INVALID":
+    "Этот запрос на вход истёк, уже использован или был начат в другом браузере. Начните заново.",
+  "error.reason.OIDC_PROVIDER_ERROR":
+    "Провайдер идентификации отклонил или отменил вход.",
+  "error.reason.OIDC_TOKEN_EXCHANGE_FAILED":
+    "Провайдер идентификации не завершил вход. Проверьте ID клиента и секрет клиента.",
+  "error.reason.OIDC_ID_TOKEN_INVALID":
+    "Не удалось проверить ответ провайдера идентификации.",
+  "error.reason.OIDC_GROUP_NOT_ALLOWED":
+    "Ваша учётная запись не входит ни в одну группу, которой разрешён вход в Scryer.",
+  "error.reason.OIDC_ACCOUNT_NOT_PROVISIONED":
+    "С этим входом не связана ни одна учётная запись Scryer, а новые учётные записи не создаются автоматически. Попросите доступ у администратора.",
+  "error.reason.OIDC_ACCOUNT_DISABLED":
+    "Учётной записи Scryer, связанной с этим входом, вход запрещён.",
+  "error.reason.OIDC_TICKET_INVALID":
+    "Этот вход истёк или уже использован. Войдите снова.",
+  "error.reason.OIDC_IDENTITY_LINKED_ELSEWHERE":
+    "Эта учётная запись уже привязана к другому пользователю Scryer.",
+  "error.reason.OIDC_ALREADY_LINKED":
+    "У вас уже привязана учётная запись этого провайдера.",
+  "error.reason.OIDC_LINK_INTENT_INVALID":
+    "Этот запрос на привязку истёк или уже использован. Начните заново из профиля.",
+  "error.reason.OIDC_USERNAME_UNAVAILABLE":
+    "Scryer не нашёл свободное имя пользователя для вашей новой учётной записи. Попросите администратора создать её.",
+  "error.reason.OIDC_IDENTITY_NOT_FOUND":
+    "Привязанная учётная запись не найдена. Возможно, она уже отвязана.",
+  "error.reason.OIDC_LAST_SIGN_IN_METHOD":
+    "Это ваш единственный способ входа. Задайте пароль или привяжите другую учётную запись, прежде чем отвязывать эту.",
+  "error.reason.OIDC_START_FAILED":
+    "Scryer не удалось начать вход. Попробуйте ещё раз.",
+  "auth.signInWithOidc": "Войти через {{name}}",
+  "auth.oidcRedirecting": "Открываем {{name}}…",
+  "auth.oidcCompleting": "Завершение входа…",
+  "auth.oidcSignInFailed":
+    "Не удалось выполнить единый вход. Попробуйте ещё раз.",
+  "settings.oidcTitle": "OpenID Connect (единый вход)",
+  "settings.oidcHelp":
+    "Позволяет входить через провайдера OpenID Connect, например Authentik. Если создание пользователей включено, при первом входе создаётся пользователь Scryer. Участники групп администраторов становятся администраторами; у остальных новых пользователей нет доступа к библиотекам, пока вы его не предоставите.",
+  "settings.oidcEnabled": "Разрешить вход через OpenID Connect",
+  "settings.oidcDisplayName": "Подпись кнопки",
+  "settings.oidcDisplayNameHelp":
+    "Название провайдера на кнопке входа, например «Войти через Authentik».",
+  "settings.oidcIssuerUrl": "URL издателя",
+  "settings.oidcTestDiscovery": "Проверить discovery",
+  "settings.oidcDiscoveryOk": "Найден издатель {{issuer}}",
+  "settings.oidcDiscoveryFailed": "Discovery не удалось.",
+  "settings.oidcClientId": "ID клиента",
+  "settings.oidcClientSecret": "Секрет клиента",
+  "settings.oidcClientSecretSaved": "Секрет сохранён",
+  "settings.oidcClientSecretKeepHelp":
+    "Оставьте пустым, чтобы сохранить текущий секрет.",
+  "settings.oidcClientSecretClear": "Удалить секрет",
+  "settings.oidcClientSecretWillClear":
+    "Сохранённый секрет будет удалён при сохранении.",
+  "settings.oidcClientSecretKeep": "Оставить секрет",
+  "settings.oidcScopes": "Дополнительные scopes",
+  "settings.oidcScopesHelp": "Разделяйте scopes пробелами или запятыми.",
+  "settings.oidcGroupsClaim": "Claim групп",
+  "settings.oidcGroupsClaimHelp":
+    "Claim в ID-токене со списком групп пользователя.",
+  "settings.oidcAllowedGroups": "Разрешённые группы",
+  "settings.oidcAllowedGroupsHelp":
+    "Входить могут только участники этих групп. Оставьте пустым, чтобы разрешить всем. Разделяйте группы запятыми.",
+  "settings.oidcAdminGroups": "Группы администраторов",
+  "settings.oidcAdminGroupsHelp":
+    "Участники этих групп становятся администраторами. Разделяйте группы запятыми.",
+  "settings.oidcAutoCreateUsers": "Создавать пользователей при первом входе",
+  "settings.oidcAutoCreateUsersHelp":
+    "Если выключено, войти могут только те, чья учётная запись Scryer уже привязана.",
+  "settings.oidcRedirectUri": "URI перенаправления",
+  "settings.oidcRedirectUriHelp":
+    "Зарегистрируйте этот URI у своего провайдера идентификации.",
+  "settings.oidcRedirectUriNeedsPublicUrl":
+    "Сначала задайте публичный URL в разделе «Сеть». URI перенаправления строится по нему.",
+  "settings.oidcCopyRedirectUri": "Копировать URI перенаправления",
+  "settings.oidcRedirectUriCopied": "URI перенаправления скопирован.",
+  "settings.oidcCopyFailed":
+    "Не удалось скопировать. URI выделен, скопируйте его вручную.",
+  "settings.oidcSaved": "Настройки единого входа сохранены.",
+  "settings.oidcSaveFailed": "Не удалось сохранить настройки единого входа.",
+  "settings.oidcLoadFailed": "Не удалось загрузить настройки единого входа.",
+  "profile.oidcTitle": "Единый вход",
+  "profile.oidcDescription":
+    "Привяжите учётную запись {{name}}, чтобы входить с ней в Scryer.",
+  "profile.oidcLink": "Привязать учётную запись {{name}}",
+  "profile.oidcLinked": "Учётная запись единого входа привязана.",
+  "profile.oidcLinkFailed": "Не удалось привязать учётную запись.",
+  "profile.oidcLoadFailed":
+    "Не удалось загрузить ваши учётные записи единого входа.",
+  "profile.oidcLastSignIn": "Последний вход: {{date}}",
+  "profile.oidcNeverSignedIn": "Ещё не использовалась для входа",
+  "profile.oidcUnlinkTitle": "Отвязать эту учётную запись?",
+  "profile.oidcUnlinkDescription":
+    "Вы больше не сможете входить в Scryer через {{name}}. Позже её можно привязать снова.",
+  "profile.oidcUnlinked": "Учётная запись отвязана.",
+  "profile.oidcUnlinkFailed": "Не удалось отвязать учётную запись.",
 };
 
 export default ru;

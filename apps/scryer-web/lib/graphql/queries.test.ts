@@ -544,3 +544,24 @@ test("overview queries do not export old native or panel-detail documents", asyn
   assert.equal(Object.hasOwn(queries, "titlePanelDetailQuery"), false);
   assert.equal(Object.hasOwn(queries, "episodeMediaFilesQuery"), false);
 });
+
+test("sign-in and profile read the single sign-on option; invites do not", async () => {
+  const {
+    externalAuthInviteSourcesQuery,
+    externalAuthRuntimeSettingsQuery,
+    myOidcIdentitiesQuery,
+    oidcSettingsQuery,
+  } = await import("./queries.ts");
+  assert.match(externalAuthRuntimeSettingsQuery, /oidc \{\s*displayName\s*\}/);
+  assert.equal(externalAuthInviteSourcesQuery.includes("oidc"), false);
+  assert.match(
+    externalAuthInviteSourcesQuery,
+    /externalAuthRuntimeSettings \{/,
+  );
+  // The identity list shows who, where and when; it never reads the subject.
+  assert.equal(myOidcIdentitiesQuery.includes("subject"), false);
+  assert.match(myOidcIdentitiesQuery, /lastLoginAt/);
+  // The settings read reports whether a secret is saved, never the secret.
+  assert.match(oidcSettingsQuery, /clientSecretSet/);
+  assert.equal(/clientSecret\s/.test(oidcSettingsQuery), false);
+});
