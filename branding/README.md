@@ -1,11 +1,16 @@
-# The public build: Tessera
+# Tessera's name and logo
 
-The source in this repository stays Scryer, so that upstream changes merge
-cleanly. Builds that are published for other people carry another name,
-**Tessera**, because the Scryer name and logo are the Scryer project's
-trademarks. A distributed fork must use its own (see
+This project is Tessera, a fork of Scryer. The Scryer name and logo are the
+Scryer project's trademarks, and a distributed fork must use its own (see
 [TRADEMARK.md](../TRADEMARK.md)). Tessera is based on Scryer and is not an
 official Scryer build.
+
+What is already Tessera in the source: the repository, the README and docs,
+and the logo files in `apps/scryer-web/public` (they keep Scryer's file names,
+so no code had to change). What stays Scryer in the source, so that Scryer's
+updates merge cleanly and existing setups keep working: the code's names
+(crates, the `scryer` binary, `SCRYER_*` settings) and the interface text,
+which is renamed at build time.
 
 ## How a Tessera build is made
 
@@ -17,9 +22,10 @@ python3 scripts/rebrand.py --name Tessera --assets branding/tessera/public
 
 It:
 
-- replaces the brand files in `apps/scryer-web/public` (logo, icons,
-  favicon, sidebar lockups and the loading mark) with the files in
-  `branding/tessera/public`, which keep the same file names;
+- copies the files in `branding/tessera/public` over the logo files in
+  `apps/scryer-web/public` (logo, icons, favicon, sidebar lockups and the
+  loading mark). They are already Tessera's in the source; this puts them back
+  if an upstream merge brings Scryer's files;
 - replaces the name "Scryer" in the web interface: every locale, the page
   sources (tests excluded), `index.html` and the web app manifest. The page
   description and the version line on the System page say "based on
@@ -37,10 +43,9 @@ binary and environment variable names (`SCRYER_*`), and the URLs of the brand
 files. These are not the product's identity on screen; renaming them would
 break configuration and upstream compatibility.
 
-The CI workflow `.forgejo/workflows/build.yml` runs the script after it has
-built and pushed the private Scryer image, rebuilds, starts the result and
-checks that its page title is Tessera, then pushes the public image
-`ghcr.io/bloem-studios/tessera`.
+The CI workflow `.forgejo/workflows/build.yml` runs the script before it
+builds, starts the image and checks that its page title is Tessera, then
+pushes `ghcr.io/bloem-studios/tessera`.
 
 ## The logo
 
@@ -55,10 +60,11 @@ python3 branding/tessera/make_assets.py
 ```
 
 To use a designed logo instead, replace the files in
-`branding/tessera/public`, keeping their names and sizes.
+`branding/tessera/public`, keeping their names and sizes, and copy them to
+`apps/scryer-web/public`.
 
 ## Source for the public image
 
 The image is GPL-3.0 software. Its `org.opencontainers.image.source` label
-points at the public repository (github.com/Bloem-Studios/scryer), and `org.opencontainers.image.revision` at
-the exact commit it was built from, which is also pushed there.
+points at the public repository, github.com/Bloem-Studios/tessera, and
+`org.opencontainers.image.revision` at the exact commit it was built from.

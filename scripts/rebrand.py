@@ -2,9 +2,9 @@
 """Rebrand a checkout for a public build under another name.
 
 Scryer's name and logo are the Scryer project's trademarks (TRADEMARK.md):
-a distributed fork must use its own. The source stays Scryer, so upstream
-merges stay clean; CI runs this on a throwaway checkout right before it builds
-the public image. See branding/README.md.
+a distributed fork must use its own. The code keeps Scryer's names so that
+upstream merges stay clean; CI runs this on a throwaway checkout right before
+it builds the image. See branding/README.md.
 
   python3 scripts/rebrand.py --name Tessera --assets branding/tessera/public
 

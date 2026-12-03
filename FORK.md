@@ -1,8 +1,8 @@
-# About this fork
+# Tessera: a fork of Scryer
 
-This repository is a fork of **[Scryer](https://github.com/scryer-media/scryer)**, the self-hosted media manager
-for movies, series and anime made by the [Scryer project](https://www.scryer.media). It is not Scryer, and the
-Scryer project neither makes nor supports it.
+Tessera is a fork of **[Scryer](https://github.com/scryer-media/scryer)**, the self-hosted media manager for
+movies, series and anime made by the [Scryer project](https://www.scryer.media). It is not Scryer, and the Scryer
+project neither makes, endorses nor supports it.
 
 ## Thank you
 
@@ -10,14 +10,14 @@ Scryer is the work of its maintainers and contributors: the monitoring, searchin
 handling, the plugin system, the interface and its translations, the release engineering. This fork builds on all
 of it and changes very little. Thank you for making Scryer and for publishing it as free software.
 
-If Scryer is useful to you, please support the people who make it:
+If Tessera is useful to you, please support the people who made it possible:
 [donate](https://www.scryer.media/scryer/donate/) or
 [sponsor on Open Collective](https://opencollective.com/scryer-media/projects/scryer).
 
 ## Where to ask for help
 
-Problems with single sign-on, Tessera builds or anything else in this fork belong here:
-[Bloem-Studios/scryer issues](https://github.com/Bloem-Studios/scryer/issues). Please do not take them to the
+Problems with Tessera, its single sign-on or its builds belong here:
+[Bloem-Studios/tessera issues](https://github.com/Bloem-Studios/tessera/issues). Please do not take them to the
 Scryer project. If something also goes wrong in an official Scryer build, it is an upstream problem, and their
 [GitHub](https://github.com/scryer-media/scryer/issues), [Discord](https://discord.gg/SQmtZTanqm) and
 [Reddit](https://www.reddit.com/r/scryer_media/) are the places to report it.
@@ -57,25 +57,28 @@ Where it lives:
 Database migration 377 is the fork's own. An official Scryer build refuses to start on a database the fork has used,
 so back up before you switch ([details](docs/building-from-source.md#before-you-switch-an-existing-install)).
 
-### Building, images and the name Tessera
+### The name Tessera, building and images
 
 - **[docs/building-from-source.md](docs/building-from-source.md)** explains how to build and run the fork, since
   official releases and images do not contain it.
 - **CI** runs on Forgejo Actions (`.forgejo/workflows/build.yml`): the web checks, the single sign-on tests, and the
-  container images. Upstream's GitHub workflows are kept for merging, but they do not run here.
-- **Container image:** `docker/fork.Dockerfile`, a Debian-based image with the same `/config` layout and
-  environment as upstream's.
-- **Tessera:** the Scryer name and logo are the Scryer project's trademarks ([TRADEMARK.md](TRADEMARK.md)), so the
-  fork's public builds use their own name and logo. The source stays Scryer, which keeps upstream merges clean;
-  `scripts/rebrand.py` renames a throwaway copy at build time. See [branding/README.md](branding/README.md).
-  The public image is `ghcr.io/bloem-studios/tessera`.
+  container image. Upstream's GitHub workflows are kept for merging, but they do not run here.
+- **Container image:** `ghcr.io/bloem-studios/tessera`, from `docker/fork.Dockerfile`: Debian-based, with the same
+  `/config` layout and environment as Scryer's image.
+- **The name:** the Scryer name and logo are the Scryer project's trademarks ([TRADEMARK.md](TRADEMARK.md)), so
+  the fork has its own: Tessera, with a four-tile mosaic logo. The repository, README and docs use it, the Scryer
+  logo files in the web interface are replaced by Tessera's, and the Scryer brand images under `docs/img` are
+  removed. The code keeps Scryer's names (crates, the `scryer` binary, `SCRYER_*` settings, the text in the
+  source) so that upstream merges stay clean and existing setups keep working; `scripts/rebrand.py` renames the
+  text in a throwaway copy at build time. See [branding/README.md](branding/README.md).
 - **Self-upgrade off:** the image sets `SCRYER_DISABLE_SELF_UPGRADE=true`, because Scryer's updater installs
   official releases, which would replace the fork.
 
 ### Documentation
 
-This file, the fork notice at the top of the README, the single sign-on guide, the build guide, and short notes in
-`docs/getting-started.md`.
+This file, a README of Tessera's own (Scryer's README is at
+[github.com/scryer-media/scryer](https://github.com/scryer-media/scryer)), the single sign-on guide, the build
+guide, and short notes in `docs/getting-started.md`.
 
 ## Keeping up with upstream
 
@@ -85,5 +88,5 @@ the build guide).
 
 ## Licence
 
-Scryer is licensed under the [GNU General Public License v3.0](LICENSE), and so is this fork. The Scryer name and
+Scryer is licensed under the [GNU General Public License v3.0](LICENSE), and so is Tessera. The Scryer name and
 logo are not covered by that licence; see [TRADEMARK.md](TRADEMARK.md).

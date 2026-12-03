@@ -1,4 +1,4 @@
-# The fork's container image, built by .forgejo/workflows/build.yml from glibc
+# Tessera's container image, built by .forgejo/workflows/build.yml from glibc
 # binaries (upstream's scryer.Dockerfile takes static musl binaries on Alpine).
 # The context holds amd64/scryer and amd64/scryer-launcher. Runtime layout and
 # environment match upstream's image, so its /config volume and PUID/PGID work
@@ -25,7 +25,7 @@ VOLUME /config
 ENV PUID=1000
 ENV PGID=1000
 ENV SCRYER_PACKAGE=docker
-# The built-in updater installs official releases, never this fork. Docker
+# The built-in updater installs official releases, never Tessera. Docker
 # already turns it off; say so explicitly as well.
 ENV SCRYER_DISABLE_SELF_UPGRADE=true
 ENV TZ=Etc/UTC

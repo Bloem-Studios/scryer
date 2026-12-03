@@ -1,132 +1,86 @@
-# This is a fork of Scryer
-
-> **This repository is a fork of [Scryer](https://github.com/scryer-media/scryer), made by the
-> [Scryer project](https://www.scryer.media). It is not Scryer, and it is not made or supported by the Scryer
-> project.** Please do not report problems with this fork to them; open an issue in
-> [Bloem-Studios/scryer](https://github.com/Bloem-Studios/scryer/issues) instead.
->
-> The fork adds [single sign-on with OpenID Connect](docs/single-sign-on.md) (for example through Authentik) and
-> nothing else of substance. Its public builds are called **Tessera**, because the Scryer name and logo belong to the
-> Scryer project ([TRADEMARK.md](TRADEMARK.md)). What changed, and why: [FORK.md](FORK.md). How to build and run it:
-> [docs/building-from-source.md](docs/building-from-source.md).
-
-**Thank you** to the Scryer maintainers and contributors. Everything here is their work: the media management, the
-anime handling, the plugin system, the interface and its fourteen languages. This fork only adds a sign-in option on
-top. If Scryer is useful to you, please [support the Scryer project](https://www.scryer.media/scryer/donate/).
-
-Everything below this line is the upstream project's README, unchanged except where it says so.
-
----
-
 <p align="center">
-  <a href="https://github.com/scryer-media/scryer/releases"><img src="https://img.shields.io/github/v/release/scryer-media/scryer" alt="Release" /></a>
-  <a href="https://securityscorecards.dev/viewer/?uri=github.com/scryer-media/scryer"><img src="https://api.scorecard.dev/projects/github.com/scryer-media/scryer/badge" alt="OpenSSF Scorecard" /></a>
-  <a href="https://www.bestpractices.dev/projects/14165"><img src="https://www.bestpractices.dev/projects/14165/badge"></a>
-</p>
-<p align="center">
-  <a href="https://www.scryer.media/scryer/donate/"><img src="https://img.shields.io/badge/Donate-%E2%9D%A4%EF%B8%8F-db61a2?logo=githubsponsors&logoColor=white" alt="Donate to Scryer" /></a>
-  <a href="https://www.reddit.com/r/scryer_media/"><img src="https://img.shields.io/badge/Reddit-r%2Fscryer__media-FF4500?logo=reddit&logoColor=white" alt="Scryer on Reddit" /></a>
-  <a href="https://discord.gg/SQmtZTanqm"><img src="https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white" alt="Scryer on Discord" /></a>
-</p>
-<hr/>
-
-<p align="center">
-  <img src="docs/img/scryer-introduction.webp" alt="Introducing Scryer" width="960" />
-  <img src="docs/img/scryer-overview.webp" alt="Introducing Scryer" width="960" href="https://www.scryer.media/scryer/" target="_blank"/>
-</p>
-<p align="center">
-  <a href="https://www.reddit.com/r/scryer_media/"><img alt="Join us on Reddit!" src="docs/img/Scryer_Reddit.webp" width="47.3%" /></a>
-  <a href="https://discord.gg/RAVvb2enhz"><img alt="Join us on Discord!" src="docs/img/Scryer_Discord.webp" width="47.3%" /></a>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="branding/tessera/public/scryer-lockup-light.webp" />
+    <img src="branding/tessera/public/scryer-lockup-dark.webp" alt="Tessera" width="221" />
+  </picture>
 </p>
 
+# Tessera
 
-<h3 align="center">
-    <a href="https://www.scryer.media/scryer/docs/installation/"><h3>Getting Started Guide<h3></a>
-</h3>
+Tessera is a self-hosted media manager for movies, series and anime, with single sign-on through OpenID Connect
+providers such as Authentik.
 
-<p align="center">
-For more information about the tool, please visit the <a href="https://www.scryer.media/scryer">official webiste</a>
-</p>
+> **Tessera is a fork of [Scryer](https://github.com/scryer-media/scryer), made by the
+> [Scryer project](https://www.scryer.media).** Almost all of Tessera is their work. Tessera adds
+> [single sign-on](docs/single-sign-on.md) and has its own name and logo, because the Scryer name and logo belong to
+> the Scryer project ([TRADEMARK.md](TRADEMARK.md)). Tessera is not made, endorsed or supported by the Scryer
+> project, so please do not report Tessera problems to them; open an
+> [issue here](https://github.com/Bloem-Studios/tessera/issues) instead. What the fork changes: [FORK.md](FORK.md).
 
-## What Scryer Is
+## Thank you, Scryer
 
-Scryer is a self-hosted media management application for movies, TV series, and anime.
+Thank you to the Scryer maintainers and contributors. Everything Tessera does beyond signing in comes from Scryer:
+the monitoring, searching and importing, the anime handling, the plugin system, the interface and its fourteen
+languages. If you find Tessera useful, please support the people who made it possible:
+[donate to Scryer](https://www.scryer.media/scryer/donate/) or
+[sponsor it on Open Collective](https://opencollective.com/scryer-media/projects/scryer).
 
-At a high level, it:
+## What it does
 
-- monitors libraries and tracked titles
-- searches for releases through indexers
-- evaluates releases against quality and rules policies
-- coordinates downloads and imports
-- organizes your files for media servers
-- manages subtitles (finds missing ones, time aligns when needed)
-- deeply multi-lingual, interface and metadata (where available)
-- helps you discover new media based on trends and what you already have
-- *(this fork only)* supports single sign-on through an OpenID Connect provider such as Authentik ([guide](docs/single-sign-on.md))
+From Scryer, Tessera:
 
-All packaged inside one binary.
+- monitors libraries and tracked titles;
+- searches for releases through indexers;
+- evaluates releases against quality and rules policies;
+- coordinates downloads and imports;
+- organizes your files for media servers (Jellyfin, Plex, Emby);
+- manages subtitles: finds missing ones and aligns their timing when needed;
+- speaks fourteen languages, in the interface and in metadata where available;
+- helps you discover new media based on trends and what you already have;
+- understands anime: several anime data sources (AniDB, AniList, MyAnimeList and more), anime season and episode
+  numbering, episode and multi-season packs, and filler or canon episodes.
 
-Conceptually it is "Sonarr + Radarr + Seerr + Bazarr, with some extra bits from other *arr tools", however Scryer is a single machine-code compiled binary that runs very efficiently compared to the *arr tools.
+It is one compiled binary with an embedded web interface, a GraphQL API, SQLite or PostgreSQL storage, and a plugin
+runtime for indexers, download clients, subtitle providers and notifications.
 
-Scryer also handles Anime much better than the Arr tools, it uses multiple anime datasources (anidb, anilist, MAL, etc), understands the nuances of anime season and episode numbering, handles episode and multiseason packs cleanly, and even knows which episodes and movies are filler or canon!
+Tessera adds:
 
-You can read more in the [Arr comparison doc](https://www.scryer.media/scryer/docs/comparison/sonarr-radarr/)
+- **Single sign-on with OpenID Connect**, next to password and passkey login: sign in through Authentik, Keycloak,
+  Authelia, Pocket ID or another provider, create users on first sign-in, limit sign-in to groups and make a group's
+  members administrators. See [docs/single-sign-on.md](docs/single-sign-on.md).
 
-*Scryer was written from scratch and has no affiliation with the Servarr tools*
+## Run it
 
-## Technical Overview
+With Docker (amd64):
 
-Scryer ships as a single Rust binary with:
+```bash
+docker run -d --name tessera -p 8080:8080 -v /srv/tessera:/config \
+  -e PUID=1000 -e PGID=1000 \
+  -e SCRYER_PUBLIC_URL=https://tessera.example.com \
+  ghcr.io/bloem-studios/tessera:main
+```
 
-- an embedded web UI
-- a GraphQL API
-- SQLite- or PostgreSQL-backed application state
-- a plugin runtime for indexers, download clients, subtitle providers, and notifications
+Or build it from source: [docs/building-from-source.md](docs/building-from-source.md). Settings still use Scryer's
+names (`SCRYER_*` variables, the `scryer` binary), so Scryer's own documentation applies to them.
 
-## Architecture
+**Moving from Scryer?** Back up first. Tessera adds a database table that official Scryer builds do not know, so an
+official build will not start on the database afterwards without that backup
+([details](docs/building-from-source.md#before-you-switch-an-existing-install)).
 
-![How Scryer fits into your media system](docs/img/scryer-architecture.webp)
+## For coding agents
 
-## Sponsors
-
-Thank you to everyone sponsoring Scryer! [Become a sponsor](https://opencollective.com/scryer-media/projects/scryer).
-
-[![Scryer sponsors on Open Collective](https://opencollective.com/scryer/backers.svg?width=890&button=false)](https://opencollective.com/scryer-media/projects/scryer)
-
-## Docker
-
-Scryer publishes a first-party container image. It is built from the upstream project and does not include this
-fork's single sign-on:
-
-- `ghcr.io/scryer-media/scryer:latest`
-- `ghcr.io/scryer-media/scryer:<minor>-latest`
-   - `<minor>-latest` tracks the `0.<minor>.x` release line it was built from
-
-## For Coding Agents
-
-If you are an AI agent helping someone set up, configure, migrate to, or troubleshoot Scryer, start with the skills in [skills/](skills/). Read [skills/scryer-connect/SKILL.md](skills/scryer-connect/SKILL.md) first; it explains how to reach a running instance with an API key, and the other skills build on it.
-
-Scryer also serves an MCP endpoint at `POST <scryer-url>/mcp`, authenticated with the same API key. It runs the operations the skills ship, so an MCP client can use it in place of the skills' shell runner.
-
-## Unraid & TrueNAS
-
-- [Unraid community appication](https://ca.unraid.net/apps/scryer-1ess99l0zy36id)
-- [TrueNAS community appication](https://apps.truenas.com/catalog/scryer_community/)
-
-For other installation methods (windows, mac, linux), please see the [website docs](https://www.scryer.media/scryer/docs/installation/)
-
-### Support
-If you're facing any issues with installation or issues, feel free to use any of our social platforms (Discord, Reddit, Github) for support!
-
+If you are an AI agent helping someone set up, configure or troubleshoot Tessera, start with the skills in
+[skills/](skills/), which come from Scryer and apply unchanged. Read [skills/scryer-connect/SKILL.md](skills/scryer-connect/SKILL.md)
+first; it explains how to reach a running instance with an API key. The server also has an MCP endpoint at
+`POST <url>/mcp`, authenticated with the same key.
 
 ## Development
 
-- [Contributing guide](CONTRIBUTING.md)
-- [Architecture notes](ARCHITECTURE.md)
-- [Issues](https://github.com/scryer-media/scryer/issues)
+The code keeps Scryer's names (crates, binary, settings) so that Scryer's updates merge cleanly. Public builds are
+renamed at build time by `scripts/rebrand.py` ([branding/README.md](branding/README.md)). Scryer's
+[contributing guide](CONTRIBUTING.md) and [architecture notes](ARCHITECTURE.md) apply.
 
-For installation, upgrade guidance, and end-user documentation, use the website links at the top of this file.
+## Licence
 
-<p align="center">
-  <a href="https://www.scryer.media/scryer/donate/"><img src="docs/img/scryer-donate.webp" alt="Donate to Scryer" /></a>
-</p>
+Tessera is free software under the [GNU General Public License v3.0](LICENSE), like Scryer. The Scryer name and logo
+are trademarks of the Scryer project and are not covered by that licence ([TRADEMARK.md](TRADEMARK.md)).
