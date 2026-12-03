@@ -1318,7 +1318,7 @@ fn reject_redirect_uri_fragment(url: &Url) -> AppResult<()> {
 
 // OAuth PKCE S256 challenge, fixed by RFC 7636.
 #[allow(clippy::disallowed_methods)]
-fn pkce_s256_challenge(code_verifier: &str) -> String {
+pub(crate) fn pkce_s256_challenge(code_verifier: &str) -> String {
     URL_SAFE_NO_PAD.encode(digest::digest(&digest::SHA256, code_verifier.as_bytes()).as_ref())
 }
 

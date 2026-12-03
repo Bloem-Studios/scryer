@@ -402,6 +402,9 @@ pub enum HashDomain {
     McpConfirmationToken,
     /// Operation and variables covered by an MCP confirmation.
     McpConfirmationBinding,
+    /// OpenID Connect flow secrets held in memory: sign-in states, link
+    /// intents, login tickets and browser bindings.
+    OidcFlowSecret,
 }
 
 impl HashDomain {
@@ -433,6 +436,7 @@ impl HashDomain {
             Self::GatewayCompatibilityPollPhase => "scryer.metadata-gateway.poll-phase.v1",
             Self::McpConfirmationToken => "scryer.mcp.confirmation-token.v1",
             Self::McpConfirmationBinding => "scryer.mcp.confirmation-binding.v1",
+            Self::OidcFlowSecret => "scryer.oidc.flow-secret.v1",
         }
     }
 }
