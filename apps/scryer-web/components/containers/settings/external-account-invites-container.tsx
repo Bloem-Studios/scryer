@@ -12,7 +12,7 @@ import {
   unlinkExternalAccountMutation,
 } from "@/lib/graphql/mutations";
 import {
-  externalAuthRuntimeSettingsQuery,
+  externalAuthInviteSourcesQuery,
   externalAccountInvitesQuery,
   mediaServerUsersQuery,
   usersQuery,
@@ -124,7 +124,7 @@ export function ExternalAccountInvitesContainer({
             .query<{
               externalAuthRuntimeSettings?: ExternalAuthRuntimeSettings;
             }>(
-              externalAuthRuntimeSettingsQuery,
+              externalAuthInviteSourcesQuery,
               {},
               { requestPolicy: "network-only" },
             )

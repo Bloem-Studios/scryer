@@ -13920,6 +13920,113 @@ const en: LocaleDictionary = {
     "The other title or its file no longer exists.",
   "error.reason.FILM_LINK_UNEXPECTED_FAILURE":
     "The shared film file could not be handled because of an unexpected error.",
+  "error.reason.OIDC_NOT_CONFIGURED":
+    "Single sign-on is not set up on this server.",
+  "error.reason.OIDC_SIGN_IN_UNAVAILABLE":
+    "Sign-in is turned off on this server, so single sign-on is unavailable too.",
+  "error.reason.OIDC_PUBLIC_URL_REQUIRED":
+    "Set the public URL under Network before using single sign-on. Scryer builds its redirect URI from it.",
+  "error.reason.OIDC_SETTINGS_INCOMPLETE":
+    "To turn on single sign-on, enter an issuer URL, a client ID and a button label.",
+  "error.reason.OIDC_ISSUER_URL_INVALID":
+    "The issuer URL must be an absolute http or https URL without a user name, password, query or fragment.",
+  "error.reason.OIDC_SETTINGS_INVALID":
+    "A single sign-on setting is too long, or a scope, claim or group name contains characters that are not allowed.",
+  "error.reason.OIDC_DISCOVERY_FAILED":
+    "Scryer could not read the provider's discovery document or signing keys. Check the issuer URL and that Scryer can reach the provider.",
+  "error.reason.OIDC_STATE_INVALID":
+    "This sign-in request expired, was already used or was started in another browser. Start again.",
+  "error.reason.OIDC_PROVIDER_ERROR":
+    "The identity provider refused or cancelled the sign-in.",
+  "error.reason.OIDC_TOKEN_EXCHANGE_FAILED":
+    "The identity provider did not complete the sign-in. Check the client ID and client secret.",
+  "error.reason.OIDC_ID_TOKEN_INVALID":
+    "The identity provider's response could not be verified.",
+  "error.reason.OIDC_GROUP_NOT_ALLOWED":
+    "Your account is not in a group that is allowed to sign in to Scryer.",
+  "error.reason.OIDC_ACCOUNT_NOT_PROVISIONED":
+    "No Scryer account is linked to this sign-in, and new accounts are not created automatically. Ask an administrator for access.",
+  "error.reason.OIDC_ACCOUNT_DISABLED":
+    "The Scryer account linked to this sign-in is not allowed to sign in.",
+  "error.reason.OIDC_TICKET_INVALID":
+    "This sign-in expired or was already used. Sign in again.",
+  "error.reason.OIDC_IDENTITY_LINKED_ELSEWHERE":
+    "This account is already linked to another Scryer user.",
+  "error.reason.OIDC_ALREADY_LINKED":
+    "You already have an account from this provider linked.",
+  "error.reason.OIDC_LINK_INTENT_INVALID":
+    "This link request expired or was already used. Start again from your profile.",
+  "error.reason.OIDC_USERNAME_UNAVAILABLE":
+    "Scryer could not find a free user name for your new account. Ask an administrator to create it.",
+  "error.reason.OIDC_IDENTITY_NOT_FOUND":
+    "That linked account was not found. It may already have been unlinked.",
+  "error.reason.OIDC_LAST_SIGN_IN_METHOD":
+    "This is your only way to sign in. Set a password or link another account before unlinking it.",
+  "error.reason.OIDC_START_FAILED":
+    "Scryer could not start the sign-in. Try again.",
+  "auth.signInWithOidc": "Sign in with {{name}}",
+  "auth.oidcRedirecting": "Opening {{name}}…",
+  "auth.oidcCompleting": "Finishing sign-in…",
+  "auth.oidcSignInFailed": "Single sign-on failed. Try again.",
+  "settings.oidcTitle": "OpenID Connect (single sign-on)",
+  "settings.oidcHelp":
+    "Let people sign in with an OpenID Connect provider such as Authentik. When user creation is on, a Scryer user is created the first time someone signs in. Members of the admin groups become administrators; other new users have no library access until you grant it.",
+  "settings.oidcEnabled": "Allow sign-in with OpenID Connect",
+  "settings.oidcDisplayName": "Button label",
+  "settings.oidcDisplayNameHelp":
+    "The provider name on the sign-in button, as in “Sign in with Authentik”.",
+  "settings.oidcIssuerUrl": "Issuer URL",
+  "settings.oidcTestDiscovery": "Test discovery",
+  "settings.oidcDiscoveryOk": "Found issuer {{issuer}}",
+  "settings.oidcDiscoveryFailed": "Discovery failed.",
+  "settings.oidcClientId": "Client ID",
+  "settings.oidcClientSecret": "Client secret",
+  "settings.oidcClientSecretSaved": "A secret is saved",
+  "settings.oidcClientSecretKeepHelp": "Leave empty to keep the saved secret.",
+  "settings.oidcClientSecretClear": "Clear secret",
+  "settings.oidcClientSecretWillClear":
+    "The saved secret is removed when you save.",
+  "settings.oidcClientSecretKeep": "Keep secret",
+  "settings.oidcScopes": "Additional scopes",
+  "settings.oidcScopesHelp": "Separate scopes with spaces or commas.",
+  "settings.oidcGroupsClaim": "Groups claim",
+  "settings.oidcGroupsClaimHelp":
+    "The ID token claim that lists the user's groups.",
+  "settings.oidcAllowedGroups": "Allowed groups",
+  "settings.oidcAllowedGroupsHelp":
+    "Only members of these groups may sign in. Leave empty to allow everyone. Separate groups with commas.",
+  "settings.oidcAdminGroups": "Admin groups",
+  "settings.oidcAdminGroupsHelp":
+    "Members of these groups become administrators. Separate groups with commas.",
+  "settings.oidcAutoCreateUsers": "Create users on first sign-in",
+  "settings.oidcAutoCreateUsersHelp":
+    "When off, only people whose Scryer account is already linked can sign in.",
+  "settings.oidcRedirectUri": "Redirect URI",
+  "settings.oidcRedirectUriHelp":
+    "Register this URI with your identity provider.",
+  "settings.oidcRedirectUriNeedsPublicUrl":
+    "Set the public URL under Network first. The redirect URI is built from it.",
+  "settings.oidcCopyRedirectUri": "Copy redirect URI",
+  "settings.oidcRedirectUriCopied": "Redirect URI copied.",
+  "settings.oidcCopyFailed":
+    "Could not copy. The URI is selected so you can copy it yourself.",
+  "settings.oidcSaved": "Single sign-on settings saved.",
+  "settings.oidcSaveFailed": "Could not save the single sign-on settings.",
+  "settings.oidcLoadFailed": "Could not load the single sign-on settings.",
+  "profile.oidcTitle": "Single sign-on",
+  "profile.oidcDescription":
+    "Link your {{name}} account to sign in to Scryer with it.",
+  "profile.oidcLink": "Link {{name}} account",
+  "profile.oidcLinked": "Single sign-on account linked.",
+  "profile.oidcLinkFailed": "Could not link the account.",
+  "profile.oidcLoadFailed": "Could not load your single sign-on accounts.",
+  "profile.oidcLastSignIn": "Last sign-in: {{date}}",
+  "profile.oidcNeverSignedIn": "Not used to sign in yet",
+  "profile.oidcUnlinkTitle": "Unlink this account?",
+  "profile.oidcUnlinkDescription":
+    "You will no longer be able to sign in to Scryer with {{name}}. You can link it again later.",
+  "profile.oidcUnlinked": "Account unlinked.",
+  "profile.oidcUnlinkFailed": "Could not unlink the account.",
 };
 
 export default en;

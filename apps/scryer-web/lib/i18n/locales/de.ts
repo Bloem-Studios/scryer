@@ -14277,6 +14277,117 @@ const de: LocaleDictionary = {
     "Das Löschen einer gemeldeten Datei wird auf dieser Plattform nicht unterstützt. Markiere sie stattdessen als fehlerhaft.",
   "error.reason.MEDIA_RESTORE_MATCHES_BAD_FILE":
     "Dieses Element ist eine für seinen Titel als fehlerhaft markierte Datei. Bestätige, um sie wiederherzustellen und die Markierung aufzuheben.",
+  "error.reason.OIDC_NOT_CONFIGURED":
+    "Single Sign-On ist auf diesem Server nicht eingerichtet.",
+  "error.reason.OIDC_SIGN_IN_UNAVAILABLE":
+    "Die Anmeldung ist auf diesem Server ausgeschaltet, daher ist auch Single Sign-On nicht verfügbar.",
+  "error.reason.OIDC_PUBLIC_URL_REQUIRED":
+    "Lege unter Netzwerk die öffentliche URL fest, bevor du Single Sign-On verwendest. Scryer bildet daraus die Weiterleitungs-URI.",
+  "error.reason.OIDC_SETTINGS_INCOMPLETE":
+    "Um Single Sign-On einzuschalten, gib eine Aussteller-URL, eine Client-ID und eine Schaltflächenbeschriftung ein.",
+  "error.reason.OIDC_ISSUER_URL_INVALID":
+    "Die Aussteller-URL muss eine absolute http- oder https-URL ohne Benutzername, Passwort, Query oder Fragment sein.",
+  "error.reason.OIDC_SETTINGS_INVALID":
+    "Eine Single-Sign-On-Einstellung ist zu lang, oder ein Scope, Claim oder Gruppenname enthält unzulässige Zeichen.",
+  "error.reason.OIDC_DISCOVERY_FAILED":
+    "Scryer konnte das Discovery-Dokument oder die Signaturschlüssel des Anbieters nicht lesen. Prüfe die Aussteller-URL und ob Scryer den Anbieter erreicht.",
+  "error.reason.OIDC_STATE_INVALID":
+    "Diese Anmeldeanfrage ist abgelaufen, wurde bereits verwendet oder in einem anderen Browser begonnen. Beginne erneut.",
+  "error.reason.OIDC_PROVIDER_ERROR":
+    "Der Identitätsanbieter hat die Anmeldung abgelehnt oder abgebrochen.",
+  "error.reason.OIDC_TOKEN_EXCHANGE_FAILED":
+    "Der Identitätsanbieter hat die Anmeldung nicht abgeschlossen. Prüfe Client-ID und Client-Secret.",
+  "error.reason.OIDC_ID_TOKEN_INVALID":
+    "Die Antwort des Identitätsanbieters konnte nicht überprüft werden.",
+  "error.reason.OIDC_GROUP_NOT_ALLOWED":
+    "Dein Konto ist in keiner Gruppe, die sich bei Scryer anmelden darf.",
+  "error.reason.OIDC_ACCOUNT_NOT_PROVISIONED":
+    "Mit dieser Anmeldung ist kein Scryer-Konto verknüpft, und neue Konten werden nicht automatisch angelegt. Bitte einen Administrator um Zugang.",
+  "error.reason.OIDC_ACCOUNT_DISABLED":
+    "Das mit dieser Anmeldung verknüpfte Scryer-Konto darf sich nicht anmelden.",
+  "error.reason.OIDC_TICKET_INVALID":
+    "Diese Anmeldung ist abgelaufen oder wurde bereits verwendet. Melde dich erneut an.",
+  "error.reason.OIDC_IDENTITY_LINKED_ELSEWHERE":
+    "Dieses Konto ist bereits mit einem anderen Scryer-Benutzer verknüpft.",
+  "error.reason.OIDC_ALREADY_LINKED":
+    "Du hast bereits ein Konto dieses Anbieters verknüpft.",
+  "error.reason.OIDC_LINK_INTENT_INVALID":
+    "Diese Verknüpfungsanfrage ist abgelaufen oder wurde bereits verwendet. Beginne in deinem Profil erneut.",
+  "error.reason.OIDC_USERNAME_UNAVAILABLE":
+    "Scryer konnte keinen freien Benutzernamen für dein neues Konto finden. Bitte einen Administrator, es anzulegen.",
+  "error.reason.OIDC_IDENTITY_NOT_FOUND":
+    "Das verknüpfte Konto wurde nicht gefunden. Möglicherweise wurde es bereits getrennt.",
+  "error.reason.OIDC_LAST_SIGN_IN_METHOD":
+    "Dies ist deine einzige Möglichkeit, dich anzumelden. Lege ein Passwort fest oder verknüpfe ein anderes Konto, bevor du es trennst.",
+  "error.reason.OIDC_START_FAILED":
+    "Scryer konnte die Anmeldung nicht starten. Versuche es erneut.",
+  "auth.signInWithOidc": "Mit {{name}} anmelden",
+  "auth.oidcRedirecting": "{{name}} wird geöffnet …",
+  "auth.oidcCompleting": "Anmeldung wird abgeschlossen …",
+  "auth.oidcSignInFailed": "Single Sign-On fehlgeschlagen. Versuche es erneut.",
+  "settings.oidcTitle": "OpenID Connect (Single Sign-On)",
+  "settings.oidcHelp":
+    "Ermöglicht die Anmeldung über einen OpenID-Connect-Anbieter wie Authentik. Ist das Anlegen von Benutzern eingeschaltet, wird bei der ersten Anmeldung ein Scryer-Benutzer angelegt. Mitglieder der Admin-Gruppen werden Administratoren; andere neue Benutzer haben keinen Zugriff auf Bibliotheken, bis du ihn gewährst.",
+  "settings.oidcEnabled": "Anmeldung mit OpenID Connect erlauben",
+  "settings.oidcDisplayName": "Schaltflächenbeschriftung",
+  "settings.oidcDisplayNameHelp":
+    "Der Anbietername auf der Anmeldeschaltfläche, etwa „Mit Authentik anmelden“.",
+  "settings.oidcIssuerUrl": "Aussteller-URL",
+  "settings.oidcTestDiscovery": "Discovery testen",
+  "settings.oidcDiscoveryOk": "Aussteller {{issuer}} gefunden",
+  "settings.oidcDiscoveryFailed": "Discovery fehlgeschlagen.",
+  "settings.oidcClientId": "Client-ID",
+  "settings.oidcClientSecret": "Client-Secret",
+  "settings.oidcClientSecretSaved": "Ein Secret ist gespeichert",
+  "settings.oidcClientSecretKeepHelp":
+    "Leer lassen, um das gespeicherte Secret zu behalten.",
+  "settings.oidcClientSecretClear": "Secret löschen",
+  "settings.oidcClientSecretWillClear":
+    "Das gespeicherte Secret wird beim Speichern entfernt.",
+  "settings.oidcClientSecretKeep": "Secret behalten",
+  "settings.oidcScopes": "Zusätzliche Scopes",
+  "settings.oidcScopesHelp": "Trenne Scopes mit Leerzeichen oder Kommas.",
+  "settings.oidcGroupsClaim": "Gruppen-Claim",
+  "settings.oidcGroupsClaimHelp":
+    "Der Claim im ID-Token, der die Gruppen des Benutzers auflistet.",
+  "settings.oidcAllowedGroups": "Erlaubte Gruppen",
+  "settings.oidcAllowedGroupsHelp":
+    "Nur Mitglieder dieser Gruppen dürfen sich anmelden. Leer lassen, um alle zuzulassen. Trenne Gruppen mit Kommas.",
+  "settings.oidcAdminGroups": "Admin-Gruppen",
+  "settings.oidcAdminGroupsHelp":
+    "Mitglieder dieser Gruppen werden Administratoren. Trenne Gruppen mit Kommas.",
+  "settings.oidcAutoCreateUsers": "Benutzer bei der ersten Anmeldung anlegen",
+  "settings.oidcAutoCreateUsersHelp":
+    "Wenn ausgeschaltet, können sich nur Personen anmelden, deren Scryer-Konto bereits verknüpft ist.",
+  "settings.oidcRedirectUri": "Weiterleitungs-URI",
+  "settings.oidcRedirectUriHelp":
+    "Registriere diese URI bei deinem Identitätsanbieter.",
+  "settings.oidcRedirectUriNeedsPublicUrl":
+    "Lege zuerst unter Netzwerk die öffentliche URL fest. Die Weiterleitungs-URI wird daraus gebildet.",
+  "settings.oidcCopyRedirectUri": "Weiterleitungs-URI kopieren",
+  "settings.oidcRedirectUriCopied": "Weiterleitungs-URI kopiert.",
+  "settings.oidcCopyFailed":
+    "Kopieren nicht möglich. Die URI ist markiert, damit du sie selbst kopieren kannst.",
+  "settings.oidcSaved": "Single-Sign-On-Einstellungen gespeichert.",
+  "settings.oidcSaveFailed":
+    "Single-Sign-On-Einstellungen konnten nicht gespeichert werden.",
+  "settings.oidcLoadFailed":
+    "Single-Sign-On-Einstellungen konnten nicht geladen werden.",
+  "profile.oidcTitle": "Single Sign-On",
+  "profile.oidcDescription":
+    "Verknüpfe dein {{name}}-Konto, um dich damit bei Scryer anzumelden.",
+  "profile.oidcLink": "{{name}}-Konto verknüpfen",
+  "profile.oidcLinked": "Single-Sign-On-Konto verknüpft.",
+  "profile.oidcLinkFailed": "Konto konnte nicht verknüpft werden.",
+  "profile.oidcLoadFailed":
+    "Deine Single-Sign-On-Konten konnten nicht geladen werden.",
+  "profile.oidcLastSignIn": "Letzte Anmeldung: {{date}}",
+  "profile.oidcNeverSignedIn": "Noch nicht zur Anmeldung verwendet",
+  "profile.oidcUnlinkTitle": "Dieses Konto trennen?",
+  "profile.oidcUnlinkDescription":
+    "Du kannst dich dann nicht mehr mit {{name}} bei Scryer anmelden. Du kannst es später erneut verknüpfen.",
+  "profile.oidcUnlinked": "Konto getrennt.",
+  "profile.oidcUnlinkFailed": "Konto konnte nicht getrennt werden.",
 };
 
 export default de;

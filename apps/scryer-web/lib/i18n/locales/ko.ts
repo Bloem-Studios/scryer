@@ -13733,6 +13733,112 @@ const ko: LocaleDictionary = {
     "이 플랫폼에서는 신고된 파일을 삭제할 수 없습니다. 대신 불량으로 표시하세요.",
   "error.reason.MEDIA_RESTORE_MATCHES_BAD_FILE":
     "이 항목은 해당 타이틀의 불량 파일로 표시된 파일입니다. 복원하고 표시를 해제하려면 확인하세요.",
+  "error.reason.OIDC_NOT_CONFIGURED":
+    "이 서버에는 싱글 사인온이 설정되어 있지 않습니다.",
+  "error.reason.OIDC_SIGN_IN_UNAVAILABLE":
+    "이 서버에서 로그인이 꺼져 있어 싱글 사인온도 사용할 수 없습니다.",
+  "error.reason.OIDC_PUBLIC_URL_REQUIRED":
+    "싱글 사인온을 사용하기 전에 네트워크에서 공개 URL을 설정하세요. Scryer는 이 URL로 리디렉션 URI를 만듭니다.",
+  "error.reason.OIDC_SETTINGS_INCOMPLETE":
+    "싱글 사인온을 켜려면 발급자 URL, 클라이언트 ID, 버튼 레이블을 입력하세요.",
+  "error.reason.OIDC_ISSUER_URL_INVALID":
+    "발급자 URL은 사용자 이름, 비밀번호, 쿼리, 프래그먼트가 없는 절대 http 또는 https URL이어야 합니다.",
+  "error.reason.OIDC_SETTINGS_INVALID":
+    "싱글 사인온 설정이 너무 길거나, 스코프, 클레임 또는 그룹 이름에 허용되지 않는 문자가 있습니다.",
+  "error.reason.OIDC_DISCOVERY_FAILED":
+    "Scryer가 공급자의 디스커버리 문서 또는 서명 키를 읽지 못했습니다. 발급자 URL과 Scryer가 공급자에 연결할 수 있는지 확인하세요.",
+  "error.reason.OIDC_STATE_INVALID":
+    "이 로그인 요청이 만료되었거나 이미 사용되었거나 다른 브라우저에서 시작되었습니다. 다시 시작하세요.",
+  "error.reason.OIDC_PROVIDER_ERROR":
+    "ID 공급자가 로그인을 거부하거나 취소했습니다.",
+  "error.reason.OIDC_TOKEN_EXCHANGE_FAILED":
+    "ID 공급자가 로그인을 완료하지 않았습니다. 클라이언트 ID와 클라이언트 시크릿을 확인하세요.",
+  "error.reason.OIDC_ID_TOKEN_INVALID":
+    "ID 공급자의 응답을 검증할 수 없습니다.",
+  "error.reason.OIDC_GROUP_NOT_ALLOWED":
+    "계정이 Scryer 로그인이 허용된 그룹에 속해 있지 않습니다.",
+  "error.reason.OIDC_ACCOUNT_NOT_PROVISIONED":
+    "이 로그인에 연결된 Scryer 계정이 없으며 새 계정은 자동으로 만들어지지 않습니다. 관리자에게 접근 권한을 요청하세요.",
+  "error.reason.OIDC_ACCOUNT_DISABLED":
+    "이 로그인에 연결된 Scryer 계정은 로그인할 수 없습니다.",
+  "error.reason.OIDC_TICKET_INVALID":
+    "이 로그인이 만료되었거나 이미 사용되었습니다. 다시 로그인하세요.",
+  "error.reason.OIDC_IDENTITY_LINKED_ELSEWHERE":
+    "이 계정은 이미 다른 Scryer 사용자에 연결되어 있습니다.",
+  "error.reason.OIDC_ALREADY_LINKED":
+    "이 공급자의 계정이 이미 연결되어 있습니다.",
+  "error.reason.OIDC_LINK_INTENT_INVALID":
+    "이 연결 요청이 만료되었거나 이미 사용되었습니다. 프로필에서 다시 시작하세요.",
+  "error.reason.OIDC_USERNAME_UNAVAILABLE":
+    "Scryer가 새 계정에 사용할 수 있는 사용자 이름을 찾지 못했습니다. 관리자에게 계정 생성을 요청하세요.",
+  "error.reason.OIDC_IDENTITY_NOT_FOUND":
+    "연결된 계정을 찾을 수 없습니다. 이미 연결이 해제되었을 수 있습니다.",
+  "error.reason.OIDC_LAST_SIGN_IN_METHOD":
+    "이것이 유일한 로그인 방법입니다. 연결을 해제하기 전에 비밀번호를 설정하거나 다른 계정을 연결하세요.",
+  "error.reason.OIDC_START_FAILED":
+    "Scryer가 로그인을 시작하지 못했습니다. 다시 시도하세요.",
+  "auth.signInWithOidc": "{{name}}(으)로 로그인",
+  "auth.oidcRedirecting": "{{name}} 여는 중…",
+  "auth.oidcCompleting": "로그인을 완료하는 중…",
+  "auth.oidcSignInFailed": "싱글 사인온에 실패했습니다. 다시 시도하세요.",
+  "settings.oidcTitle": "OpenID Connect(싱글 사인온)",
+  "settings.oidcHelp":
+    "Authentik 같은 OpenID Connect 공급자로 로그인할 수 있게 합니다. 사용자 생성이 켜져 있으면 처음 로그인할 때 Scryer 사용자가 만들어집니다. 관리자 그룹 구성원은 관리자가 되며, 다른 새 사용자는 권한을 부여하기 전까지 라이브러리에 접근할 수 없습니다.",
+  "settings.oidcEnabled": "OpenID Connect 로그인 허용",
+  "settings.oidcDisplayName": "버튼 레이블",
+  "settings.oidcDisplayNameHelp":
+    "로그인 버튼에 표시할 공급자 이름입니다(예: “Authentik(으)로 로그인”).",
+  "settings.oidcIssuerUrl": "발급자 URL",
+  "settings.oidcTestDiscovery": "디스커버리 테스트",
+  "settings.oidcDiscoveryOk": "발급자 {{issuer}}을(를) 찾았습니다",
+  "settings.oidcDiscoveryFailed": "디스커버리에 실패했습니다.",
+  "settings.oidcClientId": "클라이언트 ID",
+  "settings.oidcClientSecret": "클라이언트 시크릿",
+  "settings.oidcClientSecretSaved": "시크릿이 저장되어 있습니다",
+  "settings.oidcClientSecretKeepHelp":
+    "저장된 시크릿을 유지하려면 비워 두세요.",
+  "settings.oidcClientSecretClear": "시크릿 지우기",
+  "settings.oidcClientSecretWillClear": "저장하면 저장된 시크릿이 삭제됩니다.",
+  "settings.oidcClientSecretKeep": "시크릿 유지",
+  "settings.oidcScopes": "추가 스코프",
+  "settings.oidcScopesHelp": "스코프는 공백이나 쉼표로 구분하세요.",
+  "settings.oidcGroupsClaim": "그룹 클레임",
+  "settings.oidcGroupsClaimHelp":
+    "사용자의 그룹을 나열하는 ID 토큰 클레임입니다.",
+  "settings.oidcAllowedGroups": "허용된 그룹",
+  "settings.oidcAllowedGroupsHelp":
+    "이 그룹의 구성원만 로그인할 수 있습니다. 모두 허용하려면 비워 두세요. 그룹은 쉼표로 구분하세요.",
+  "settings.oidcAdminGroups": "관리자 그룹",
+  "settings.oidcAdminGroupsHelp":
+    "이 그룹의 구성원은 관리자가 됩니다. 그룹은 쉼표로 구분하세요.",
+  "settings.oidcAutoCreateUsers": "첫 로그인 시 사용자 생성",
+  "settings.oidcAutoCreateUsersHelp":
+    "끄면 Scryer 계정이 이미 연결된 사람만 로그인할 수 있습니다.",
+  "settings.oidcRedirectUri": "리디렉션 URI",
+  "settings.oidcRedirectUriHelp": "이 URI를 ID 공급자에 등록하세요.",
+  "settings.oidcRedirectUriNeedsPublicUrl":
+    "먼저 네트워크에서 공개 URL을 설정하세요. 리디렉션 URI는 이 URL로 만들어집니다.",
+  "settings.oidcCopyRedirectUri": "리디렉션 URI 복사",
+  "settings.oidcRedirectUriCopied": "리디렉션 URI를 복사했습니다.",
+  "settings.oidcCopyFailed":
+    "복사하지 못했습니다. URI를 선택해 두었으니 직접 복사하세요.",
+  "settings.oidcSaved": "싱글 사인온 설정을 저장했습니다.",
+  "settings.oidcSaveFailed": "싱글 사인온 설정을 저장하지 못했습니다.",
+  "settings.oidcLoadFailed": "싱글 사인온 설정을 불러오지 못했습니다.",
+  "profile.oidcTitle": "싱글 사인온",
+  "profile.oidcDescription":
+    "{{name}} 계정을 연결하면 그 계정으로 Scryer에 로그인할 수 있습니다.",
+  "profile.oidcLink": "{{name}} 계정 연결",
+  "profile.oidcLinked": "싱글 사인온 계정을 연결했습니다.",
+  "profile.oidcLinkFailed": "계정을 연결하지 못했습니다.",
+  "profile.oidcLoadFailed": "싱글 사인온 계정을 불러오지 못했습니다.",
+  "profile.oidcLastSignIn": "마지막 로그인: {{date}}",
+  "profile.oidcNeverSignedIn": "아직 로그인에 사용하지 않음",
+  "profile.oidcUnlinkTitle": "이 계정의 연결을 해제할까요?",
+  "profile.oidcUnlinkDescription":
+    "더 이상 {{name}}(으)로 Scryer에 로그인할 수 없습니다. 나중에 다시 연결할 수 있습니다.",
+  "profile.oidcUnlinked": "계정 연결을 해제했습니다.",
+  "profile.oidcUnlinkFailed": "계정 연결을 해제하지 못했습니다.",
 };
 
 export default ko;

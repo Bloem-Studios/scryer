@@ -424,10 +424,51 @@ export type MediaServerConnectionAccount = {
   linked: boolean;
 };
 
+/** The single sign-on button the sign-in page offers. */
+export type OidcLoginOption = {
+  displayName: string;
+};
+
 export type ExternalAuthRuntimeSettings = {
   loginProviders: ExternalAccountProvider[];
   linkingProviders: ExternalAccountProvider[];
   connections: ExternalAuthRuntimeConnection[];
+  /** Null when OpenID Connect sign-in is unavailable; absent when not selected. */
+  oidc?: OidcLoginOption | null;
+};
+
+export type OidcSettings = {
+  enabled: boolean;
+  /** The provider name the sign-in button shows. */
+  displayName: string;
+  issuerUrl: string;
+  clientId: string;
+  /** Whether a client secret is saved; the secret itself is never read back. */
+  clientSecretSet: boolean;
+  scopes: string[];
+  groupsClaim: string;
+  allowedGroups: string[];
+  adminGroups: string[];
+  autoCreateUsers: boolean;
+  /** The callback URI to register with the provider; null until a public URL is set. */
+  redirectUri: string | null;
+};
+
+export type UpdateOidcSettingsInput = Omit<
+  OidcSettings,
+  "clientSecretSet" | "redirectUri"
+> & {
+  /** Omitted or null keeps the saved secret; an empty string clears it. */
+  clientSecret?: string | null;
+};
+
+export type OidcIdentity = {
+  id: string;
+  issuer: string;
+  username: string | null;
+  email: string | null;
+  displayName: string | null;
+  lastLoginAt: string | null;
 };
 
 export type LinkedAccount = {

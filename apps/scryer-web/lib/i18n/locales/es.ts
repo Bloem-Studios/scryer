@@ -14333,6 +14333,119 @@ const es: LocaleDictionary = {
     "Eliminar un archivo reportado no es compatible con esta plataforma. Márcalo como defectuoso en su lugar.",
   "error.reason.MEDIA_RESTORE_MATCHES_BAD_FILE":
     "Este elemento es un archivo marcado como defectuoso para su título. Confirma para restaurarlo y quitarle la marca.",
+  "error.reason.OIDC_NOT_CONFIGURED":
+    "El inicio de sesión único no está configurado en este servidor.",
+  "error.reason.OIDC_SIGN_IN_UNAVAILABLE":
+    "El inicio de sesión está desactivado en este servidor, así que el inicio de sesión único tampoco está disponible.",
+  "error.reason.OIDC_PUBLIC_URL_REQUIRED":
+    "Define la URL pública en Red antes de usar el inicio de sesión único. Scryer construye con ella su URI de redirección.",
+  "error.reason.OIDC_SETTINGS_INCOMPLETE":
+    "Para activar el inicio de sesión único, introduce una URL del emisor, un ID de cliente y una etiqueta para el botón.",
+  "error.reason.OIDC_ISSUER_URL_INVALID":
+    "La URL del emisor debe ser una URL http o https absoluta sin nombre de usuario, contraseña, consulta ni fragmento.",
+  "error.reason.OIDC_SETTINGS_INVALID":
+    "Un ajuste del inicio de sesión único es demasiado largo, o un scope, un claim o un nombre de grupo contiene caracteres no permitidos.",
+  "error.reason.OIDC_DISCOVERY_FAILED":
+    "Scryer no pudo leer el documento de descubrimiento ni las claves de firma del proveedor. Comprueba la URL del emisor y que Scryer pueda conectar con el proveedor.",
+  "error.reason.OIDC_STATE_INVALID":
+    "Esta solicitud de inicio de sesión caducó, ya se usó o se inició en otro navegador. Vuelve a empezar.",
+  "error.reason.OIDC_PROVIDER_ERROR":
+    "El proveedor de identidad rechazó o canceló el inicio de sesión.",
+  "error.reason.OIDC_TOKEN_EXCHANGE_FAILED":
+    "El proveedor de identidad no completó el inicio de sesión. Comprueba el ID de cliente y el secreto de cliente.",
+  "error.reason.OIDC_ID_TOKEN_INVALID":
+    "No se pudo verificar la respuesta del proveedor de identidad.",
+  "error.reason.OIDC_GROUP_NOT_ALLOWED":
+    "Tu cuenta no pertenece a ningún grupo autorizado para iniciar sesión en Scryer.",
+  "error.reason.OIDC_ACCOUNT_NOT_PROVISIONED":
+    "No hay ninguna cuenta de Scryer vinculada a este inicio de sesión y las cuentas nuevas no se crean automáticamente. Pide acceso a un administrador.",
+  "error.reason.OIDC_ACCOUNT_DISABLED":
+    "La cuenta de Scryer vinculada a este inicio de sesión no tiene permitido iniciar sesión.",
+  "error.reason.OIDC_TICKET_INVALID":
+    "Este inicio de sesión caducó o ya se usó. Vuelve a iniciar sesión.",
+  "error.reason.OIDC_IDENTITY_LINKED_ELSEWHERE":
+    "Esta cuenta ya está vinculada a otro usuario de Scryer.",
+  "error.reason.OIDC_ALREADY_LINKED":
+    "Ya tienes vinculada una cuenta de este proveedor.",
+  "error.reason.OIDC_LINK_INTENT_INVALID":
+    "Esta solicitud de vinculación caducó o ya se usó. Vuelve a empezar desde tu perfil.",
+  "error.reason.OIDC_USERNAME_UNAVAILABLE":
+    "Scryer no encontró un nombre de usuario libre para tu nueva cuenta. Pide a un administrador que la cree.",
+  "error.reason.OIDC_IDENTITY_NOT_FOUND":
+    "No se encontró esa cuenta vinculada. Puede que ya se haya desvinculado.",
+  "error.reason.OIDC_LAST_SIGN_IN_METHOD":
+    "Es tu única forma de iniciar sesión. Define una contraseña o vincula otra cuenta antes de desvincularla.",
+  "error.reason.OIDC_START_FAILED":
+    "Scryer no pudo iniciar el inicio de sesión. Inténtalo de nuevo.",
+  "auth.signInWithOidc": "Iniciar sesión con {{name}}",
+  "auth.oidcRedirecting": "Abriendo {{name}}…",
+  "auth.oidcCompleting": "Finalizando el inicio de sesión…",
+  "auth.oidcSignInFailed":
+    "Falló el inicio de sesión único. Inténtalo de nuevo.",
+  "settings.oidcTitle": "OpenID Connect (inicio de sesión único)",
+  "settings.oidcHelp":
+    "Permite iniciar sesión con un proveedor OpenID Connect como Authentik. Si la creación de usuarios está activada, se crea un usuario de Scryer la primera vez que alguien inicia sesión. Los miembros de los grupos de administración pasan a ser administradores; los demás usuarios nuevos no tienen acceso a ninguna biblioteca hasta que se lo concedas.",
+  "settings.oidcEnabled": "Permitir el inicio de sesión con OpenID Connect",
+  "settings.oidcDisplayName": "Etiqueta del botón",
+  "settings.oidcDisplayNameHelp":
+    "El nombre del proveedor en el botón de inicio de sesión, como en «Iniciar sesión con Authentik».",
+  "settings.oidcIssuerUrl": "URL del emisor",
+  "settings.oidcTestDiscovery": "Probar descubrimiento",
+  "settings.oidcDiscoveryOk": "Se encontró el emisor {{issuer}}",
+  "settings.oidcDiscoveryFailed": "Falló el descubrimiento.",
+  "settings.oidcClientId": "ID de cliente",
+  "settings.oidcClientSecret": "Secreto de cliente",
+  "settings.oidcClientSecretSaved": "Hay un secreto guardado",
+  "settings.oidcClientSecretKeepHelp":
+    "Déjalo vacío para conservar el secreto guardado.",
+  "settings.oidcClientSecretClear": "Borrar secreto",
+  "settings.oidcClientSecretWillClear":
+    "El secreto guardado se eliminará al guardar.",
+  "settings.oidcClientSecretKeep": "Conservar secreto",
+  "settings.oidcScopes": "Scopes adicionales",
+  "settings.oidcScopesHelp": "Separa los scopes con espacios o comas.",
+  "settings.oidcGroupsClaim": "Claim de grupos",
+  "settings.oidcGroupsClaimHelp":
+    "El claim del token de ID que enumera los grupos del usuario.",
+  "settings.oidcAllowedGroups": "Grupos permitidos",
+  "settings.oidcAllowedGroupsHelp":
+    "Solo los miembros de estos grupos pueden iniciar sesión. Déjalo vacío para permitir a todos. Separa los grupos con comas.",
+  "settings.oidcAdminGroups": "Grupos de administración",
+  "settings.oidcAdminGroupsHelp":
+    "Los miembros de estos grupos pasan a ser administradores. Separa los grupos con comas.",
+  "settings.oidcAutoCreateUsers":
+    "Crear usuarios en el primer inicio de sesión",
+  "settings.oidcAutoCreateUsersHelp":
+    "Si está desactivado, solo pueden iniciar sesión las personas cuya cuenta de Scryer ya está vinculada.",
+  "settings.oidcRedirectUri": "URI de redirección",
+  "settings.oidcRedirectUriHelp":
+    "Registra esta URI en tu proveedor de identidad.",
+  "settings.oidcRedirectUriNeedsPublicUrl":
+    "Primero define la URL pública en Red. La URI de redirección se construye a partir de ella.",
+  "settings.oidcCopyRedirectUri": "Copiar URI de redirección",
+  "settings.oidcRedirectUriCopied": "URI de redirección copiada.",
+  "settings.oidcCopyFailed":
+    "No se pudo copiar. La URI está seleccionada para que la copies tú.",
+  "settings.oidcSaved": "Ajustes de inicio de sesión único guardados.",
+  "settings.oidcSaveFailed":
+    "No se pudieron guardar los ajustes de inicio de sesión único.",
+  "settings.oidcLoadFailed":
+    "No se pudieron cargar los ajustes de inicio de sesión único.",
+  "profile.oidcTitle": "Inicio de sesión único",
+  "profile.oidcDescription":
+    "Vincula tu cuenta de {{name}} para iniciar sesión en Scryer con ella.",
+  "profile.oidcLink": "Vincular cuenta de {{name}}",
+  "profile.oidcLinked": "Cuenta de inicio de sesión único vinculada.",
+  "profile.oidcLinkFailed": "No se pudo vincular la cuenta.",
+  "profile.oidcLoadFailed":
+    "No se pudieron cargar tus cuentas de inicio de sesión único.",
+  "profile.oidcLastSignIn": "Último inicio de sesión: {{date}}",
+  "profile.oidcNeverSignedIn": "Aún no se ha usado para iniciar sesión",
+  "profile.oidcUnlinkTitle": "¿Desvincular esta cuenta?",
+  "profile.oidcUnlinkDescription":
+    "Ya no podrás iniciar sesión en Scryer con {{name}}. Puedes volver a vincularla más tarde.",
+  "profile.oidcUnlinked": "Cuenta desvinculada.",
+  "profile.oidcUnlinkFailed": "No se pudo desvincular la cuenta.",
 };
 
 export default es;

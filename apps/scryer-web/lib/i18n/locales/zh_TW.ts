@@ -12653,6 +12653,102 @@ const zh_TW: LocaleDictionary = {
     "此平台不支援刪除被回報的檔案。請改為標記為不良。",
   "error.reason.MEDIA_RESTORE_MATCHES_BAD_FILE":
     "此項目是已被標記為其作品不良檔案的檔案。確認後會還原並取消標記。",
+  "error.reason.OIDC_NOT_CONFIGURED": "此伺服器尚未設定單一登入。",
+  "error.reason.OIDC_SIGN_IN_UNAVAILABLE":
+    "此伺服器已關閉登入，因此單一登入也無法使用。",
+  "error.reason.OIDC_PUBLIC_URL_REQUIRED":
+    "使用單一登入前，請先在「網路」中設定公開 URL。Scryer 會據此產生重新導向 URI。",
+  "error.reason.OIDC_SETTINGS_INCOMPLETE":
+    "若要啟用單一登入，請輸入簽發者 URL、用戶端 ID 和按鈕標籤。",
+  "error.reason.OIDC_ISSUER_URL_INVALID":
+    "簽發者 URL 必須是不含使用者名稱、密碼、查詢或片段的絕對 http 或 https URL。",
+  "error.reason.OIDC_SETTINGS_INVALID":
+    "某項單一登入設定過長，或某個範圍、宣告或群組名稱包含不允許的字元。",
+  "error.reason.OIDC_DISCOVERY_FAILED":
+    "Scryer 無法讀取提供者的探索文件或簽署金鑰。請檢查簽發者 URL，並確認 Scryer 能連線到該提供者。",
+  "error.reason.OIDC_STATE_INVALID":
+    "此登入要求已過期、已被使用，或是在其他瀏覽器中發起。請重新開始。",
+  "error.reason.OIDC_PROVIDER_ERROR": "身分提供者拒絕或取消了登入。",
+  "error.reason.OIDC_TOKEN_EXCHANGE_FAILED":
+    "身分提供者未完成登入。請檢查用戶端 ID 和用戶端密鑰。",
+  "error.reason.OIDC_ID_TOKEN_INVALID": "無法驗證身分提供者的回應。",
+  "error.reason.OIDC_GROUP_NOT_ALLOWED":
+    "你的帳號不屬於任何獲准登入 Scryer 的群組。",
+  "error.reason.OIDC_ACCOUNT_NOT_PROVISIONED":
+    "沒有 Scryer 帳號關聯到此登入，且不會自動建立新帳號。請向管理員申請存取權。",
+  "error.reason.OIDC_ACCOUNT_DISABLED":
+    "關聯到此登入的 Scryer 帳號不允許登入。",
+  "error.reason.OIDC_TICKET_INVALID": "此登入已過期或已被使用。請重新登入。",
+  "error.reason.OIDC_IDENTITY_LINKED_ELSEWHERE":
+    "此帳號已關聯到另一位 Scryer 使用者。",
+  "error.reason.OIDC_ALREADY_LINKED": "你已關聯此提供者的帳號。",
+  "error.reason.OIDC_LINK_INTENT_INVALID":
+    "此關聯要求已過期或已被使用。請從個人檔案重新開始。",
+  "error.reason.OIDC_USERNAME_UNAVAILABLE":
+    "Scryer 找不到可用於你新帳號的使用者名稱。請管理員建立該帳號。",
+  "error.reason.OIDC_IDENTITY_NOT_FOUND":
+    "找不到該關聯帳號。它可能已被取消關聯。",
+  "error.reason.OIDC_LAST_SIGN_IN_METHOD":
+    "這是你唯一的登入方式。取消關聯前，請先設定密碼或關聯其他帳號。",
+  "error.reason.OIDC_START_FAILED": "Scryer 無法開始登入。請再試一次。",
+  "auth.signInWithOidc": "使用 {{name}} 登入",
+  "auth.oidcRedirecting": "正在開啟 {{name}}…",
+  "auth.oidcCompleting": "正在完成登入…",
+  "auth.oidcSignInFailed": "單一登入失敗。請再試一次。",
+  "settings.oidcTitle": "OpenID Connect（單一登入）",
+  "settings.oidcHelp":
+    "讓使用者透過 Authentik 等 OpenID Connect 提供者登入。啟用建立使用者後，使用者首次登入時會建立 Scryer 使用者。管理員群組的成員會成為管理員；其他新使用者在你授予權限前無法存取任何媒體庫。",
+  "settings.oidcEnabled": "允許使用 OpenID Connect 登入",
+  "settings.oidcDisplayName": "按鈕標籤",
+  "settings.oidcDisplayNameHelp":
+    "登入按鈕上顯示的提供者名稱，例如「使用 Authentik 登入」。",
+  "settings.oidcIssuerUrl": "簽發者 URL",
+  "settings.oidcTestDiscovery": "測試探索",
+  "settings.oidcDiscoveryOk": "已找到簽發者 {{issuer}}",
+  "settings.oidcDiscoveryFailed": "探索失敗。",
+  "settings.oidcClientId": "用戶端 ID",
+  "settings.oidcClientSecret": "用戶端密鑰",
+  "settings.oidcClientSecretSaved": "已儲存密鑰",
+  "settings.oidcClientSecretKeepHelp": "留空即可保留已儲存的密鑰。",
+  "settings.oidcClientSecretClear": "清除密鑰",
+  "settings.oidcClientSecretWillClear": "儲存時會移除已儲存的密鑰。",
+  "settings.oidcClientSecretKeep": "保留密鑰",
+  "settings.oidcScopes": "額外範圍",
+  "settings.oidcScopesHelp": "以空格或逗號分隔範圍。",
+  "settings.oidcGroupsClaim": "群組宣告",
+  "settings.oidcGroupsClaimHelp": "ID 權杖中列出使用者所屬群組的宣告。",
+  "settings.oidcAllowedGroups": "允許的群組",
+  "settings.oidcAllowedGroupsHelp":
+    "只有這些群組的成員可以登入。留空即允許所有人。以逗號分隔各群組。",
+  "settings.oidcAdminGroups": "管理員群組",
+  "settings.oidcAdminGroupsHelp":
+    "這些群組的成員會成為管理員。以逗號分隔各群組。",
+  "settings.oidcAutoCreateUsers": "首次登入時建立使用者",
+  "settings.oidcAutoCreateUsersHelp":
+    "關閉後，只有已關聯 Scryer 帳號的人才能登入。",
+  "settings.oidcRedirectUri": "重新導向 URI",
+  "settings.oidcRedirectUriHelp": "請在你的身分提供者中註冊此 URI。",
+  "settings.oidcRedirectUriNeedsPublicUrl":
+    "請先在「網路」中設定公開 URL。重新導向 URI 會據此產生。",
+  "settings.oidcCopyRedirectUri": "複製重新導向 URI",
+  "settings.oidcRedirectUriCopied": "已複製重新導向 URI。",
+  "settings.oidcCopyFailed": "無法複製。已選取該 URI，請自行複製。",
+  "settings.oidcSaved": "已儲存單一登入設定。",
+  "settings.oidcSaveFailed": "無法儲存單一登入設定。",
+  "settings.oidcLoadFailed": "無法載入單一登入設定。",
+  "profile.oidcTitle": "單一登入",
+  "profile.oidcDescription": "關聯你的 {{name}} 帳號，即可用它登入 Scryer。",
+  "profile.oidcLink": "關聯 {{name}} 帳號",
+  "profile.oidcLinked": "已關聯單一登入帳號。",
+  "profile.oidcLinkFailed": "關聯帳號失敗。",
+  "profile.oidcLoadFailed": "無法載入你的單一登入帳號。",
+  "profile.oidcLastSignIn": "上次登入：{{date}}",
+  "profile.oidcNeverSignedIn": "尚未用於登入",
+  "profile.oidcUnlinkTitle": "要取消關聯此帳號嗎？",
+  "profile.oidcUnlinkDescription":
+    "你將無法再使用 {{name}} 登入 Scryer。之後可以重新關聯。",
+  "profile.oidcUnlinked": "已取消關聯帳號。",
+  "profile.oidcUnlinkFailed": "取消關聯帳號失敗。",
 };
 
 export default zh_TW;

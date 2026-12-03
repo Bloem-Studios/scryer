@@ -13892,6 +13892,117 @@ const cs: LocaleDictionary = {
     "Mazání nahlášeného souboru není na této platformě podporováno. Místo toho ho označte jako vadný.",
   "error.reason.MEDIA_RESTORE_MATCHES_BAD_FILE":
     "Tato položka je soubor označený pro svůj titul jako vadný. Potvrďte jeho obnovení a zrušení označení.",
+  "error.reason.OIDC_NOT_CONFIGURED":
+    "Jednotné přihlášení není na tomto serveru nastavené.",
+  "error.reason.OIDC_SIGN_IN_UNAVAILABLE":
+    "Přihlašování je na tomto serveru vypnuté, takže není dostupné ani jednotné přihlášení.",
+  "error.reason.OIDC_PUBLIC_URL_REQUIRED":
+    "Než začnete jednotné přihlášení používat, nastavte v části Síť veřejnou URL. Scryer z ní sestaví URI přesměrování.",
+  "error.reason.OIDC_SETTINGS_INCOMPLETE":
+    "Pro zapnutí jednotného přihlášení zadejte URL vydavatele, ID klienta a popisek tlačítka.",
+  "error.reason.OIDC_ISSUER_URL_INVALID":
+    "URL vydavatele musí být absolutní URL http nebo https bez uživatelského jména, hesla, dotazu a fragmentu.",
+  "error.reason.OIDC_SETTINGS_INVALID":
+    "Některé nastavení jednotného přihlášení je příliš dlouhé, nebo scope, claim či název skupiny obsahuje nepovolené znaky.",
+  "error.reason.OIDC_DISCOVERY_FAILED":
+    "Scryer nedokázal načíst discovery dokument nebo podpisové klíče poskytovatele. Zkontrolujte URL vydavatele a zda se Scryer k poskytovateli připojí.",
+  "error.reason.OIDC_STATE_INVALID":
+    "Tento požadavek na přihlášení vypršel, už byl použit nebo byl zahájen v jiném prohlížeči. Začněte znovu.",
+  "error.reason.OIDC_PROVIDER_ERROR":
+    "Poskytovatel identity přihlášení odmítl nebo zrušil.",
+  "error.reason.OIDC_TOKEN_EXCHANGE_FAILED":
+    "Poskytovatel identity přihlášení nedokončil. Zkontrolujte ID klienta a tajný klíč klienta.",
+  "error.reason.OIDC_ID_TOKEN_INVALID":
+    "Odpověď poskytovatele identity se nepodařilo ověřit.",
+  "error.reason.OIDC_GROUP_NOT_ALLOWED":
+    "Váš účet není v žádné skupině, která se smí přihlásit do Scryeru.",
+  "error.reason.OIDC_ACCOUNT_NOT_PROVISIONED":
+    "S tímto přihlášením není propojen žádný účet Scryer a nové účty se nevytvářejí automaticky. Požádejte správce o přístup.",
+  "error.reason.OIDC_ACCOUNT_DISABLED":
+    "Účet Scryer propojený s tímto přihlášením se nesmí přihlásit.",
+  "error.reason.OIDC_TICKET_INVALID":
+    "Toto přihlášení vypršelo nebo už bylo použito. Přihlaste se znovu.",
+  "error.reason.OIDC_IDENTITY_LINKED_ELSEWHERE":
+    "Tento účet je již propojen s jiným uživatelem Scryer.",
+  "error.reason.OIDC_ALREADY_LINKED":
+    "Účet od tohoto poskytovatele už máte propojený.",
+  "error.reason.OIDC_LINK_INTENT_INVALID":
+    "Tento požadavek na propojení vypršel nebo už byl použit. Začněte znovu ze svého profilu.",
+  "error.reason.OIDC_USERNAME_UNAVAILABLE":
+    "Scryer nenašel volné uživatelské jméno pro váš nový účet. Požádejte správce, aby ho vytvořil.",
+  "error.reason.OIDC_IDENTITY_NOT_FOUND":
+    "Propojený účet nebyl nalezen. Možná už byl odpojen.",
+  "error.reason.OIDC_LAST_SIGN_IN_METHOD":
+    "Toto je váš jediný způsob přihlášení. Než ho odpojíte, nastavte si heslo nebo propojte jiný účet.",
+  "error.reason.OIDC_START_FAILED":
+    "Scryer nedokázal zahájit přihlášení. Zkuste to znovu.",
+  "auth.signInWithOidc": "Přihlásit se přes {{name}}",
+  "auth.oidcRedirecting": "Otevírání {{name}}…",
+  "auth.oidcCompleting": "Dokončování přihlášení…",
+  "auth.oidcSignInFailed": "Jednotné přihlášení se nezdařilo. Zkuste to znovu.",
+  "settings.oidcTitle": "OpenID Connect (jednotné přihlášení)",
+  "settings.oidcHelp":
+    "Umožní přihlášení přes poskytovatele OpenID Connect, například Authentik. Když je zapnuté vytváření uživatelů, při prvním přihlášení se vytvoří uživatel Scryer. Členové administrátorských skupin se stanou správci; ostatní noví uživatelé nemají přístup k žádné knihovně, dokud jim ho neudělíte.",
+  "settings.oidcEnabled": "Povolit přihlášení přes OpenID Connect",
+  "settings.oidcDisplayName": "Popisek tlačítka",
+  "settings.oidcDisplayNameHelp":
+    "Název poskytovatele na přihlašovacím tlačítku, například „Přihlásit se přes Authentik“.",
+  "settings.oidcIssuerUrl": "URL vydavatele",
+  "settings.oidcTestDiscovery": "Otestovat discovery",
+  "settings.oidcDiscoveryOk": "Nalezen vydavatel {{issuer}}",
+  "settings.oidcDiscoveryFailed": "Discovery se nezdařilo.",
+  "settings.oidcClientId": "ID klienta",
+  "settings.oidcClientSecret": "Tajný klíč klienta",
+  "settings.oidcClientSecretSaved": "Tajný klíč je uložen",
+  "settings.oidcClientSecretKeepHelp":
+    "Ponechte prázdné, chcete-li zachovat uložený tajný klíč.",
+  "settings.oidcClientSecretClear": "Vymazat tajný klíč",
+  "settings.oidcClientSecretWillClear":
+    "Uložený tajný klíč bude při uložení odstraněn.",
+  "settings.oidcClientSecretKeep": "Zachovat tajný klíč",
+  "settings.oidcScopes": "Další scopes",
+  "settings.oidcScopesHelp": "Scopes oddělte mezerami nebo čárkami.",
+  "settings.oidcGroupsClaim": "Claim skupin",
+  "settings.oidcGroupsClaimHelp":
+    "Claim v ID tokenu, který uvádí skupiny uživatele.",
+  "settings.oidcAllowedGroups": "Povolené skupiny",
+  "settings.oidcAllowedGroupsHelp":
+    "Přihlásit se smějí jen členové těchto skupin. Ponechte prázdné, chcete-li povolit všechny. Skupiny oddělte čárkami.",
+  "settings.oidcAdminGroups": "Administrátorské skupiny",
+  "settings.oidcAdminGroupsHelp":
+    "Členové těchto skupin se stanou správci. Skupiny oddělte čárkami.",
+  "settings.oidcAutoCreateUsers": "Vytvářet uživatele při prvním přihlášení",
+  "settings.oidcAutoCreateUsersHelp":
+    "Když je vypnuto, mohou se přihlásit jen lidé, jejichž účet Scryer je už propojený.",
+  "settings.oidcRedirectUri": "URI přesměrování",
+  "settings.oidcRedirectUriHelp":
+    "Zaregistrujte tuto URI u svého poskytovatele identity.",
+  "settings.oidcRedirectUriNeedsPublicUrl":
+    "Nejprve nastavte v části Síť veřejnou URL. URI přesměrování se sestaví z ní.",
+  "settings.oidcCopyRedirectUri": "Kopírovat URI přesměrování",
+  "settings.oidcRedirectUriCopied": "URI přesměrování zkopírována.",
+  "settings.oidcCopyFailed":
+    "Kopírování se nezdařilo. URI je označena, takže ji můžete zkopírovat sami.",
+  "settings.oidcSaved": "Nastavení jednotného přihlášení uloženo.",
+  "settings.oidcSaveFailed":
+    "Nastavení jednotného přihlášení se nepodařilo uložit.",
+  "settings.oidcLoadFailed":
+    "Nastavení jednotného přihlášení se nepodařilo načíst.",
+  "profile.oidcTitle": "Jednotné přihlášení",
+  "profile.oidcDescription":
+    "Propojte svůj účet {{name}} a přihlašujte se jím do Scryeru.",
+  "profile.oidcLink": "Propojit účet {{name}}",
+  "profile.oidcLinked": "Účet jednotného přihlášení propojen.",
+  "profile.oidcLinkFailed": "Účet se nepodařilo propojit.",
+  "profile.oidcLoadFailed":
+    "Vaše účty jednotného přihlášení se nepodařilo načíst.",
+  "profile.oidcLastSignIn": "Poslední přihlášení: {{date}}",
+  "profile.oidcNeverSignedIn": "Zatím nepoužit k přihlášení",
+  "profile.oidcUnlinkTitle": "Odpojit tento účet?",
+  "profile.oidcUnlinkDescription":
+    "Přes {{name}} se už do Scryeru nepřihlásíte. Později ho můžete znovu propojit.",
+  "profile.oidcUnlinked": "Účet odpojen.",
+  "profile.oidcUnlinkFailed": "Účet se nepodařilo odpojit.",
 };
 
 export default cs;

@@ -14270,6 +14270,117 @@ const it: LocaleDictionary = {
     "L'eliminazione di un file segnalato non è supportata su questa piattaforma. Contrassegnalo invece come difettoso.",
   "error.reason.MEDIA_RESTORE_MATCHES_BAD_FILE":
     "Questo elemento è un file contrassegnato come difettoso per il suo titolo. Conferma per ripristinarlo e rimuovere il contrassegno.",
+  "error.reason.OIDC_NOT_CONFIGURED":
+    "Il single sign-on non è configurato su questo server.",
+  "error.reason.OIDC_SIGN_IN_UNAVAILABLE":
+    "L'accesso è disattivato su questo server, quindi anche il single sign-on non è disponibile.",
+  "error.reason.OIDC_PUBLIC_URL_REQUIRED":
+    "Imposta l'URL pubblico in Rete prima di usare il single sign-on. Scryer ne ricava l'URI di reindirizzamento.",
+  "error.reason.OIDC_SETTINGS_INCOMPLETE":
+    "Per attivare il single sign-on, inserisci un URL dell'emittente, un ID client e un'etichetta per il pulsante.",
+  "error.reason.OIDC_ISSUER_URL_INVALID":
+    "L'URL dell'emittente deve essere un URL http o https assoluto senza nome utente, password, query o frammento.",
+  "error.reason.OIDC_SETTINGS_INVALID":
+    "Un'impostazione del single sign-on è troppo lunga, oppure uno scope, un claim o un nome di gruppo contiene caratteri non consentiti.",
+  "error.reason.OIDC_DISCOVERY_FAILED":
+    "Scryer non è riuscito a leggere il documento di discovery o le chiavi di firma del provider. Controlla l'URL dell'emittente e che Scryer possa raggiungere il provider.",
+  "error.reason.OIDC_STATE_INVALID":
+    "Questa richiesta di accesso è scaduta, è già stata usata o è stata avviata in un altro browser. Ricomincia.",
+  "error.reason.OIDC_PROVIDER_ERROR":
+    "Il provider di identità ha rifiutato o annullato l'accesso.",
+  "error.reason.OIDC_TOKEN_EXCHANGE_FAILED":
+    "Il provider di identità non ha completato l'accesso. Controlla l'ID client e il segreto client.",
+  "error.reason.OIDC_ID_TOKEN_INVALID":
+    "Non è stato possibile verificare la risposta del provider di identità.",
+  "error.reason.OIDC_GROUP_NOT_ALLOWED":
+    "Il tuo account non appartiene a nessun gruppo autorizzato ad accedere a Scryer.",
+  "error.reason.OIDC_ACCOUNT_NOT_PROVISIONED":
+    "Nessun account Scryer è collegato a questo accesso e i nuovi account non vengono creati automaticamente. Chiedi l'accesso a un amministratore.",
+  "error.reason.OIDC_ACCOUNT_DISABLED":
+    "L'account Scryer collegato a questo accesso non è autorizzato ad accedere.",
+  "error.reason.OIDC_TICKET_INVALID":
+    "Questo accesso è scaduto o è già stato usato. Accedi di nuovo.",
+  "error.reason.OIDC_IDENTITY_LINKED_ELSEWHERE":
+    "Questo account è già collegato a un altro utente Scryer.",
+  "error.reason.OIDC_ALREADY_LINKED":
+    "Hai già collegato un account di questo provider.",
+  "error.reason.OIDC_LINK_INTENT_INVALID":
+    "Questa richiesta di collegamento è scaduta o è già stata usata. Ricomincia dal tuo profilo.",
+  "error.reason.OIDC_USERNAME_UNAVAILABLE":
+    "Scryer non ha trovato un nome utente libero per il tuo nuovo account. Chiedi a un amministratore di crearlo.",
+  "error.reason.OIDC_IDENTITY_NOT_FOUND":
+    "L'account collegato non è stato trovato. Potrebbe essere già stato scollegato.",
+  "error.reason.OIDC_LAST_SIGN_IN_METHOD":
+    "È il tuo unico modo per accedere. Imposta una password o collega un altro account prima di scollegarlo.",
+  "error.reason.OIDC_START_FAILED":
+    "Scryer non è riuscito ad avviare l'accesso. Riprova.",
+  "auth.signInWithOidc": "Accedi con {{name}}",
+  "auth.oidcRedirecting": "Apertura di {{name}}…",
+  "auth.oidcCompleting": "Completamento dell'accesso…",
+  "auth.oidcSignInFailed": "Single sign-on non riuscito. Riprova.",
+  "settings.oidcTitle": "OpenID Connect (single sign-on)",
+  "settings.oidcHelp":
+    "Consente di accedere con un provider OpenID Connect come Authentik. Se la creazione degli utenti è attiva, al primo accesso viene creato un utente Scryer. I membri dei gruppi di amministrazione diventano amministratori; gli altri nuovi utenti non hanno accesso ad alcuna libreria finché non lo concedi.",
+  "settings.oidcEnabled": "Consenti l'accesso con OpenID Connect",
+  "settings.oidcDisplayName": "Etichetta del pulsante",
+  "settings.oidcDisplayNameHelp":
+    "Il nome del provider sul pulsante di accesso, come in «Accedi con Authentik».",
+  "settings.oidcIssuerUrl": "URL dell'emittente",
+  "settings.oidcTestDiscovery": "Prova discovery",
+  "settings.oidcDiscoveryOk": "Trovato l'emittente {{issuer}}",
+  "settings.oidcDiscoveryFailed": "Discovery non riuscita.",
+  "settings.oidcClientId": "ID client",
+  "settings.oidcClientSecret": "Segreto client",
+  "settings.oidcClientSecretSaved": "È salvato un segreto",
+  "settings.oidcClientSecretKeepHelp":
+    "Lascia vuoto per mantenere il segreto salvato.",
+  "settings.oidcClientSecretClear": "Cancella segreto",
+  "settings.oidcClientSecretWillClear":
+    "Il segreto salvato verrà rimosso al salvataggio.",
+  "settings.oidcClientSecretKeep": "Mantieni segreto",
+  "settings.oidcScopes": "Scope aggiuntivi",
+  "settings.oidcScopesHelp": "Separa gli scope con spazi o virgole.",
+  "settings.oidcGroupsClaim": "Claim dei gruppi",
+  "settings.oidcGroupsClaimHelp":
+    "Il claim del token ID che elenca i gruppi dell'utente.",
+  "settings.oidcAllowedGroups": "Gruppi consentiti",
+  "settings.oidcAllowedGroupsHelp":
+    "Solo i membri di questi gruppi possono accedere. Lascia vuoto per consentire a tutti. Separa i gruppi con virgole.",
+  "settings.oidcAdminGroups": "Gruppi di amministrazione",
+  "settings.oidcAdminGroupsHelp":
+    "I membri di questi gruppi diventano amministratori. Separa i gruppi con virgole.",
+  "settings.oidcAutoCreateUsers": "Crea gli utenti al primo accesso",
+  "settings.oidcAutoCreateUsersHelp":
+    "Se disattivato, possono accedere solo le persone il cui account Scryer è già collegato.",
+  "settings.oidcRedirectUri": "URI di reindirizzamento",
+  "settings.oidcRedirectUriHelp":
+    "Registra questo URI presso il tuo provider di identità.",
+  "settings.oidcRedirectUriNeedsPublicUrl":
+    "Imposta prima l'URL pubblico in Rete. L'URI di reindirizzamento viene ricavato da esso.",
+  "settings.oidcCopyRedirectUri": "Copia URI di reindirizzamento",
+  "settings.oidcRedirectUriCopied": "URI di reindirizzamento copiato.",
+  "settings.oidcCopyFailed":
+    "Impossibile copiare. L'URI è selezionato così puoi copiarlo tu.",
+  "settings.oidcSaved": "Impostazioni del single sign-on salvate.",
+  "settings.oidcSaveFailed":
+    "Impossibile salvare le impostazioni del single sign-on.",
+  "settings.oidcLoadFailed":
+    "Impossibile caricare le impostazioni del single sign-on.",
+  "profile.oidcTitle": "Single sign-on",
+  "profile.oidcDescription":
+    "Collega il tuo account {{name}} per accedere a Scryer con esso.",
+  "profile.oidcLink": "Collega account {{name}}",
+  "profile.oidcLinked": "Account single sign-on collegato.",
+  "profile.oidcLinkFailed": "Impossibile collegare l'account.",
+  "profile.oidcLoadFailed":
+    "Impossibile caricare i tuoi account single sign-on.",
+  "profile.oidcLastSignIn": "Ultimo accesso: {{date}}",
+  "profile.oidcNeverSignedIn": "Non ancora usato per accedere",
+  "profile.oidcUnlinkTitle": "Scollegare questo account?",
+  "profile.oidcUnlinkDescription":
+    "Non potrai più accedere a Scryer con {{name}}. Potrai collegarlo di nuovo in seguito.",
+  "profile.oidcUnlinked": "Account scollegato.",
+  "profile.oidcUnlinkFailed": "Impossibile scollegare l'account.",
 };
 
 export default it;

@@ -1350,6 +1350,44 @@ ${LOGIN_PAYLOAD_FIELDS}
   }
 }`;
 
+export const loginWithOidcMutation = `mutation LoginWithOidc($input: LoginWithOidcInput!) {
+  loginWithOidc(input: $input) {
+${LOGIN_PAYLOAD_FIELDS}
+  }
+}`;
+
+export const updateOidcSettingsMutation = `mutation UpdateOidcSettings($input: UpdateOidcSettingsInput!) {
+  updateOidcSettings(input: $input) {
+    enabled
+    displayName
+    issuerUrl
+    clientId
+    clientSecretSet
+    scopes
+    groupsClaim
+    allowedGroups
+    adminGroups
+    autoCreateUsers
+    redirectUri
+  }
+}`;
+
+export const testOidcDiscoveryMutation = `mutation TestOidcDiscovery($issuerUrl: String) {
+  testOidcDiscovery(issuerUrl: $issuerUrl) {
+    issuer
+  }
+}`;
+
+export const startOidcLinkMutation = `mutation StartOidcLink {
+  startOidcLink {
+    startPath
+  }
+}`;
+
+export const unlinkOidcIdentityMutation = `mutation UnlinkOidcIdentity($id: ID!) {
+  unlinkOidcIdentity(id: $id)
+}`;
+
 export const loginWithJellyfinMutation = `mutation LoginWithJellyfin($input: LoginWithJellyfinInput!) {
   loginWithJellyfin(input: $input) {
 ${LOGIN_PAYLOAD_FIELDS}

@@ -2,7 +2,7 @@ import { userFacingGraphQlErrorMessage } from "../../lib/graphql/error-message.t
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 import { useTheme } from "next-themes";
-import { Fingerprint, KeyRound } from "lucide-react";
+import { Fingerprint, KeyRound, LogIn } from "lucide-react";
 import { TotpQrCode } from "@/components/common/totp-qr-code";
 import { useAuth, type AuthUser } from "@/lib/hooks/use-auth";
 import { useLanguage } from "@/lib/hooks/use-language";
@@ -26,6 +26,7 @@ import {
   loginVerificationTotpCompleteMutation,
   loginWithEmbyMutation,
   loginWithJellyfinMutation,
+  loginWithOidcMutation,
   loginWithPlexMutation,
   totpEnrollmentStartMutation,
 } from "@/lib/graphql/mutations";
@@ -41,6 +42,19 @@ import {
   registerLoginEnrollmentPasskey,
 } from "@/lib/utils/passkeys";
 import { authenticateWithPlexPin } from "@/lib/utils/plex-oauth";
+import {
+  OIDC_ERROR_PARAM,
+  OIDC_LOGIN_STATE_STORAGE_KEY,
+  OIDC_START_PATH,
+  hashWithoutOidcTicket,
+  parseOidcLoginState,
+  readOidcErrorCode,
+  readOidcTicketFromHash,
+  serializeOidcLoginState,
+  type OidcLoginState,
+} from "@/lib/utils/oidc-login";
+import { oidcReasonMessage } from "@/lib/utils/oidc-error-message";
+import { getRuntimeBackendUrl } from "@/lib/runtime-config";
 import { selectorId } from "@/lib/utils/dom-ids";
 import { cn } from "@/lib/utils";
 import { LoadingMark } from "@/components/common/loading-mark";
@@ -74,6 +88,55 @@ function resolveRedirectTarget(value: string | null): string {
   }
 
   return value;
+}
+
+type OidcReturn = {
+  /** The sign-in ticket from `#oidc_ticket=…`, when sign-in succeeded. */
+  ticket: string | null;
+  /** The reason code from `?oidc_error=…`, when it failed. */
+  errorCode: string | null;
+  /** What the login page saved before leaving for the provider. */
+  saved: OidcLoginState | null;
+};
+
+/**
+ * What the browser brought back from an OpenID Connect round trip, read once
+ * when the login page mounts. Null when this load is not such a return.
+ */
+function readOidcReturn(): OidcReturn | null {
+  if (typeof window === "undefined") return null;
+  const ticket = readOidcTicketFromHash(window.location.hash);
+  const search = new URLSearchParams(window.location.search);
+  const errorCode = readOidcErrorCode(search);
+  if (!ticket && !errorCode && !search.has(OIDC_ERROR_PARAM)) return null;
+  let saved: OidcLoginState | null = null;
+  try {
+    saved = parseOidcLoginState(
+      window.sessionStorage.getItem(OIDC_LOGIN_STATE_STORAGE_KEY),
+    );
+  } catch {
+    // sessionStorage unavailable: sign in with the defaults.
+  }
+  return { ticket, errorCode, saved };
+}
+
+/**
+ * Takes the ticket and the error parameter out of the address bar and the
+ * current history entry, and drops the saved state, so neither a reload nor
+ * Back replays the round trip.
+ */
+function clearOidcReturnFromLocation() {
+  const { pathname, search, hash } = window.location;
+  const params = new URLSearchParams(search);
+  params.delete(OIDC_ERROR_PARAM);
+  const nextSearch = params.toString();
+  const nextUrl = `${pathname}${nextSearch ? `?${nextSearch}` : ""}${hashWithoutOidcTicket(hash)}`;
+  window.history.replaceState(window.history.state, "", nextUrl);
+  try {
+    window.sessionStorage.removeItem(OIDC_LOGIN_STATE_STORAGE_KEY);
+  } catch {
+    // Nothing was saved, or storage is unavailable.
+  }
 }
 
 function connectionOptionLabel(connection: { displayName: string }): string {
@@ -273,7 +336,21 @@ export default function LoginPage() {
   const [loginEnrollmentPasskeyBusy, setLoginEnrollmentPasskeyBusy] =
     useState(false);
   const [plexSubmitting, setPlexSubmitting] = useState(false);
-  const redirectTarget = resolveRedirectTarget(searchParams.get("redirect"));
+  const [oidcReturn] = useState(readOidcReturn);
+  const oidcRedeemStarted = useRef(false);
+  const [oidcRedeeming, setOidcRedeeming] = useState(
+    () => oidcReturn?.ticket != null,
+  );
+  const [oidcRedirecting, setOidcRedirecting] = useState(false);
+  // A failed round trip; `code` is null when the server sent none we can read.
+  const [oidcFailure, setOidcFailure] = useState<{
+    code: string | null;
+  } | null>(() =>
+    oidcReturn && !oidcReturn.ticket ? { code: oidcReturn.errorCode } : null,
+  );
+  const redirectTarget =
+    oidcReturn?.saved?.redirect ??
+    resolveRedirectTarget(searchParams.get("redirect"));
 
   useEffect(() => {
     if (!authLoading && !persistSessionInitialized.current) {
@@ -310,6 +387,8 @@ export default function LoginPage() {
         )
       : [];
   const plexLoginAvailable = plexConnections.length > 0;
+  const oidcLoginOption = externalAuthSettings?.oidc ?? null;
+  const oidcLoginAvailable = oidcLoginOption !== null;
   const localPasswordAvailable = effectiveFormLoginEnabled !== false;
   const jellyfinLoginAvailable = jellyfinConnections.length > 0;
   const embyLoginAvailable = embyConnections.length > 0;
@@ -318,6 +397,7 @@ export default function LoginPage() {
     jellyfinLoginAvailable,
     embyLoginAvailable,
     plexLoginAvailable,
+    oidcLoginAvailable,
   ].filter(Boolean).length;
   const showLoginMethodChooser = loginMethodCount > 1;
   const passwordFormVisible =
@@ -338,7 +418,15 @@ export default function LoginPage() {
     embySubmitting ||
     jellyfinMfaBusy ||
     loginEnrollmentPasskeyBusy ||
-    plexSubmitting;
+    plexSubmitting ||
+    oidcRedirecting ||
+    oidcRedeeming;
+  // A failed round trip stays on screen until the next sign-in attempt.
+  const visibleError =
+    error ??
+    (oidcFailure
+      ? oidcReasonMessage(oidcFailure.code, t, t("auth.oidcSignInFailed"))
+      : null);
 
   const beginLoginVerification = useCallback((error: unknown): boolean => {
     const challenge = loginVerificationFromError(error);
@@ -870,6 +958,95 @@ export default function LoginPage() {
     t,
   ]);
 
+  useEffect(() => {
+    if (anySubmitting) setOidcFailure(null);
+  }, [anySubmitting]);
+
+  // Back from the provider's page restores this page from the back/forward
+  // cache with the redirect still pending; let the button be used again.
+  useEffect(() => {
+    const handlePageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) setOidcRedirecting(false);
+    };
+    window.addEventListener("pageshow", handlePageShow);
+    return () => window.removeEventListener("pageshow", handlePageShow);
+  }, []);
+
+  const handleOidcSignIn = useCallback(() => {
+    setError(null);
+    setOidcFailure(null);
+    setOidcRedirecting(true);
+    try {
+      window.sessionStorage.setItem(
+        OIDC_LOGIN_STATE_STORAGE_KEY,
+        serializeOidcLoginState({ redirect: redirectTarget, persistSession }),
+      );
+    } catch {
+      // Without storage the round trip still signs in, with the defaults.
+    }
+    window.location.assign(getRuntimeBackendUrl(OIDC_START_PATH));
+  }, [persistSession, redirectTarget]);
+
+  // Redeem the ticket the server handed back after the provider signed the
+  // user in. The ticket is single-use, so this runs once per page load.
+  useEffect(() => {
+    if (!oidcReturn || oidcRedeemStarted.current) return;
+    oidcRedeemStarted.current = true;
+    clearOidcReturnFromLocation();
+    const ticket = oidcReturn.ticket;
+    if (!ticket) return;
+    const savedPersistSession = oidcReturn.saved?.persistSession;
+    void (async () => {
+      try {
+        const { data, error } = await backendClient
+          .mutation<
+            { loginWithOidc?: LoginPayload },
+            { input: { ticket: string; persistSession?: boolean } }
+          >(loginWithOidcMutation, {
+            input:
+              savedPersistSession === undefined
+                ? { ticket }
+                : { ticket, persistSession: savedPersistSession },
+          })
+          .toPromise();
+        if (error || !data?.loginWithOidc) {
+          throw error ?? new Error(t("auth.oidcSignInFailed"));
+        }
+        const loginPayload = data.loginWithOidc;
+        if (loginPayload.mfaEnrollmentRequired) {
+          setJellyfinMfaSetupActive(true);
+          adoptSession(
+            loginPayload.token,
+            loginPayload.user ?? null,
+            loginPayload.persistSession,
+          );
+          return;
+        }
+        adoptSession(
+          loginPayload.token,
+          loginPayload.user ?? null,
+          loginPayload.persistSession,
+        );
+        navigate(redirectTarget, { replace: true });
+      } catch (err) {
+        if (!beginLoginVerification(err)) {
+          setError(
+            userFacingGraphQlErrorMessage(err, t("auth.oidcSignInFailed"), t),
+          );
+        }
+      } finally {
+        setOidcRedeeming(false);
+      }
+    })();
+  }, [
+    adoptSession,
+    beginLoginVerification,
+    navigate,
+    oidcReturn,
+    redirectTarget,
+    t,
+  ]);
+
   const handleRequiredPasswordChange = useCallback(
     async (event: React.FormEvent) => {
       event.preventDefault();
@@ -932,6 +1109,24 @@ export default function LoginPage() {
     return (
       <div className={AUTH_PAGE_CLASS}>
         <LoadingMark className="h-6 w-6 text-[var(--scry-accent-ring)]" />
+      </div>
+    );
+  }
+
+  if (oidcRedeeming) {
+    return (
+      <div className={AUTH_PAGE_CLASS}>
+        <div className={AUTH_PANEL_CLASS}>
+          <AuthBrand />
+          <div
+            id="login-oidc-redeeming"
+            role="status"
+            className="flex items-center justify-center gap-2 text-sm text-[var(--scry-muted)]"
+          >
+            <LoadingMark className="h-4 w-4" />
+            {t("auth.oidcCompleting")}
+          </div>
+        </div>
       </div>
     );
   }
@@ -1292,9 +1487,9 @@ export default function LoginPage() {
         <AuthBrand />
         <h1 className={AUTH_HEADING_CLASS}>{t("auth.signIn")}</h1>
 
-        {error && (
-          <div id="login-error" className={AUTH_ERROR_CLASS}>
-            {error}
+        {visibleError && (
+          <div id="login-error" role="alert" className={AUTH_ERROR_CLASS}>
+            {visibleError}
           </div>
         )}
 
@@ -1624,6 +1819,31 @@ export default function LoginPage() {
                 className="h-4 w-4"
               />
               {t("uiText.signInWithEmby")}
+            </button>
+          ) : null}
+
+          {oidcLoginOption ? (
+            <button
+              id="login-oidc-submit"
+              type="button"
+              onClick={handleOidcSignIn}
+              disabled={anySubmitting}
+              className={AUTH_SECONDARY_BUTTON_CLASS}
+            >
+              {oidcRedirecting ? (
+                <LoadingMark className="h-4 w-4" />
+              ) : (
+                <LogIn className="h-4 w-4" aria-hidden="true" />
+              )}
+              <span className="min-w-0 truncate">
+                {oidcRedirecting
+                  ? t("auth.oidcRedirecting", {
+                      name: oidcLoginOption.displayName,
+                    })
+                  : t("auth.signInWithOidc", {
+                      name: oidcLoginOption.displayName,
+                    })}
+              </span>
             </button>
           ) : null}
 
