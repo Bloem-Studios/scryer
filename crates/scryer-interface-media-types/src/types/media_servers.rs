@@ -45,6 +45,16 @@ pub struct ExternalAuthRuntimeSettingsPayload {
     pub linking_providers: Vec<ExternalAccountProviderValue>,
     /// Configured external authentication connections.
     pub connections: Vec<ExternalAuthRuntimeConnectionPayload>,
+    /// OpenID Connect single sign-on offered on the login page; null when it
+    /// is off or incomplete, no public URL is set, or form login is disabled.
+    pub oidc: Option<OidcLoginOptionPayload>,
+}
+
+#[derive(SimpleObject, Clone)]
+/// OpenID Connect single sign-on as the login page offers it.
+pub struct OidcLoginOptionPayload {
+    /// Provider name for the login button ("Sign in with <name>").
+    pub display_name: String,
 }
 
 #[derive(InputObject, Clone)]

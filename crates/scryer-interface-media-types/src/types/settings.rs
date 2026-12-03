@@ -1602,6 +1602,70 @@ pub struct UpdateSecuritySettingsInput {
     pub restrict_local_trust_to_trusted_proxies: Option<bool>,
 }
 
+#[derive(SimpleObject, Clone)]
+/// Saved OpenID Connect sign-in settings. The client secret is never returned.
+pub struct OidcSettingsPayload {
+    /// Whether single sign-on through the provider is turned on.
+    pub enabled: bool,
+    /// Provider name shown on the login button.
+    pub display_name: String,
+    /// Issuer URL whose discovery document Scryer reads.
+    pub issuer_url: String,
+    /// Client ID registered with the provider.
+    pub client_id: String,
+    /// Whether a client secret is saved. The secret itself is never returned.
+    pub client_secret_set: bool,
+    /// Scopes requested in addition to `openid`.
+    pub scopes: Vec<String>,
+    /// ID-token claim that lists the user's groups.
+    pub groups_claim: String,
+    /// When not empty, only members of one of these groups may sign in.
+    pub allowed_groups: Vec<String>,
+    /// Members of one of these groups are administrators. Applied on every
+    /// sign-in to users Scryer created from a provider account.
+    pub admin_groups: Vec<String>,
+    /// Whether Scryer creates a user the first time an unknown provider account signs in.
+    pub auto_create_users: bool,
+    /// Callback URL to register with the provider; null while no public URL is set.
+    pub redirect_uri: Option<String>,
+}
+
+#[derive(InputObject, Clone)]
+/// A full replacement of the OpenID Connect sign-in settings.
+pub struct UpdateOidcSettingsInput {
+    /// Whether single sign-on through the provider is turned on.
+    pub enabled: bool,
+    /// Provider name shown on the login button.
+    pub display_name: String,
+    /// Issuer URL whose discovery document Scryer reads.
+    pub issuer_url: String,
+    /// Client ID registered with the provider.
+    pub client_id: String,
+    /// Client secret. Omitted or null keeps the saved secret; an empty string clears it.
+    pub client_secret: Option<String>,
+    /// Scopes requested in addition to `openid`.
+    pub scopes: Vec<String>,
+    /// ID-token claim that lists the user's groups.
+    pub groups_claim: String,
+    /// When not empty, only members of one of these groups may sign in.
+    pub allowed_groups: Vec<String>,
+    /// Members of one of these groups are administrators.
+    pub admin_groups: Vec<String>,
+    /// Whether Scryer creates a user the first time an unknown provider account signs in.
+    pub auto_create_users: bool,
+}
+
+#[derive(SimpleObject, Clone)]
+/// The parts of a provider's OpenID Connect discovery document Scryer uses.
+pub struct OidcDiscoveryPayload {
+    /// Issuer the provider reports.
+    pub issuer: String,
+    /// Endpoint the browser is sent to for sign-in.
+    pub authorization_endpoint: String,
+    /// Endpoint Scryer exchanges the authorization code at.
+    pub token_endpoint: String,
+}
+
 #[derive(InputObject, Clone)]
 /// Custom public OAuth application details. Authorization-code plus S256 PKCE is required.
 pub struct CreateOAuthClientRegistrationInput {

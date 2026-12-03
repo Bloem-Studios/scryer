@@ -848,6 +848,7 @@ fn is_login_mutation_field(name: &str) -> bool {
             | "loginWithJellyfin"
             | "loginWithEmby"
             | "loginWithPlex"
+            | "loginWithOidc"
             | "completeLoginMfaEnrollment"
             | "webauthnAuthenticateComplete"
             | "loginVerificationPasskeyComplete"
@@ -1193,6 +1194,20 @@ mod tests {
             "mutation Login { login(input: { username: \"a\", password: \"b\" }) { token } }",
         ));
         assert_eq!(classify_graphql(&batch), GraphqlRateLimitClass::Login);
+    }
+
+    #[test]
+    fn oidc_ticket_login_uses_login_bucket_without_a_principal() {
+        let request = async_graphql::Request::new(
+            "mutation LoginWithOidc { loginWithOidc(input: { ticket: \"t\" }) { token } }",
+        );
+        let analysis = analyze_authentication_request(&request);
+        assert_eq!(analysis.class, Some(GraphqlRateLimitClass::Login));
+        assert_eq!(analysis.principal, None);
+        assert!(!analysis.rejected);
+        let batch = BatchRequest::Single(request);
+        assert_eq!(classify_graphql(&batch), GraphqlRateLimitClass::Login);
+        assert!(should_precheck_graphql_login(&batch));
     }
 
     #[test]

@@ -154,6 +154,15 @@ pub struct LoginWithPlexInput {
     pub persist_session: Option<bool>,
 }
 
+/// A single-use OpenID Connect sign-in ticket to exchange for a session.
+#[derive(InputObject)]
+pub struct LoginWithOidcInput {
+    /// Ticket the sign-in callback handed to the login page; valid once and briefly.
+    pub ticket: String,
+    /// Whether the returned session should persist; absent or null uses the request policy.
+    pub persist_session: Option<bool>,
+}
+
 /// Jellyfin credentials and optional MFA data for login.
 #[derive(InputObject)]
 pub struct LoginWithJellyfinInput {
@@ -479,6 +488,35 @@ pub struct LinkedAccountPayload {
     pub created_at: DateTime<Utc>,
     /// UTC time when the link was last changed.
     pub updated_at: DateTime<Utc>,
+}
+
+/// An OpenID Connect provider account linked to the signed-in user.
+#[derive(SimpleObject, Clone)]
+pub struct OidcIdentityPayload {
+    /// ID of the link, used to unlink it.
+    pub id: ID,
+    /// Issuer of the provider account.
+    pub issuer: String,
+    /// The provider's stable subject identifier for the account.
+    pub subject: String,
+    /// Username the provider reported at the last sign-in, or null when none was given.
+    pub username: Option<String>,
+    /// Email address the provider reported at the last sign-in, or null when none was given.
+    pub email: Option<String>,
+    /// Display name the provider reported at the last sign-in, or null when none was given.
+    pub display_name: Option<String>,
+    /// UTC time when the account was linked.
+    pub created_at: DateTime<Utc>,
+    /// UTC time of the last sign-in through this account, or null when unused.
+    pub last_login_at: Option<DateTime<Utc>>,
+}
+
+/// Where the browser goes to link an OpenID Connect provider account.
+#[derive(SimpleObject, Clone)]
+pub struct StartOidcLinkPayload {
+    /// Path relative to the instance base path, such as
+    /// `/auth/oidc/start?link=...`. It is single-use and expires shortly.
+    pub start_path: String,
 }
 
 /// Permissions granted to one library for one user.

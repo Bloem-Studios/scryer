@@ -6,8 +6,8 @@ use scryer_application::{
     AcquisitionSettings as AppAcquisitionSettings, ApiKeyExpiryPreset as AppApiKeyExpiryPreset,
     AppError, CreateApiKey, CreateOAuthClientRegistration, LoginFailureTimingClass,
     LoginVerificationMethod, LoginVerificationRequirement, MediaServerConnectionDraft,
-    MediaServerConnectionPatch, QualityProfile, QualityProfileCriteria,
-    SecuritySettings as AppSecuritySettings,
+    MediaServerConnectionPatch, OidcSettingsUpdate as AppOidcSettingsUpdate, QualityProfile,
+    QualityProfileCriteria, SecuritySettings as AppSecuritySettings,
     UpdateAutoBackupSettings as AppUpdateAutoBackupSettings,
     UpdateBackupSettings as AppUpdateBackupSettings,
     UpdateGeneralSettings as AppUpdateGeneralSettings, UpdateOAuthClientRegistration,
@@ -20,10 +20,10 @@ use scryer_application::{
 
 use super::{
     catalog_view_update_from_input, dashboard_layout_from_input, from_api_key,
-    from_oauth_client_registration, from_plugin_auto_update_settings, from_recycle_bin_settings,
-    from_title_tag_definition, from_title_tag_rewrite_counts, from_ui_settings,
-    from_verification_settings, into_oauth_client_kind, to_app_ui_dashboard_breakpoint,
-    to_verification_depth, ui_settings_update_from_input,
+    from_oauth_client_registration, from_oidc_settings_view, from_plugin_auto_update_settings,
+    from_recycle_bin_settings, from_title_tag_definition, from_title_tag_rewrite_counts,
+    from_ui_settings, from_verification_settings, into_oauth_client_kind,
+    to_app_ui_dashboard_breakpoint, to_verification_depth, ui_settings_update_from_input,
 };
 use scryer_interface_core::{
     AuthlessDefaultSession, LoginAttemptPrincipal, LoginErrorClassification,
@@ -1370,6 +1370,60 @@ impl SettingsMutations {
         }
 
         Ok(from_security_settings(settings, &snapshot))
+    }
+
+    /// Saves a full replacement of the OpenID Connect sign-in settings. Needs Manage system settings and, when configured, MFA step-up.
+    async fn update_oidc_settings(
+        &self,
+        ctx: &Context<'_>,
+        #[graphql(
+            desc = "Replacement OpenID Connect settings. Omit or pass null for clientSecret to keep the saved secret; pass an empty string to clear it."
+        )]
+        input: UpdateOidcSettingsInput,
+    ) -> GqlResult<OidcSettingsPayload> {
+        let app = app_from_ctx(ctx)?;
+        let actor =
+            require_config_app_permission(ctx, scryer_domain::AppPermission::ManageSystemSettings)
+                .await?;
+        app.update_oidc_settings(
+            &actor,
+            AppOidcSettingsUpdate {
+                enabled: input.enabled,
+                display_name: input.display_name,
+                issuer_url: input.issuer_url,
+                client_id: input.client_id,
+                client_secret: input.client_secret,
+                scopes: input.scopes,
+                groups_claim: input.groups_claim,
+                allowed_groups: input.allowed_groups,
+                admin_groups: input.admin_groups,
+                auto_create_users: input.auto_create_users,
+            },
+        )
+        .await
+        .map(from_oidc_settings_view)
+        .map_err(to_gql_error)
+    }
+
+    /// Reads a provider's OpenID Connect discovery document without saving anything. Needs Manage system settings.
+    async fn test_oidc_discovery(
+        &self,
+        ctx: &Context<'_>,
+        #[graphql(desc = "Issuer URL to test; omit or pass null to test the saved issuer.")]
+        issuer_url: Option<String>,
+    ) -> GqlResult<OidcDiscoveryPayload> {
+        let app = app_from_ctx(ctx)?;
+        let actor =
+            require_config_app_permission(ctx, scryer_domain::AppPermission::ManageSystemSettings)
+                .await?;
+        app.test_oidc_discovery(&actor, issuer_url)
+            .await
+            .map(|metadata| OidcDiscoveryPayload {
+                issuer: metadata.issuer,
+                authorization_endpoint: metadata.authorization_endpoint,
+                token_endpoint: metadata.token_endpoint,
+            })
+            .map_err(to_gql_error)
     }
 
     /// Registers a public OAuth application with exact HTTPS callbacks and mandatory S256 PKCE.

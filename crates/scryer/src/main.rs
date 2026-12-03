@@ -80,6 +80,7 @@ mod metrics_setup;
 mod middleware;
 mod nab_api;
 mod oauth_routes;
+mod oidc_routes;
 mod rate_limit;
 mod runtime_health;
 mod settings_bootstrap;
@@ -193,6 +194,7 @@ use middleware::{
     rate_limit_http_api,
 };
 use oauth_routes::{OAuthRouteState, oauth_router};
+use oidc_routes::{OidcRouteState, oidc_router};
 use rate_limit::ScryerRateLimiter;
 use settings_bootstrap::{
     MOVIES_PATH_KEY, SERIES_PATH_KEY, extract_pending_migration_ids,
@@ -2604,6 +2606,14 @@ async fn bootstrap_application(
         base_path: base_path.clone(),
         auth_runtime: auth_runtime.clone(),
     };
+    let oidc_route_state = OidcRouteState {
+        app: app_use_case.clone(),
+        base_path: base_path.clone(),
+        auth_runtime: auth_runtime.clone(),
+        tls: ["SCRYER_TLS_CERT", "SCRYER_TLS_KEY"]
+            .iter()
+            .all(|key| std::env::var(key).is_ok_and(|value| !value.trim().is_empty())),
+    };
     let nab_key = bootstrap_settings_store
         .current_encryption_key_base64()
         .await?
@@ -2655,6 +2665,7 @@ async fn bootstrap_application(
                 .with_state(authless_web_client_proof_route_state),
         )
         .merge(oauth_router(oauth_route_state))
+        .merge(oidc_router(oidc_route_state))
         .merge(arr_compat::router(auth_state.clone()))
         .merge(nab_api::router(nab_route_state))
         .route("/oauth/authorize", get(ui_fallback))
