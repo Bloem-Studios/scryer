@@ -58,7 +58,10 @@ useful; never parse it.
 | `RULE_EPISODE_CANNOT_SELECTED_WHEN_TESTING_MOVIE_RULE` | `testRuleSet` | Drop `episodeId` for a movie |
 | `ARR_CUSTOM_FORMAT_JSON_INVALID`, `ARR_CUSTOM_FORMAT_FORMATS_EMPTY`, `ARR_CUSTOM_FORMAT_FORMATS_TOO_MANY`, `ARR_CUSTOM_FORMAT_JSON_TOO_LARGE` | `translateArrCustomFormats` | Send a JSON array of at most 1000 formats, under 16 MiB |
 | `INTERFACE_IMPORT_MAPPING_REQUIRED`, `INTERFACE_IMPORT_MAPPING_ROOT_UNKNOWN`, `INTERFACE_IMPORT_ROOT_LIBRARY_MISMATCH`, `INTERFACE_IMPORT_LIBRARY_FACET_MISMATCH` | `finalizeExternalImport` | See migrate skill's import reference |
-| `INTERFACE_INTERACTIVE_SESSION_REQUIRED` | key management | Web UI only |
+| `INTERFACE_INTERACTIVE_SESSION_REQUIRED` | key management, `startOidcLink`, `unlinkOidcIdentity` | Web UI only |
+| `OIDC_SETTINGS_INCOMPLETE`, `OIDC_ISSUER_URL_INVALID`, `OIDC_SETTINGS_INVALID` | `updateOidcSettings` | Turning on needs `issuerUrl`, `clientId`, `displayName`; issuer is an absolute http(s) URL without credentials, query or fragment; scopes are single tokens, at most 32 scopes and 64 groups per list |
+| `OIDC_NOT_CONFIGURED`, `OIDC_ISSUER_URL_INVALID`, `OIDC_DISCOVERY_FAILED` | `testOidcDiscovery` | No issuer given or saved; bad issuer URL; provider's discovery document unreadable or names another issuer. Check the URL and reachability from Scryer's host. |
+| `OIDC_*` (other) | single sign-on in the browser, `loginWithOidc`, account linking | Meaning and fix per code: `scryer-troubleshoot/references/codes.md` → Single sign-on |
 
 ## Rule import from Sonarr, Radarr or Maintainerr
 

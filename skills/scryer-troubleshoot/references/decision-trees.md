@@ -163,9 +163,31 @@ not run them.
    trusted before relying on client addresses.
 4. Passkeys need `webauthn_configured` and a public URL matching the browser
    origin.
-5. Logs: `log-search.sh $B 'auth|session|login|cors|webauthn' WARN`.
-6. Locked out with no working login: reset path is a deployment change the
-   operator makes; say so and stop.
+5. Logs: `log-search.sh $B 'auth|session|login|cors|webauthn|oidc' WARN`.
+6. Single sign-on (OpenID Connect) problem. The bundle does not carry the
+   OIDC settings; the operator reads them on the **OpenID Connect (single
+   sign-on)** card in **Settings → Security & Access**.
+   - Ask for the `oidc_error` value in the browser's address bar after the
+     failure (login page, or **Settings → Profile** for a link). Meaning and
+     fix per code: `codes.md` → Single sign-on.
+   - No **Sign in with ...** button: OIDC off, issuer URL or client ID
+     missing, no public URL, or form login off.
+   - `public_url_configured` false: set the public URL first. The card's
+     **Redirect URI** (`<public URL>/auth/oidc/callback`, base path
+     included) must match the provider's redirect URI exactly.
+   - Issuer URL is the provider's issuer (Authentik:
+     `https://<authentik>/application/o/<app-slug>/`). Ask the operator to
+     press **Test discovery** on the card; it must find that issuer.
+   - Group problems: names in **Allowed groups** and **Admin groups** must
+     match the ID token's groups claim exactly (default claim `groups`).
+     Authentik sends it with the `profile` scope when claims are included
+     in the ID token.
+   - Log messages `OIDC discovery failed`, `OIDC token exchange failed`
+     and `OIDC ID token rejected` mark the failed step; the `failure` field
+     of the raw JSON log line names the check.
+7. Locked out with no working login: reset path is a deployment change the
+   operator makes; say so and stop. Password login on an administrator
+   account is the way back in when single sign-on fails.
 
 ## Performance
 

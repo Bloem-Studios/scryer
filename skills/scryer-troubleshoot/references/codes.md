@@ -276,3 +276,54 @@ starter, reason `RULE_IMPORT_GROUP_UNTRANSLATABLE`). A re-run skips a group
 whose rule exists under either name. Run reasons `MAINTAINERR_IMPORT_*` and
 the `maintainerr.*` diagnostic codes are in
 `scryer-migrate-from-maintainerr/references/codes.md`.
+
+## Single sign-on (`oidc_error`)
+
+A failed OpenID Connect sign-in returns the browser to `/login` (or
+`/settings/profile` for an account link) with `?oidc_error=<CODE>`. The same
+codes come back as `extensions.reason` on the OIDC GraphQL operations. An
+unexpected error shows as OIDC_START_FAILED at the start and
+OIDC_PROVIDER_ERROR at the callback, so read Scryer's logs for those too.
+
+- OIDC_NOT_CONFIGURED: OIDC off, or issuer URL or client ID missing → fill
+  in the card
+- OIDC_SIGN_IN_UNAVAILABLE: login is off for the instance → operator turns
+  login back on
+- OIDC_PUBLIC_URL_REQUIRED: no public URL → set it (Settings → Security &
+  Access → Network, or `SCRYER_PUBLIC_URL`)
+- OIDC_SETTINGS_INCOMPLETE: turning on needs issuer URL, client ID and
+  button label
+- OIDC_ISSUER_URL_INVALID: not an absolute http(s) URL, or has
+  credentials, query or fragment
+- OIDC_SETTINGS_INVALID: a value too long, or a bad scope, claim or group
+  name (at most 32 scopes, 64 groups per list)
+- OIDC_DISCOVERY_FAILED: discovery document or signing keys unreadable, or
+  issuer differs → issuer URL, reachability from Scryer's host, TLS trust;
+  **Test discovery**
+- OIDC_STATE_INVALID: sign-in unknown, used, older than 10 minutes, or begun
+  in another browser (also after a Scryer restart) → start again
+- OIDC_PROVIDER_ERROR: provider refused or cancelled → provider's redirect
+  URI must equal the card's **Redirect URI**; user must be allowed to use
+  the provider's application
+- OIDC_TOKEN_EXCHANGE_FAILED: code not exchanged, or no ID token → client
+  ID, client secret, confidential client
+- OIDC_ID_TOKEN_INVALID: signature, algorithm, issuer, audience, expiry,
+  nonce or subject failed → provider must sign with an asymmetric key (no
+  HS256; Authentik: pick a signing key) and not encrypt; clocks within a
+  minute
+- OIDC_GROUP_NOT_ALLOWED: in none of **Allowed groups** → group membership,
+  exact names, groups claim present in the ID token
+- OIDC_ACCOUNT_NOT_PROVISIONED: no linked user and user creation off → link
+  from Settings → Profile, or turn creation on
+- OIDC_ACCOUNT_DISABLED: linked user's login is disabled → Settings → Users
+- OIDC_TICKET_INVALID: one-time sign-in ticket unknown, used or older than 2
+  minutes → sign in again
+- OIDC_IDENTITY_LINKED_ELSEWHERE: provider account linked to another user
+- OIDC_ALREADY_LINKED: user already has an account from this provider
+- OIDC_LINK_INTENT_INVALID: link request unknown, used or older than 5
+  minutes → press **Link** again
+- OIDC_USERNAME_UNAVAILABLE: no free username for a new user
+- OIDC_IDENTITY_NOT_FOUND: linked account to unlink not found
+- OIDC_LAST_SIGN_IN_METHOD: unlinking would leave no way to sign in → set a
+  password, passkey or other link first
+- OIDC_START_FAILED: sign-in could not start → retry, then logs

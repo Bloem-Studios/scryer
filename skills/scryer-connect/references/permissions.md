@@ -32,6 +32,10 @@ permission check only.
 | Rule import: report (own runs only) | `externalRuleImportStatus` | what that run's source needs to start: `MANAGE_CATALOG_SETTINGS` for Sonarr or Radarr, `MANAGE_SYSTEM_SETTINGS` for Maintainerr | yes |
 | Rule import from Maintainerr: start | `startExternalRuleImport` (source `MAINTAINERR`, no API key) | `MANAGE_SYSTEM_SETTINGS`; a group reading facts about people saves only with `MANAGE_PERMISSIONS` too | yes |
 | Users, permissions, lists | user and list operations | `MANAGE_USERS`, `MANAGE_PERMISSIONS`, `MANAGE_LISTS` | varies |
+| Single sign-on settings (read) | `oidcSettings` | `MANAGE_SYSTEM_SETTINGS` | no |
+| Single sign-on settings (test, save) | `testOidcDiscovery`, `updateOidcSettings` | `MANAGE_SYSTEM_SETTINGS` | yes |
+| Single sign-on login option | `externalAuthRuntimeSettings { oidc { displayName } }` | none (login page reads it) | no |
+| Single sign-on accounts | `myOidcIdentities` (own links), `loginWithOidc` (ticket from the browser callback), `startOidcLink`, `unlinkOidcIdentity` | own account; link and unlink need an interactive session with a fresh account-security check, so a key cannot run them | no |
 
 Library-scoped reads (titles, scans) respect per-library grants: an account
 that cannot see a library sees none of its titles through the key either.

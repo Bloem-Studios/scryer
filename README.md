@@ -42,6 +42,8 @@ At a high level, it:
 - manages subtitles (finds missing ones, time aligns when needed)
 - deeply multi-lingual, interface and metadata (where available)
 - helps you discover new media based on trends and what you already have
+- supports single sign-on through an OpenID Connect provider such as Authentik ([guide](docs/single-sign-on.md))
+
 All packaged inside one binary.
 
 Conceptually it is "Sonarr + Radarr + Seerr + Bazarr, with some extra bits from other *arr tools", however Scryer is a single machine-code compiled binary that runs very efficiently compared to the *arr tools.
