@@ -26,6 +26,7 @@ pub struct AppIdentityServices {
     pub(crate) webauthn: Arc<dyn WebauthnRepository>,
     pub(crate) totp: Arc<dyn TotpRepository>,
     pub(crate) oauth: Arc<dyn OAuthRepository>,
+    pub(crate) oidc_identities: Arc<dyn crate::security::oidc::UserOidcIdentityRepository>,
 }
 
 #[derive(Clone)]
@@ -102,6 +103,7 @@ pub struct AppIntegrationServices {
     pub(crate) seeding_profiles: Arc<dyn SeedingProfileRepository>,
     pub(crate) subtitle_provider_configs: RuntimeFeature<Arc<dyn SubtitleProviderConfigRepository>>,
     pub(crate) external_identity_verifier: Arc<dyn ExternalIdentityVerifier>,
+    pub(crate) oidc_client: Arc<dyn crate::security::oidc::OidcClient>,
     pub(crate) media_server_connections: Arc<dyn MediaServerConnectionRepository>,
     pub(crate) indexer_stats: Arc<dyn IndexerStatsTracker>,
     pub(crate) upstream_scheduler: Arc<dyn UpstreamScheduler>,
@@ -370,6 +372,7 @@ impl AppServices {
                 webauthn: Arc::new(null_repositories::NullWebauthnRepository),
                 totp: Arc::new(null_repositories::NullTotpRepository),
                 oauth: Arc::new(null_repositories::NullOAuthRepository),
+                oidc_identities: Arc::new(null_repositories::NullUserOidcIdentityRepository),
             },
             events: AppEventServices {
                 domain_events: Arc::new(NullDomainEventRepository),
@@ -420,6 +423,7 @@ impl AppServices {
                 external_identity_verifier: Arc::new(
                     null_repositories::NullExternalIdentityVerifier,
                 ),
+                oidc_client: Arc::new(null_repositories::NullOidcClient),
                 media_server_connections: Arc::new(
                     null_repositories::NullMediaServerConnectionRepository,
                 ),

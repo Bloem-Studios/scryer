@@ -2547,6 +2547,7 @@ pub struct AppRuntimeSecurityState {
     pub(crate) public_url: crate::public_url::PublicUrlRuntime,
     pub(crate) local_trust: crate::local_trust::LocalTrustRuntime,
     pub(crate) service_settings_lock: Arc<tokio::sync::Mutex<()>>,
+    pub(crate) oidc_flows: Arc<crate::security::oidc::OidcFlowStore>,
 }
 
 #[derive(Clone)]
@@ -2596,6 +2597,7 @@ impl AppRuntimeState {
                 public_url: Default::default(),
                 local_trust: Default::default(),
                 service_settings_lock: Default::default(),
+                oidc_flows: Default::default(),
             },
             events: AppRuntimeEventState {
                 domain_event_broadcast: domain_event_tx,

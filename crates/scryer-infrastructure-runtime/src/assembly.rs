@@ -26,6 +26,7 @@ use crate::indexers::scope_indexer_coverage_store::ScopeIndexerCoverageStore;
 use crate::media::images::image_proxy_store::ImageProxyStore;
 use crate::media_server_playback::HttpMediaServerPlaybackProbe;
 use crate::media_server_signals::HttpMediaServerSignalSource;
+use crate::oidc::HttpOidcClient;
 use crate::postgres::{
     PostgresLogicalBackupExporter, PostgresServices, restore_backup_bundle_into_postgres_pool,
     restore_prepared_backup_directory_into_postgres_pool,
@@ -1735,6 +1736,8 @@ impl DatastoreAssembly {
                 let users: Arc<dyn UserRepository> = user_store.clone();
                 let ui_settings: Arc<dyn UserUiSettingsRepository> = user_store.clone();
                 let external_accounts: Arc<dyn UserExternalAccountRepository> = user_store.clone();
+                let oidc_identities: Arc<dyn scryer_application::UserOidcIdentityRepository> =
+                    user_store.clone();
                 let webauthn: Arc<dyn WebauthnRepository> = webauthn_store.clone();
                 let totp: Arc<dyn TotpRepository> = totp_store.clone();
                 let oauth: Arc<dyn OAuthRepository> = oauth_store.clone();
@@ -1765,6 +1768,8 @@ impl DatastoreAssembly {
                 .with_seeding_profiles(self.seeding_profiles())
                 .with_delay_profiles(self.delay_profiles())
                 .with_external_identity_verifier(Arc::new(HttpExternalIdentityVerifier::new()))
+                .with_oidc_client(Arc::new(HttpOidcClient::new()))
+                .with_oidc_identity_store(oidc_identities.clone())
                 .with_media_server_connection_store(media_server_connection_store.clone())
                 // Lifecycle safety: live playback observation.
                 .with_media_server_playback_probe(Arc::new(HttpMediaServerPlaybackProbe::new(
@@ -1870,6 +1875,8 @@ impl DatastoreAssembly {
                 let users: Arc<dyn UserRepository> = user_store.clone();
                 let ui_settings: Arc<dyn UserUiSettingsRepository> = user_store.clone();
                 let external_accounts: Arc<dyn UserExternalAccountRepository> = user_store.clone();
+                let oidc_identities: Arc<dyn scryer_application::UserOidcIdentityRepository> =
+                    user_store.clone();
                 let webauthn: Arc<dyn WebauthnRepository> = webauthn_store.clone();
                 let totp: Arc<dyn TotpRepository> = totp_store.clone();
                 let oauth: Arc<dyn OAuthRepository> = oauth_store.clone();
@@ -1900,6 +1907,8 @@ impl DatastoreAssembly {
                 .with_seeding_profiles(self.seeding_profiles())
                 .with_delay_profiles(self.delay_profiles())
                 .with_external_identity_verifier(Arc::new(HttpExternalIdentityVerifier::new()))
+                .with_oidc_client(Arc::new(HttpOidcClient::new()))
+                .with_oidc_identity_store(oidc_identities.clone())
                 .with_media_server_connection_store(media_server_connection_store.clone())
                 // Lifecycle safety: live playback observation.
                 .with_media_server_playback_probe(Arc::new(HttpMediaServerPlaybackProbe::new(

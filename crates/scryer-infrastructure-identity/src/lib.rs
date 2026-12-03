@@ -7,6 +7,7 @@ pub mod media_server_playback;
 /// Provider adapters for media-server watch signals (RFC 137 §7.3, WP-M).
 pub mod media_server_signals;
 pub mod oauth;
+pub mod oidc;
 pub mod users;
 
 pub use scryer_infrastructure_crypto::EncryptionKey;

@@ -17,6 +17,10 @@ pub(crate) mod external_identity {
     pub(crate) use scryer_infrastructure_identity::external_identity::*;
 }
 
+pub(crate) mod oidc {
+    pub(crate) use scryer_infrastructure_identity::oidc::*;
+}
+
 /// Lifecycle safety: live playback observation.
 pub(crate) mod media_server_playback {
     pub(crate) use scryer_infrastructure_identity::media_server_playback::*;

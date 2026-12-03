@@ -6659,6 +6659,78 @@ pub mod scripts {
     pub const ALL: &[&str] = &[SCHEDULE_INVALID];
 }
 
+pub mod oidc {
+    /// OpenID Connect sign-in is off, or its settings are incomplete.
+    pub const NOT_CONFIGURED: &str = "OIDC_NOT_CONFIGURED";
+    /// Sign-in is turned off for this instance, so single sign-on is too.
+    pub const SIGN_IN_UNAVAILABLE: &str = "OIDC_SIGN_IN_UNAVAILABLE";
+    /// A public URL must be set before OpenID Connect can build its callback URL.
+    pub const PUBLIC_URL_REQUIRED: &str = "OIDC_PUBLIC_URL_REQUIRED";
+    /// Turning OpenID Connect on needs an issuer URL, a client ID and a display name.
+    pub const SETTINGS_INCOMPLETE: &str = "OIDC_SETTINGS_INCOMPLETE";
+    /// The issuer URL is not an absolute http(s) URL without credentials, query or fragment.
+    pub const ISSUER_URL_INVALID: &str = "OIDC_ISSUER_URL_INVALID";
+    /// A setting is too long, or a scope, claim or group name holds characters it may not.
+    pub const SETTINGS_INVALID: &str = "OIDC_SETTINGS_INVALID";
+    /// The provider's discovery document or signing keys could not be read.
+    pub const DISCOVERY_FAILED: &str = "OIDC_DISCOVERY_FAILED";
+    /// The sign-in request is unknown, already used, expired, or began in another browser.
+    pub const STATE_INVALID: &str = "OIDC_STATE_INVALID";
+    /// The provider refused or cancelled the sign-in.
+    pub const PROVIDER_ERROR: &str = "OIDC_PROVIDER_ERROR";
+    /// The provider did not exchange the authorization code for tokens.
+    pub const TOKEN_EXCHANGE_FAILED: &str = "OIDC_TOKEN_EXCHANGE_FAILED";
+    /// The provider's ID token failed validation.
+    pub const ID_TOKEN_INVALID: &str = "OIDC_ID_TOKEN_INVALID";
+    /// The account is not in any group allowed to sign in.
+    pub const GROUP_NOT_ALLOWED: &str = "OIDC_GROUP_NOT_ALLOWED";
+    /// No Scryer user is linked to this account and automatic account creation is off.
+    pub const ACCOUNT_NOT_PROVISIONED: &str = "OIDC_ACCOUNT_NOT_PROVISIONED";
+    /// The linked Scryer user may not sign in.
+    pub const ACCOUNT_DISABLED: &str = "OIDC_ACCOUNT_DISABLED";
+    /// The sign-in ticket is unknown, already used or expired.
+    pub const TICKET_INVALID: &str = "OIDC_TICKET_INVALID";
+    /// This provider account is already linked to another Scryer user.
+    pub const IDENTITY_LINKED_ELSEWHERE: &str = "OIDC_IDENTITY_LINKED_ELSEWHERE";
+    /// This Scryer user already has an account from this provider linked.
+    pub const ALREADY_LINKED: &str = "OIDC_ALREADY_LINKED";
+    /// The account-link request is unknown, already used or expired.
+    pub const LINK_INTENT_INVALID: &str = "OIDC_LINK_INTENT_INVALID";
+    /// No free Scryer username could be derived for a new account.
+    pub const USERNAME_UNAVAILABLE: &str = "OIDC_USERNAME_UNAVAILABLE";
+    /// The linked provider account was not found.
+    pub const IDENTITY_NOT_FOUND: &str = "OIDC_IDENTITY_NOT_FOUND";
+    /// Unlinking would leave the user with no way to sign in.
+    pub const LAST_SIGN_IN_METHOD: &str = "OIDC_LAST_SIGN_IN_METHOD";
+    /// Scryer could not start the sign-in (no secure randomness was available).
+    pub const START_FAILED: &str = "OIDC_START_FAILED";
+    /// Every reason owned by this area.
+    pub const ALL: &[&str] = &[
+        NOT_CONFIGURED,
+        SIGN_IN_UNAVAILABLE,
+        PUBLIC_URL_REQUIRED,
+        SETTINGS_INCOMPLETE,
+        ISSUER_URL_INVALID,
+        SETTINGS_INVALID,
+        DISCOVERY_FAILED,
+        STATE_INVALID,
+        PROVIDER_ERROR,
+        TOKEN_EXCHANGE_FAILED,
+        ID_TOKEN_INVALID,
+        GROUP_NOT_ALLOWED,
+        ACCOUNT_NOT_PROVISIONED,
+        ACCOUNT_DISABLED,
+        TICKET_INVALID,
+        IDENTITY_LINKED_ELSEWHERE,
+        ALREADY_LINKED,
+        LINK_INTENT_INVALID,
+        USERNAME_UNAVAILABLE,
+        IDENTITY_NOT_FOUND,
+        LAST_SIGN_IN_METHOD,
+        START_FAILED,
+    ];
+}
+
 pub mod download_origin {
     /// The read that says whether Scryer submitted a download failed, so the
     /// download keeps the origin it was last known to have.
@@ -6905,6 +6977,7 @@ mod tests {
             ("MAINTAINERR_IMPORT_", maintainerr_import::ALL),
             ("FILM_LINK_", film_link::ALL),
             ("DOWNLOAD_ORIGIN_", download_origin::ALL),
+            ("OIDC_", oidc::ALL),
         ];
         let mut distinct = std::collections::BTreeSet::new();
         for (prefix, codes) in areas {

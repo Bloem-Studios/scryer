@@ -5055,3 +5055,86 @@ pub mod test_nulls {
         }
     }
 }
+
+/// OIDC client for assemblies without one: every call reports discovery failure.
+#[derive(Default)]
+pub struct NullOidcClient;
+
+#[async_trait]
+impl crate::security::oidc::OidcClient for NullOidcClient {
+    async fn discover(
+        &self,
+        _issuer_url: &str,
+    ) -> AppResult<crate::security::oidc::OidcProviderMetadata> {
+        Err(AppError::validation_refused(
+            crate::error_reasons::oidc::DISCOVERY_FAILED,
+            "OpenID Connect is not available in this assembly",
+        ))
+    }
+
+    async fn exchange_code(
+        &self,
+        _exchange: crate::security::oidc::OidcCodeExchange,
+    ) -> AppResult<crate::security::oidc::VerifiedOidcClaims> {
+        Err(AppError::validation_refused(
+            crate::error_reasons::oidc::DISCOVERY_FAILED,
+            "OpenID Connect is not available in this assembly",
+        ))
+    }
+}
+
+/// Identity store for assemblies without one: holds nothing and refuses writes.
+#[derive(Default)]
+pub struct NullUserOidcIdentityRepository;
+
+#[async_trait]
+impl crate::security::oidc::UserOidcIdentityRepository for NullUserOidcIdentityRepository {
+    async fn get_by_subject(
+        &self,
+        _issuer: &str,
+        _subject: &str,
+    ) -> AppResult<Option<crate::security::oidc::UserOidcIdentity>> {
+        Ok(None)
+    }
+
+    async fn list_by_user_id(
+        &self,
+        _user_id: &str,
+    ) -> AppResult<Vec<crate::security::oidc::UserOidcIdentity>> {
+        Ok(Vec::new())
+    }
+
+    async fn create(
+        &self,
+        _identity: crate::security::oidc::UserOidcIdentity,
+    ) -> AppResult<crate::security::oidc::UserOidcIdentity> {
+        Err(AppError::Repository(
+            "OIDC identity storage is not available".to_string(),
+        ))
+    }
+
+    async fn create_user_with_identity(
+        &self,
+        _user: User,
+        _app_permissions: AppPermissionMask,
+        _identity: crate::security::oidc::UserOidcIdentity,
+    ) -> AppResult<(User, crate::security::oidc::UserOidcIdentity)> {
+        Err(AppError::Repository(
+            "OIDC identity storage is not available".to_string(),
+        ))
+    }
+
+    async fn record_login(
+        &self,
+        identity: crate::security::oidc::UserOidcIdentity,
+    ) -> AppResult<crate::security::oidc::UserOidcIdentity> {
+        Ok(identity)
+    }
+
+    async fn delete_for_user(&self, _user_id: &str, _identity_id: &str) -> AppResult<()> {
+        Err(AppError::not_found_reason(
+            crate::error_reasons::oidc::IDENTITY_NOT_FOUND,
+            "OIDC identity not found",
+        ))
+    }
+}

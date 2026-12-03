@@ -586,6 +586,13 @@ pub use security::backup_bundle::{
     validate_restore_manifest_table_set,
 };
 pub use security::external_accounts::{ExternalAuthRuntimeConnection, ExternalAuthRuntimeSettings};
+pub use security::oidc::{
+    OIDC_BROWSER_BINDING_COOKIE, OIDC_CALLBACK_PATH, OIDC_SETTINGS_KEY, OIDC_START_PATH,
+    OidcAuthorizationOutcome, OidcAuthorizationStart, OidcCallbackResult, OidcClient,
+    OidcClientConfig, OidcCodeExchange, OidcFlowStore, OidcLoginOption, OidcProviderMetadata,
+    OidcSettings, OidcSettingsUpdate, OidcSettingsView, UserOidcIdentity,
+    UserOidcIdentityRepository, VerifiedOidcClaims,
+};
 pub use security::restore_control::refusal as restore_refusal;
 pub use security::restore_control::{
     RESTORE_WORK_BUDGET, RestoreDeadline, RestoreReader, check_restore_deadline,
