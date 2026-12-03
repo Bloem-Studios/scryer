@@ -573,6 +573,16 @@ pub(crate) fn service_setting_seeds() -> &'static [ServiceSettingSeed] {
             default_value_json: "false",
             is_sensitive: false,
         },
+        // OpenID Connect single sign-on, edited in Settings -> Security. Holds
+        // the client secret, so the whole value is encrypted at rest.
+        ServiceSettingSeed {
+            category: SETTINGS_CATEGORY_SECURITY,
+            scope: SETTINGS_SCOPE_SYSTEM,
+            key_name: scryer_application::OIDC_SETTINGS_KEY,
+            data_type: "json",
+            default_value_json: "null",
+            is_sensitive: true,
+        },
         ServiceSettingSeed {
             category: SETTINGS_CATEGORY_MEDIA,
             scope: SETTINGS_SCOPE_SYSTEM,

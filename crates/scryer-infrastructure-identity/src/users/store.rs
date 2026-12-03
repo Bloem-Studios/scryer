@@ -20,7 +20,7 @@ const MONITOR_SELECTION_OWNER_MEDIA_REQUEST: &str = "media_request";
 
 #[derive(Clone)]
 pub struct UserStore {
-    datastore: StoreDatastore,
+    pub(super) datastore: StoreDatastore,
 }
 
 impl UserStore {
@@ -1141,13 +1141,15 @@ impl UserExternalAccountRepository for UserStore {
                                 OR EXISTS (SELECT 1 FROM webauthn_credentials WHERE user_id = {})
                                 OR EXISTS (SELECT 1 FROM user_external_accounts
                                            WHERE user_id = {} AND status = 'active' AND id <> {})
+                                OR EXISTS (SELECT 1 FROM user_oidc_identities WHERE user_id = {})
                            )",
                         &[
                             SqlArg::Text(id.clone()),
                             SqlArg::Text(user_id.clone()),
                             SqlArg::Text(user_id.clone()),
-                            SqlArg::Text(user_id),
+                            SqlArg::Text(user_id.clone()),
                             SqlArg::Text(id.clone()),
+                            SqlArg::Text(user_id),
                         ],
                     )
                     .await?;
@@ -1261,7 +1263,7 @@ async fn save_initial_auth_setting_tx(tx: &mut SqlTx<'_>, key: &str, value: bool
     Ok(())
 }
 
-async fn insert_user_tx(tx: &mut SqlTx<'_>, user: &User) -> AppResult<()> {
+pub(super) async fn insert_user_tx(tx: &mut SqlTx<'_>, user: &User) -> AppResult<()> {
     tx.execute(
         "INSERT INTO users (id, username, password_hash, password_change_required, account_kind, status, created_at)
          VALUES ({}, {}, {}, {}, {}, {}, {})",
@@ -1281,7 +1283,7 @@ async fn insert_user_tx(tx: &mut SqlTx<'_>, user: &User) -> AppResult<()> {
     Ok(())
 }
 
-async fn upsert_app_permission_mask_tx(
+pub(super) async fn upsert_app_permission_mask_tx(
     tx: &mut SqlTx<'_>,
     user_id: &str,
     permissions: AppPermissionMask,
@@ -2288,6 +2290,7 @@ mod tests {
                     "CREATE TEMP TABLE users (id TEXT PRIMARY KEY NOT NULL, password_hash TEXT, auth_session_version TEXT)",
                     "CREATE TEMP TABLE user_external_accounts (id TEXT PRIMARY KEY NOT NULL, user_id TEXT NOT NULL, status TEXT NOT NULL, external_user_id TEXT)",
                     "CREATE TEMP TABLE webauthn_credentials (id TEXT PRIMARY KEY NOT NULL, user_id TEXT NOT NULL)",
+                    "CREATE TEMP TABLE user_oidc_identities (id TEXT PRIMARY KEY NOT NULL, user_id TEXT NOT NULL)",
                 ] {
                     tx.execute(statement, &[]).await?;
                 }
@@ -2299,7 +2302,9 @@ mod tests {
         let store = UserStore::new(datastore);
 
         // (account id, account status, user has password, user has passkey,
-        //  sibling account status, account external user id, delete allowed)
+        //  sibling account status, account external user id, delete allowed).
+        // An id ending in `_with_oidc` also gives the user a linked OpenID
+        // Connect account, which counts as a remaining sign-in method.
         for (id, status, password, passkey, other_status, external_id, allowed) in [
             (
                 "pending_named",
@@ -2373,6 +2378,15 @@ mod tests {
                 Some("provider-user"),
                 true,
             ),
+            (
+                "active_with_oidc",
+                "active",
+                false,
+                false,
+                None,
+                Some("provider-user"),
+                true,
+            ),
         ] {
             SqlRuntime::run_in_transaction(&store.datastore, "seed_cancellation_case", move |tx| {
                 Box::pin(async move {
@@ -2403,6 +2417,13 @@ mod tests {
                     if passkey {
                         tx.execute(
                             "INSERT INTO webauthn_credentials (id, user_id) VALUES ({}, {})",
+                            &[SqlArg::Text(id.into()), SqlArg::Text(id.into())],
+                        )
+                        .await?;
+                    }
+                    if id.ends_with("_with_oidc") {
+                        tx.execute(
+                            "INSERT INTO user_oidc_identities (id, user_id) VALUES ({}, {})",
                             &[SqlArg::Text(id.into()), SqlArg::Text(id.into())],
                         )
                         .await?;
