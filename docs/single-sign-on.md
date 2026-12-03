@@ -5,6 +5,10 @@ provider. The login page then shows a **Sign in with &lt;name&gt;** button next 
 the username and password form. This guide uses Authentik, which the feature
 was built and tested against.
 
+Single sign-on is part of this fork and is not in official Scryer builds. See
+[Building and running this fork](building-from-source.md) for how to build it,
+and for running it behind a reverse proxy.
+
 Single sign-on is an extra way to sign in. Password login stays available, and
 you should keep at least one administrator who can sign in with a password.
 

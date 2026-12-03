@@ -10,6 +10,12 @@
 </p>
 <hr/>
 
+> **About this fork.** This repository is a fork of [Scryer](https://github.com/scryer-media/scryer) that adds
+> [single sign-on with OpenID Connect](docs/single-sign-on.md) (for example through Authentik). It is not an official
+> Scryer build. Official releases and container images do not include single sign-on; build this fork from source as
+> described in [Building and running this fork](docs/building-from-source.md). The rest of this README is the
+> upstream project's.
+
 <p align="center">
   <img src="docs/img/scryer-introduction.webp" alt="Introducing Scryer" width="960" />
   <img src="docs/img/scryer-overview.webp" alt="Introducing Scryer" width="960" href="https://www.scryer.media/scryer/" target="_blank"/>
@@ -75,7 +81,8 @@ Thank you to everyone sponsoring Scryer! [Become a sponsor](https://opencollecti
 
 ## Docker
 
-Scryer publishes a first-party container image:
+Scryer publishes a first-party container image. It is built from the upstream project and does not include this
+fork's single sign-on:
 
 - `ghcr.io/scryer-media/scryer:latest`
 - `ghcr.io/scryer-media/scryer:<minor>-latest`
