@@ -1473,6 +1473,17 @@ impl AppUseCase {
         {
             return Ok(());
         }
+        // A linked OpenID Connect account is a sign-in method too.
+        if !self
+            .services
+            .identity
+            .oidc_identities
+            .list_by_user_id(user_id)
+            .await?
+            .is_empty()
+        {
+            return Ok(());
+        }
         Err(AppError::validation_refused(
             crate::error_reasons::security::LAST_EXTERNAL_LOGIN_REMOVAL_FORBIDDEN,
             "cannot unlink the last external login without a local password or passkey",
