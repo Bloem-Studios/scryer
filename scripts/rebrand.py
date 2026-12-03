@@ -16,7 +16,8 @@ What it changes, in the working tree:
 - a few server strings people see: the test notification, and the title the
   built-in Newznab/Torznab feed reports to other apps.
 
-It leaves alone truthful references to upstream: the Jellyfin plugin, the
+The System page's version line and the page description add "based on
+Scryer". It leaves alone truthful references to upstream: the Jellyfin plugin, the
 plugin catalog format and Scryer Media's services and package names. It fails
 when an expected file or string is missing, so an upstream change cannot
 silently leave the old name in place.
@@ -60,6 +61,11 @@ SERVER = [
      'element(&mut writer, "title", "Scryer")?;',
      'element(&mut writer, "title", "{name}")?;'),
 ]
+
+# The version line on the System page: say what it is based on.
+SYSTEM_VERSION = ("apps/scryer-web/components/views/system-view.tsx",
+                  '{scryerVersion ? `Scryer v${scryerVersion}` : "\\u00a0"}',
+                  '{scryerVersion ? `{name} v${scryerVersion} · based on Scryer` : "\\u00a0"}')
 
 # index.html: say what it is based on.
 HTML_DESCRIPTION = ("Scryer media automation web UI", "{name} media automation web UI, based on Scryer")
@@ -116,6 +122,14 @@ def main() -> int:
         print("index.html description changed upstream; update scripts/rebrand.py", file=sys.stderr)
         return 1
     html.write_text(text.replace(HTML_DESCRIPTION[0], HTML_DESCRIPTION[1].format(name=name)))
+
+    relative, old, new = SYSTEM_VERSION
+    path = ROOT / relative
+    text = path.read_text()
+    if text.count(old) != 1:
+        print(f"{relative}: expected one {old!r}; update scripts/rebrand.py", file=sys.stderr)
+        return 1
+    path.write_text(text.replace(old, new.replace("{name}", name)))
 
     changed_files = 0
     changed_words = 0

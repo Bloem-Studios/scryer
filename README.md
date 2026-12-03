@@ -1,3 +1,23 @@
+# This is a fork of Scryer
+
+> **This repository is a fork of [Scryer](https://github.com/scryer-media/scryer), made by the
+> [Scryer project](https://www.scryer.media). It is not Scryer, and it is not made or supported by the Scryer
+> project.** Please do not report problems with this fork to them; open an issue in
+> [Bloem-Studios/scryer](https://github.com/Bloem-Studios/scryer/issues) instead.
+>
+> The fork adds [single sign-on with OpenID Connect](docs/single-sign-on.md) (for example through Authentik) and
+> nothing else of substance. Its public builds are called **Tessera**, because the Scryer name and logo belong to the
+> Scryer project ([TRADEMARK.md](TRADEMARK.md)). What changed, and why: [FORK.md](FORK.md). How to build and run it:
+> [docs/building-from-source.md](docs/building-from-source.md).
+
+**Thank you** to the Scryer maintainers and contributors. Everything here is their work: the media management, the
+anime handling, the plugin system, the interface and its fourteen languages. This fork only adds a sign-in option on
+top. If Scryer is useful to you, please [support the Scryer project](https://www.scryer.media/scryer/donate/).
+
+Everything below this line is the upstream project's README, unchanged except where it says so.
+
+---
+
 <p align="center">
   <a href="https://github.com/scryer-media/scryer/releases"><img src="https://img.shields.io/github/v/release/scryer-media/scryer" alt="Release" /></a>
   <a href="https://securityscorecards.dev/viewer/?uri=github.com/scryer-media/scryer"><img src="https://api.scorecard.dev/projects/github.com/scryer-media/scryer/badge" alt="OpenSSF Scorecard" /></a>
@@ -9,12 +29,6 @@
   <a href="https://discord.gg/SQmtZTanqm"><img src="https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white" alt="Scryer on Discord" /></a>
 </p>
 <hr/>
-
-> **About this fork.** This repository is a fork of [Scryer](https://github.com/scryer-media/scryer) that adds
-> [single sign-on with OpenID Connect](docs/single-sign-on.md) (for example through Authentik). It is not an official
-> Scryer build. Official releases and container images do not include single sign-on; build this fork from source as
-> described in [Building and running this fork](docs/building-from-source.md). The rest of this README is the
-> upstream project's.
 
 <p align="center">
   <img src="docs/img/scryer-introduction.webp" alt="Introducing Scryer" width="960" />
@@ -48,7 +62,7 @@ At a high level, it:
 - manages subtitles (finds missing ones, time aligns when needed)
 - deeply multi-lingual, interface and metadata (where available)
 - helps you discover new media based on trends and what you already have
-- supports single sign-on through an OpenID Connect provider such as Authentik ([guide](docs/single-sign-on.md))
+- *(this fork only)* supports single sign-on through an OpenID Connect provider such as Authentik ([guide](docs/single-sign-on.md))
 
 All packaged inside one binary.
 

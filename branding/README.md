@@ -22,7 +22,8 @@ It:
   `branding/tessera/public`, which keep the same file names;
 - replaces the name "Scryer" in the web interface: every locale, the page
   sources (tests excluded), `index.html` and the web app manifest. The page
-  description says "based on Scryer";
+  description and the version line on the System page say "based on
+  Scryer";
 - changes a few server strings people see: the test notification, and the
   title the built-in Newznab/Torznab feed reports to other apps.
 
@@ -59,5 +60,5 @@ To use a designed logo instead, replace the files in
 ## Source for the public image
 
 The image is GPL-3.0 software. Its `org.opencontainers.image.source` label
-points at the public repository, and `org.opencontainers.image.revision` at
+points at the public repository (github.com/Bloem-Studios/scryer), and `org.opencontainers.image.revision` at
 the exact commit it was built from, which is also pushed there.

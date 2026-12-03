@@ -1,12 +1,29 @@
 # Building and Running This Fork
 
 This repository is a fork of [Scryer](https://github.com/scryer-media/scryer)
-that adds [single sign-on with OpenID Connect](single-sign-on.md). Official
-Scryer releases, installers and container images do not contain it. To use
-it, build the binary from this repository as described here.
+that adds [single sign-on with OpenID Connect](single-sign-on.md); see
+[FORK.md](../FORK.md). Official Scryer releases, installers and container
+images do not contain it. Use this fork's container image, or build the
+binary from this repository as described here.
 
 The fork is based on Scryer 0.23.3. Apart from single sign-on, it behaves like
 that release.
+
+## Container image
+
+CI publishes the fork's public build, named Tessera (see
+[branding/README.md](../branding/README.md)), for amd64:
+
+```bash
+docker run -d --name tessera -p 8080:8080 -v /srv/tessera:/config \
+  -e PUID=1000 -e PGID=1000 \
+  -e SCRYER_PUBLIC_URL=https://tessera.example.com \
+  ghcr.io/bloem-studios/tessera:main
+```
+
+It works like upstream's image: data in `/config`, owned by `PUID`/`PGID`.
+Tags: `main` follows this repository's `main` branch, and `sha-<commit>` pins
+one build. There are no versioned releases yet.
 
 ## Before you switch an existing install
 

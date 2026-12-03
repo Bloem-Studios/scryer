@@ -62,7 +62,7 @@ jobs:
       - name: Install Rust (rust-toolchain.toml picks the version)
         run: |
           set -euo pipefail
-          curl -fsSL --proto '=https' --tlsv1.2 https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
+          curl -fsSL --retry 5 --retry-all-errors --retry-delay 5 --proto '=https' --tlsv1.2 https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
           echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
       - uses: actions/cache@v4
         with:
@@ -79,7 +79,7 @@ jobs:
           set -euo pipefail
           sudo apt-get update -qq
           sudo apt-get install -y -qq b3sum zstd || { sudo apt-get install -y -qq zstd && cargo install --locked b3sum; }
-          curl -fsSL -o "$RUNNER_TEMP/cosign" "https://github.com/sigstore/cosign/releases/download/${COSIGN_VERSION}/cosign-linux-amd64"
+          curl -fsSL --retry 5 --retry-all-errors --retry-delay 5 -o "$RUNNER_TEMP/cosign" "https://github.com/sigstore/cosign/releases/download/${COSIGN_VERSION}/cosign-linux-amd64"
           echo "${COSIGN_SHA256}  $RUNNER_TEMP/cosign" | sha256sum -c -
           install -m 0755 "$RUNNER_TEMP/cosign" "$HOME/.cargo/bin/cosign"
           python3 scripts/materialize-builtins.py --repo-root "$PWD"
@@ -105,7 +105,7 @@ jobs:
       - name: Install Rust (rust-toolchain.toml picks the version)
         run: |
           set -euo pipefail
-          curl -fsSL --proto '=https' --tlsv1.2 https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
+          curl -fsSL --retry 5 --retry-all-errors --retry-delay 5 --proto '=https' --tlsv1.2 https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
           echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
       - uses: actions/cache@v4
         with:
@@ -120,7 +120,7 @@ jobs:
           set -euo pipefail
           sudo apt-get update -qq
           sudo apt-get install -y -qq b3sum zstd || { sudo apt-get install -y -qq zstd && cargo install --locked b3sum; }
-          curl -fsSL -o "$RUNNER_TEMP/cosign" "https://github.com/sigstore/cosign/releases/download/${COSIGN_VERSION}/cosign-linux-amd64"
+          curl -fsSL --retry 5 --retry-all-errors --retry-delay 5 -o "$RUNNER_TEMP/cosign" "https://github.com/sigstore/cosign/releases/download/${COSIGN_VERSION}/cosign-linux-amd64"
           echo "${COSIGN_SHA256}  $RUNNER_TEMP/cosign" | sha256sum -c -
           install -m 0755 "$RUNNER_TEMP/cosign" "$HOME/.cargo/bin/cosign"
           python3 scripts/materialize-builtins.py --repo-root "$PWD"
@@ -148,7 +148,7 @@ jobs:
           set -euo pipefail
           docker build --file docker/fork.Dockerfile --build-arg TARGETARCH=amd64 \
             --label org.opencontainers.image.revision="$GITHUB_SHA" \
-            --label org.opencontainers.image.source=https://github.com/RXWatcher/scryer \
+            --label org.opencontainers.image.source=https://github.com/Bloem-Studios/scryer \
             --label org.opencontainers.image.licenses=GPL-3.0-only \
             --label org.opencontainers.image.description="Scryer fork with OpenID Connect single sign-on" \
             --tag "$IMAGE:sha-${GITHUB_SHA::9}" --tag "$IMAGE:main" docker-ctx
@@ -212,7 +212,7 @@ jobs:
           docker build --file docker/fork.Dockerfile --build-arg TARGETARCH=amd64 \
             --label org.opencontainers.image.title="$PUBLIC_NAME" \
             --label org.opencontainers.image.revision="$GITHUB_SHA" \
-            --label org.opencontainers.image.source=https://github.com/RXWatcher/scryer \
+            --label org.opencontainers.image.source=https://github.com/Bloem-Studios/scryer \
             --label org.opencontainers.image.licenses=GPL-3.0-only \
             --label org.opencontainers.image.description="$PUBLIC_NAME, a media manager based on Scryer, with OpenID Connect single sign-on. Not an official Scryer build." \
             --tag "$PUBLIC_IMAGE:sha-${GITHUB_SHA::9}" --tag "$PUBLIC_IMAGE:main" docker-ctx
