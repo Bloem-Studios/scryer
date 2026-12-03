@@ -7205,6 +7205,11 @@ type ExternalAuthRuntimeSettingsPayload {
 	Configured external authentication connections.
 	"""
 	connections: [ExternalAuthRuntimeConnectionPayload!]!
+	"""
+	OpenID Connect single sign-on offered on the login page; null when it
+	is off or incomplete, no public URL is set, or form login is disabled.
+	"""
+	oidc: OidcLoginOptionPayload
 }
 
 """
@@ -17589,6 +17594,20 @@ input LoginWithJellyfinInput {
 }
 
 """
+A single-use OpenID Connect sign-in ticket to exchange for a session.
+"""
+input LoginWithOidcInput {
+	"""
+	Ticket the sign-in callback handed to the login page; valid once and briefly.
+	"""
+	ticket: String!
+	"""
+	Whether the returned session should persist; absent or null uses the request policy.
+	"""
+	persistSession: Boolean
+}
+
+"""
 Plex credentials and the configured connection target used for login.
 """
 input LoginWithPlexInput {
@@ -21681,6 +21700,24 @@ type MutationRoot {
 		input: UpdateSecuritySettingsInput!
 	): SecuritySettingsPayload!
 	"""
+	Saves a full replacement of the OpenID Connect sign-in settings. Needs Manage system settings and, when configured, MFA step-up.
+	"""
+	updateOidcSettings(
+		"""
+		Replacement OpenID Connect settings. Omit or pass null for clientSecret to keep the saved secret; pass an empty string to clear it.
+		"""
+		input: UpdateOidcSettingsInput!
+	): OidcSettingsPayload!
+	"""
+	Reads a provider's OpenID Connect discovery document without saving anything. Needs Manage system settings.
+	"""
+	testOidcDiscovery(
+		"""
+		Issuer URL to test; omit or pass null to test the saved issuer.
+		"""
+		issuerUrl: String
+	): OidcDiscoveryPayload!
+	"""
 	Registers a public OAuth application with exact HTTPS callbacks and mandatory S256 PKCE.
 	"""
 	createOauthClientRegistration(
@@ -22219,6 +22256,32 @@ type MutationRoot {
 		"""
 		linkedAccountId: ID!
 	): UnlinkExternalAccountPayload!
+	"""
+	Starts linking an OpenID Connect provider account to the signed-in user.
+	The browser then opens `startPath` under the instance base path. Needs an
+	interactive session with a fresh account-security verification.
+	"""
+	startOidcLink: StartOidcLinkPayload!
+	"""
+	Unlinks one of the signed-in user's OpenID Connect provider accounts.
+	Refuses to remove the user's last way to sign in. Needs an interactive
+	session with a fresh account-security verification.
+	"""
+	unlinkOidcIdentity(
+		"""
+		ID of the linked provider account, from myOidcIdentities.
+		"""
+		id: ID!
+	): Boolean!
+	"""
+	Redeems a single-use OpenID Connect sign-in ticket and issues a session token.
+	"""
+	loginWithOidc(
+		"""
+		Ticket from the sign-in callback and optional session-persistence preference.
+		"""
+		input: LoginWithOidcInput!
+	): LoginPayload!
 	"""
 	Authenticates through Plex and issues a session token.
 	"""
@@ -24386,6 +24449,123 @@ type OauthConnectedAppPayload {
 	UTC time when the grant was last used, or null when unused.
 	"""
 	lastUsedAt: DateTime
+}
+
+"""
+The parts of a provider's OpenID Connect discovery document Scryer uses.
+"""
+type OidcDiscoveryPayload {
+	"""
+	Issuer the provider reports.
+	"""
+	issuer: String!
+	"""
+	Endpoint the browser is sent to for sign-in.
+	"""
+	authorizationEndpoint: String!
+	"""
+	Endpoint Scryer exchanges the authorization code at.
+	"""
+	tokenEndpoint: String!
+}
+
+"""
+An OpenID Connect provider account linked to the signed-in user.
+"""
+type OidcIdentityPayload {
+	"""
+	ID of the link, used to unlink it.
+	"""
+	id: ID!
+	"""
+	Issuer of the provider account.
+	"""
+	issuer: String!
+	"""
+	The provider's stable subject identifier for the account.
+	"""
+	subject: String!
+	"""
+	Username the provider reported at the last sign-in, or null when none was given.
+	"""
+	username: String
+	"""
+	Email address the provider reported at the last sign-in, or null when none was given.
+	"""
+	email: String
+	"""
+	Display name the provider reported at the last sign-in, or null when none was given.
+	"""
+	displayName: String
+	"""
+	UTC time when the account was linked.
+	"""
+	createdAt: DateTime!
+	"""
+	UTC time of the last sign-in through this account, or null when unused.
+	"""
+	lastLoginAt: DateTime
+}
+
+"""
+OpenID Connect single sign-on as the login page offers it.
+"""
+type OidcLoginOptionPayload {
+	"""
+	Provider name for the login button ("Sign in with <name>").
+	"""
+	displayName: String!
+}
+
+"""
+Saved OpenID Connect sign-in settings. The client secret is never returned.
+"""
+type OidcSettingsPayload {
+	"""
+	Whether single sign-on through the provider is turned on.
+	"""
+	enabled: Boolean!
+	"""
+	Provider name shown on the login button.
+	"""
+	displayName: String!
+	"""
+	Issuer URL whose discovery document Scryer reads.
+	"""
+	issuerUrl: String!
+	"""
+	Client ID registered with the provider.
+	"""
+	clientId: String!
+	"""
+	Whether a client secret is saved. The secret itself is never returned.
+	"""
+	clientSecretSet: Boolean!
+	"""
+	Scopes requested in addition to `openid`.
+	"""
+	scopes: [String!]!
+	"""
+	ID-token claim that lists the user's groups.
+	"""
+	groupsClaim: String!
+	"""
+	When not empty, only members of one of these groups may sign in.
+	"""
+	allowedGroups: [String!]!
+	"""
+	Members of one of these groups are administrators. Applied on every
+	sign-in to users Scryer created from a provider account.
+	"""
+	adminGroups: [String!]!
+	"""
+	Whether Scryer creates a user the first time an unknown provider account signs in.
+	"""
+	autoCreateUsers: Boolean!
+	"""
+	Callback URL to register with the provider; null while no public URL is set.
+	"""
+	redirectUri: String
 }
 
 """
@@ -27868,6 +28048,10 @@ type QueryRoot {
 	"""
 	externalAuthRuntimeSettings: ExternalAuthRuntimeSettingsPayload!
 	"""
+	Returns the saved OpenID Connect sign-in settings without the client secret. Needs Manage system settings.
+	"""
+	oidcSettings: OidcSettingsPayload!
+	"""
 	Lists media-server connections, optionally restricted to one provider.
 	"""
 	mediaServerConnections(
@@ -27919,6 +28103,10 @@ type QueryRoot {
 	Lists the authenticated actor's passkey summaries without credential material.
 	"""
 	myPasskeys: [PasskeySummaryPayload!]!
+	"""
+	Lists the OpenID Connect provider accounts linked to the authenticated actor.
+	"""
+	myOidcIdentities: [OidcIdentityPayload!]!
 	"""
 	Returns TOTP status and recovery-code count without exposing the shared secret or codes.
 	"""
@@ -33319,6 +33507,17 @@ type StartLocationOperationPayload {
 }
 
 """
+Where the browser goes to link an OpenID Connect provider account.
+"""
+type StartOidcLinkPayload {
+	"""
+	Path relative to the instance base path, such as
+	`/auth/oidc/start?link=...`. It is single-use and expires shortly.
+	"""
+	startPath: String!
+}
+
+"""
 Stereoscopic video encoding claimed by a release name.
 """
 enum StereoEncodingValue {
@@ -37834,6 +38033,52 @@ input UpdateOAuthClientRegistrationInput {
 	Whether the application is active. Disabling revokes its existing grants.
 	"""
 	enabled: Boolean!
+}
+
+"""
+A full replacement of the OpenID Connect sign-in settings.
+"""
+input UpdateOidcSettingsInput {
+	"""
+	Whether single sign-on through the provider is turned on.
+	"""
+	enabled: Boolean!
+	"""
+	Provider name shown on the login button.
+	"""
+	displayName: String!
+	"""
+	Issuer URL whose discovery document Scryer reads.
+	"""
+	issuerUrl: String!
+	"""
+	Client ID registered with the provider.
+	"""
+	clientId: String!
+	"""
+	Client secret. Omitted or null keeps the saved secret; an empty string clears it.
+	"""
+	clientSecret: String
+	"""
+	Scopes requested in addition to `openid`.
+	"""
+	scopes: [String!]!
+	"""
+	ID-token claim that lists the user's groups.
+	"""
+	groupsClaim: String!
+	"""
+	When not empty, only members of one of these groups may sign in.
+	"""
+	allowedGroups: [String!]!
+	"""
+	Members of one of these groups are administrators.
+	"""
+	adminGroups: [String!]!
+	"""
+	Whether Scryer creates a user the first time an unknown provider account signs in.
+	"""
+	autoCreateUsers: Boolean!
 }
 
 """

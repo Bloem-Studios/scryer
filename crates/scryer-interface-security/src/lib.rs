@@ -8,11 +8,12 @@ use scryer_application::{
 use scryer_domain::AppPermission;
 
 use scryer_interface_core::{
-    LoginAttemptPrincipal, LoginErrorClassification, actor_from_ctx, app_from_ctx,
-    auth_runtime_from_ctx, classify_login_error, default_persist_session_from_ctx,
-    login_attempt_limiter_from_ctx, login_verification_required_gql_error,
-    oauth_actor_session_from_ctx, persist_session_or_default, require_config_app_permission,
-    to_gql_error, to_login_gql_error_after_timing,
+    LoginAttemptPrincipal, LoginErrorClassification, account_security_actor_from_ctx,
+    actor_from_ctx, app_from_ctx, auth_runtime_from_ctx, classify_login_error,
+    default_persist_session_from_ctx, login_attempt_limiter_from_ctx,
+    login_verification_required_gql_error, oauth_actor_session_from_ctx,
+    persist_session_or_default, require_config_app_permission, to_gql_error,
+    to_login_gql_error_after_timing,
 };
 use scryer_interface_media::mappers::{from_linked_account, from_user_with_auth_factor_status};
 use scryer_interface_media::types::*;
@@ -544,6 +545,73 @@ impl UserMutations {
             .await
             .map_err(to_gql_error)?;
         Ok(UnlinkExternalAccountPayload { linked_account_id })
+    }
+
+    /// Starts linking an OpenID Connect provider account to the signed-in user.
+    /// The browser then opens `startPath` under the instance base path. Needs an
+    /// interactive session with a fresh account-security verification.
+    async fn start_oidc_link(&self, ctx: &Context<'_>) -> GqlResult<StartOidcLinkPayload> {
+        let app = app_from_ctx(ctx)?;
+        let actor = account_security_actor_from_ctx(ctx)?;
+        app.create_oidc_link_intent(&actor)
+            .await
+            .map(|start_path| StartOidcLinkPayload { start_path })
+            .map_err(to_gql_error)
+    }
+
+    /// Unlinks one of the signed-in user's OpenID Connect provider accounts.
+    /// Refuses to remove the user's last way to sign in. Needs an interactive
+    /// session with a fresh account-security verification.
+    async fn unlink_oidc_identity(
+        &self,
+        ctx: &Context<'_>,
+        #[graphql(desc = "ID of the linked provider account, from myOidcIdentities.")] id: ID,
+    ) -> GqlResult<bool> {
+        let app = app_from_ctx(ctx)?;
+        let actor = account_security_actor_from_ctx(ctx)?;
+        app.unlink_oidc_identity(&actor, id.as_str())
+            .await
+            .map_err(to_gql_error)?;
+        Ok(true)
+    }
+
+    /// Redeems a single-use OpenID Connect sign-in ticket and issues a session token.
+    async fn login_with_oidc(
+        &self,
+        ctx: &Context<'_>,
+        #[graphql(
+            desc = "Ticket from the sign-in callback and optional session-persistence preference."
+        )]
+        input: LoginWithOidcInput,
+    ) -> GqlResult<LoginPayload> {
+        let app = app_from_ctx(ctx)?;
+        let started_at = Instant::now();
+        let persist_session = persist_session_or_default(
+            input.persist_session,
+            default_persist_session_from_ctx(ctx),
+        );
+        let (user, auth_session_version) = match app.redeem_oidc_login_ticket(&input.ticket).await {
+            Ok(redeemed) => redeemed,
+            Err(err) => {
+                return Err(to_login_gql_error_after_timing(
+                    "oidc",
+                    LoginFailureTimingClass::FastMasked,
+                    started_at,
+                    err,
+                )
+                .await);
+            }
+        };
+        login_payload_from_user(
+            &app,
+            user,
+            None,
+            None,
+            persist_session,
+            Some(&auth_session_version),
+            false,
+        )
+        .await
     }
 
     /// Authenticates through Plex and issues a session token.

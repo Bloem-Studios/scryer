@@ -831,8 +831,12 @@ async fn graphql_introspection_schema_census_matches_contract_baseline() {
     // Switching a title's library numbering previews its moves through
     // `libraryNumberingSwitchPreview`: 210->211.
     assert!(query_field_names.contains(&"libraryNumberingSwitchPreview"));
+    // OpenID Connect sign-in adds the administrator's `oidcSettings` and the
+    // signed-in user's `myOidcIdentities`: 211->213.
+    assert!(query_field_names.contains(&"oidcSettings"));
+    assert!(query_field_names.contains(&"myOidcIdentities"));
     assert_eq!(
-        query_field_count, 211,
+        query_field_count, 213,
         "query fields: {query_field_names:?}"
     );
     // First-class proxies (WP4) add one mutation, resetProxyHostKey: SSH host
@@ -995,8 +999,22 @@ async fn graphql_introspection_schema_census_matches_contract_baseline() {
             "missing mutation {name}"
         );
     }
+    // OpenID Connect sign-in adds updateOidcSettings, testOidcDiscovery,
+    // loginWithOidc, startOidcLink and unlinkOidcIdentity: 310->315.
+    for name in [
+        "updateOidcSettings",
+        "testOidcDiscovery",
+        "loginWithOidc",
+        "startOidcLink",
+        "unlinkOidcIdentity",
+    ] {
+        assert!(
+            mutation_field_names.contains(&name),
+            "missing mutation {name}"
+        );
+    }
     assert_eq!(
-        mutation_field_count, 310,
+        mutation_field_count, 315,
         "mutation fields: {mutation_field_names:?}"
     );
     // Cross-library transfer (T082, FR-055/FR-056) surfaces destination-title
@@ -1688,9 +1706,24 @@ async fn graphql_introspection_schema_census_matches_contract_baseline() {
     ] {
         assert!(public_type_names.contains(&name), "missing type {name}");
     }
+    // OpenID Connect sign-in adds five payload OBJECTs (OidcLoginOptionPayload,
+    // OidcSettingsPayload, OidcDiscoveryPayload, OidcIdentityPayload,
+    // StartOidcLinkPayload) and two INPUT_OBJECTs (UpdateOidcSettingsInput,
+    // LoginWithOidcInput): public types 1098->1105.
+    for name in [
+        "OidcLoginOptionPayload",
+        "OidcSettingsPayload",
+        "OidcDiscoveryPayload",
+        "OidcIdentityPayload",
+        "StartOidcLinkPayload",
+        "UpdateOidcSettingsInput",
+        "LoginWithOidcInput",
+    ] {
+        assert!(public_type_names.contains(&name), "missing type {name}");
+    }
     assert_eq!(
         public_types.len(),
-        1098,
+        1105,
         "public types: {public_type_names:?}"
     );
     // Bad-media reports add MediaIssuePayload and
@@ -1710,16 +1743,17 @@ async fn graphql_introspection_schema_census_matches_contract_baseline() {
     }
     // Rule-picked seasons add RequestShapedNumberList: OBJECT 591->592.
     // The library numbering switch adds SwitchLibraryNumberingPayload:
-    // OBJECT 592->593.
-    assert_eq!(kind_count("OBJECT"), 593);
+    // OBJECT 592->593. OpenID Connect sign-in adds five payloads: 593->598.
+    assert_eq!(kind_count("OBJECT"), 598);
     // Library roots are no longer sent by path: UpdateLibraryPathsInput and
     // RootFolderInput are gone (-2). EpisodeSubtitleSearchInput arrived
     // without a census update (+1).
     // TrackedDownloadImportTrackingInput is the dismissal command's new input.
     assert!(public_type_names.contains(&"SetLibraryFullHashBackfillInput"));
     // Library numbering adds its switch, preview and pending-choice inputs:
-    // INPUT_OBJECT 260->263.
-    assert_eq!(kind_count("INPUT_OBJECT"), 263);
+    // INPUT_OBJECT 260->263. OpenID Connect sign-in adds its settings and
+    // ticket-login inputs: 263->265.
+    assert_eq!(kind_count("INPUT_OBJECT"), 265);
     // The search walk intensity setting adds AcquisitionWalkIntensityValue:
     // ENUM 208->209.
     // Bad-media reports add three report enums and the two report rule

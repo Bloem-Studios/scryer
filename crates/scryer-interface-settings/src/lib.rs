@@ -244,6 +244,7 @@ mod tests {
                     },
                 ],
             },
+            None,
             true,
         );
 
@@ -267,6 +268,36 @@ mod tests {
     }
 
     #[test]
+    fn external_auth_runtime_settings_offers_oidc_while_form_login_enabled() {
+        let settings = || scryer_application::ExternalAuthRuntimeSettings {
+            login_providers: Vec::new(),
+            linking_providers: Vec::new(),
+            connections: Vec::new(),
+        };
+        let option = || {
+            Some(scryer_application::OidcLoginOption {
+                display_name: "Authentik".to_string(),
+            })
+        };
+
+        let payload = from_external_auth_runtime_settings(settings(), option(), true);
+        assert_eq!(
+            payload.oidc.map(|oidc| oidc.display_name).as_deref(),
+            Some("Authentik")
+        );
+        assert!(
+            from_external_auth_runtime_settings(settings(), None, true)
+                .oidc
+                .is_none()
+        );
+        assert!(
+            from_external_auth_runtime_settings(settings(), option(), false)
+                .oidc
+                .is_none()
+        );
+    }
+
+    #[test]
     fn external_auth_runtime_settings_hides_login_when_form_login_disabled() {
         let payload = from_external_auth_runtime_settings(
             scryer_application::ExternalAuthRuntimeSettings {
@@ -281,10 +312,14 @@ mod tests {
                     emby_connect_enabled: false,
                 }],
             },
+            Some(scryer_application::OidcLoginOption {
+                display_name: "Authentik".to_string(),
+            }),
             false,
         );
 
         assert!(payload.login_providers.is_empty());
+        assert!(payload.oidc.is_none());
         assert!(matches!(
             payload.linking_providers.as_slice(),
             [ExternalAccountProviderValue::Plex]
@@ -795,9 +830,15 @@ pub(crate) fn catalog_view_update_from_input(
 
 fn from_external_auth_runtime_settings(
     settings: scryer_application::ExternalAuthRuntimeSettings,
+    oidc_login_option: Option<scryer_application::OidcLoginOption>,
     effective_form_login_enabled: bool,
 ) -> ExternalAuthRuntimeSettingsPayload {
     ExternalAuthRuntimeSettingsPayload {
+        oidc: oidc_login_option
+            .filter(|_| effective_form_login_enabled)
+            .map(|option| OidcLoginOptionPayload {
+                display_name: option.display_name,
+            }),
         login_providers: if effective_form_login_enabled {
             settings
                 .login_providers
@@ -824,6 +865,37 @@ fn from_external_auth_runtime_settings(
                 emby_connect_enabled: connection.emby_connect_enabled,
             })
             .collect(),
+    }
+}
+
+pub(crate) fn from_oidc_settings_view(
+    view: scryer_application::OidcSettingsView,
+) -> OidcSettingsPayload {
+    OidcSettingsPayload {
+        enabled: view.enabled,
+        display_name: view.display_name,
+        issuer_url: view.issuer_url,
+        client_id: view.client_id,
+        client_secret_set: view.client_secret_set,
+        scopes: view.scopes,
+        groups_claim: view.groups_claim,
+        allowed_groups: view.allowed_groups,
+        admin_groups: view.admin_groups,
+        auto_create_users: view.auto_create_users,
+        redirect_uri: view.redirect_uri,
+    }
+}
+
+fn from_oidc_identity(identity: scryer_application::UserOidcIdentity) -> OidcIdentityPayload {
+    OidcIdentityPayload {
+        id: identity.id.into(),
+        issuer: identity.issuer,
+        subject: identity.subject,
+        username: identity.username,
+        email: identity.email,
+        display_name: identity.display_name,
+        created_at: identity.created_at,
+        last_login_at: identity.last_login_at,
     }
 }
 
@@ -1141,11 +1213,32 @@ impl SettingsQueries {
         let effective_form_login_enabled = auth_runtime_from_ctx(ctx)
             .snapshot()
             .effective_form_login_enabled;
-        app.get_external_auth_runtime_settings()
+        let settings = app
+            .get_external_auth_runtime_settings()
             .await
-            .map(|settings| {
-                from_external_auth_runtime_settings(settings, effective_form_login_enabled)
-            })
+            .map_err(to_gql_error)?;
+        // Single sign-on is a form of sign-in, so it is offered only while
+        // form login is on; the settings are not read otherwise.
+        let oidc_login_option =
+            if effective_form_login_enabled && ctx.look_ahead().field("oidc").exists() {
+                app.oidc_login_option().await.map_err(to_gql_error)?
+            } else {
+                None
+            };
+        Ok(from_external_auth_runtime_settings(
+            settings,
+            oidc_login_option,
+            effective_form_login_enabled,
+        ))
+    }
+
+    /// Returns the saved OpenID Connect sign-in settings without the client secret. Needs Manage system settings.
+    async fn oidc_settings(&self, ctx: &Context<'_>) -> GqlResult<OidcSettingsPayload> {
+        let app = app_from_ctx(ctx)?;
+        let actor = actor_from_ctx(ctx)?;
+        app.get_oidc_settings(&actor)
+            .await
+            .map(from_oidc_settings_view)
             .map_err(to_gql_error)
     }
 
@@ -1283,6 +1376,16 @@ impl SettingsQueries {
         app.list_my_passkeys(&actor, auth_runtime.snapshot().effective_form_login_enabled)
             .await
             .map(|passkeys| passkeys.into_iter().map(from_passkey_summary).collect())
+            .map_err(to_gql_error)
+    }
+
+    /// Lists the OpenID Connect provider accounts linked to the authenticated actor.
+    async fn my_oidc_identities(&self, ctx: &Context<'_>) -> GqlResult<Vec<OidcIdentityPayload>> {
+        let app = app_from_ctx(ctx)?;
+        let actor = actor_from_ctx(ctx)?;
+        app.list_oidc_identities(&actor)
+            .await
+            .map(|identities| identities.into_iter().map(from_oidc_identity).collect())
             .map_err(to_gql_error)
     }
 

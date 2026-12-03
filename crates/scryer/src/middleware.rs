@@ -746,7 +746,7 @@ fn apply_authless_web_client_response_headers(response: &mut Response) {
         .insert(header::EXPIRES, http::HeaderValue::from_static("0"));
 }
 
-fn request_is_secure(headers: &HeaderMap) -> bool {
+pub(crate) fn request_is_secure(headers: &HeaderMap) -> bool {
     headers
         .get("x-forwarded-proto")
         .and_then(|value| value.to_str().ok())
@@ -4133,7 +4133,11 @@ fn classify_http_rate_limit(_method: &Method, path: &str) -> Option<HttpRateLimi
     if path == "/authless-client" {
         return Some(HttpRateLimitClass::AuthlessClient);
     }
-    if path == "/oauth/token" || path == "/oauth/authorize/decision" {
+    if path == "/oauth/token"
+        || path == "/oauth/authorize/decision"
+        || path == scryer_application::OIDC_START_PATH
+        || path == scryer_application::OIDC_CALLBACK_PATH
+    {
         return Some(HttpRateLimitClass::OAuth);
     }
     if path.starts_with("/backups/")
@@ -7577,6 +7581,18 @@ mod tests {
             Some(HttpRateLimitClass::OAuth)
         );
         assert!(skip_http_rate_limit(&Method::GET, "/oauth/authorize"));
+    }
+
+    #[test]
+    fn oidc_browser_routes_use_oauth_quota() {
+        for path in ["/auth/oidc/start", "/auth/oidc/callback"] {
+            assert_eq!(
+                classify_http_rate_limit(&Method::GET, path),
+                Some(HttpRateLimitClass::OAuth),
+                "{path}"
+            );
+        }
+        assert!(skip_http_rate_limit(&Method::GET, "/auth/oidc/elsewhere"));
     }
 
     #[test]
