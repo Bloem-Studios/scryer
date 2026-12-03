@@ -1,0 +1,171 @@
+# The fork's CI on git.bloem-studios.com (Forgejo Actions, Bloem's self-hosted
+# job VMs). Upstream's .github/workflows are not run: Forgejo ignores them once
+# this directory exists, and Actions is off on the GitHub copy.
+#
+# - web: the web interface's lint and tests.
+# - fork-tests: the Rust tests of the code this fork adds (single sign-on).
+#   The rest of the suite is upstream's and runs in upstream's CI.
+# - image: builds the server (profile rc: no link-time optimization, so a
+#   build takes minutes instead of an hour) and the container launcher,
+#   packs them into docker/fork.Dockerfile, starts the image and waits for
+#   /health/ready, and on main pushes it to Forgejo's private registry as
+#   git.bloem-studios.com/bloem-studios/scryer:main and :sha-<sha9>.
+name: build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+  NODE_VERSION: "25"
+  COSIGN_VERSION: v2.6.5
+  COSIGN_SHA256: c3b4f5410e608af03a5eb0aaac84a4313d8da131248e08ff1759ac70c79d1644
+  IMAGE: git.bloem-studios.com/bloem-studios/scryer
+
+jobs:
+  web:
+    runs-on: bloem-medium
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: apps/scryer-web
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm test
+
+  fork-tests:
+    runs-on: bloem-heavy
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install Rust (rust-toolchain.toml picks the version)
+        run: |
+          set -euo pipefail
+          curl -fsSL --proto '=https' --tlsv1.2 https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+          key: cargo-home-${{ hashFiles('Cargo.lock') }}
+          restore-keys: cargo-home-
+      - name: Install cargo-nextest
+        run: cargo install --locked cargo-nextest
+      - name: Built-in plugins (the test build embeds them)
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq b3sum zstd || { sudo apt-get install -y -qq zstd && cargo install --locked b3sum; }
+          curl -fsSL -o "$RUNNER_TEMP/cosign" "https://github.com/sigstore/cosign/releases/download/${COSIGN_VERSION}/cosign-linux-amd64"
+          echo "${COSIGN_SHA256}  $RUNNER_TEMP/cosign" | sha256sum -c -
+          install -m 0755 "$RUNNER_TEMP/cosign" "$HOME/.cargo/bin/cosign"
+          python3 scripts/materialize-builtins.py --repo-root "$PWD"
+      - name: Single sign-on tests
+        run: |
+          set -euo pipefail
+          cargo nextest run --locked --no-fail-fast \
+            -p scryer-application -p scryer-infrastructure-identity -p scryer \
+            -E 'test(oidc) | test(external_accounts) | test(error_reasons)'
+
+  image:
+    runs-on: bloem-heavy
+    timeout-minutes: 90
+    env:
+      AWS_LC_SYS_CMAKE_BUILDER: "0"
+      CARGO_PROFILE_RC_STRIP: "true"
+      SCRYER_SMG_GRAPHQL_URL: https://smg.scryer.media/graphql
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Install Rust (rust-toolchain.toml picks the version)
+        run: |
+          set -euo pipefail
+          curl -fsSL --proto '=https' --tlsv1.2 https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+          key: cargo-home-${{ hashFiles('Cargo.lock') }}
+          restore-keys: cargo-home-
+      - name: Fetch and verify the built-in plugins
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq b3sum zstd || { sudo apt-get install -y -qq zstd && cargo install --locked b3sum; }
+          curl -fsSL -o "$RUNNER_TEMP/cosign" "https://github.com/sigstore/cosign/releases/download/${COSIGN_VERSION}/cosign-linux-amd64"
+          echo "${COSIGN_SHA256}  $RUNNER_TEMP/cosign" | sha256sum -c -
+          install -m 0755 "$RUNNER_TEMP/cosign" "$HOME/.cargo/bin/cosign"
+          python3 scripts/materialize-builtins.py --repo-root "$PWD"
+      - name: Build the web interface
+        working-directory: apps/scryer-web
+        env:
+          SCRYER_GRAPHQL_URL: /graphql
+          SCRYER_METADATA_GATEWAY_GRAPHQL_URL: https://smg.scryer.media/graphql
+        run: |
+          set -euo pipefail
+          npm ci
+          npm run build
+          test -f dist/index.html
+      - name: Build the server and the launcher
+        run: |
+          set -euo pipefail
+          export SCRYER_EMBED_UI_DIR="$PWD/apps/scryer-web/dist"
+          cargo build --locked -p scryer --profile rc
+          cargo build --locked -p scryer-launcher --profile release-launcher
+          mkdir -p docker-ctx/amd64
+          install -m 0755 target/rc/scryer target/release-launcher/scryer-launcher docker-ctx/amd64/
+          docker-ctx/amd64/scryer --version
+      - name: Build the image
+        run: |
+          set -euo pipefail
+          docker build --file docker/fork.Dockerfile --build-arg TARGETARCH=amd64 \
+            --label org.opencontainers.image.revision="$GITHUB_SHA" \
+            --label org.opencontainers.image.source=https://github.com/RXWatcher/scryer \
+            --label org.opencontainers.image.licenses=GPL-3.0-only \
+            --label org.opencontainers.image.description="Scryer fork with OpenID Connect single sign-on" \
+            --tag "$IMAGE:sha-${GITHUB_SHA::9}" --tag "$IMAGE:main" docker-ctx
+      - name: Smoke test
+        run: |
+          set -euo pipefail
+          docker run --detach --name scryer-smoke --publish 127.0.0.1:18080:8080 "$IMAGE:sha-${GITHUB_SHA::9}"
+          for _ in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:18080/health/ready; then echo; break; fi
+            sleep 2
+          done
+          curl -fsS http://127.0.0.1:18080/health/ready
+          curl -fsS http://127.0.0.1:18080/login | grep -q '<div id="root"'
+      - name: Container log
+        if: always()
+        run: docker logs scryer-smoke 2>&1 | tail -100 || true
+      - name: Push to Forgejo's registry
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          FORGE_CI_USER: ${{ vars.FORGE_CI_USER }}
+          FORGE_CI_TOKEN: ${{ secrets.FORGE_CI_TOKEN }}
+        run: |
+          set -euo pipefail
+          export DOCKER_CONFIG="$RUNNER_TEMP/docker-config"
+          mkdir -p "$DOCKER_CONFIG"
+          printf '%s' "$FORGE_CI_TOKEN" | docker login git.bloem-studios.com --username "$FORGE_CI_USER" --password-stdin
+          docker push "$IMAGE:sha-${GITHUB_SHA::9}"
+          docker push "$IMAGE:main"
+          docker logout git.bloem-studios.com

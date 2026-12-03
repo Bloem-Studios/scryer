@@ -85,6 +85,7 @@ Scryer takes its settings from the environment. A minimal start:
 SCRYER_BIND=0.0.0.0:8080 \
 SCRYER_PUBLIC_URL=https://scryer.example.com \
 SCRYER_AUTH_ENABLED=true \
+SCRYER_DISABLE_SELF_UPGRADE=true \
   ./scryer --data-dir /var/lib/scryer
 ```
 
@@ -92,6 +93,9 @@ SCRYER_AUTH_ENABLED=true \
   holds `encryption.key`, which protects saved secrets such as the single
   sign-on client secret (macOS keeps that key in the Keychain). Back up the
   whole directory; without the key, saved secrets cannot be decrypted.
+- `SCRYER_DISABLE_SELF_UPGRADE=true` turns off Scryer's built-in updater.
+  It installs official Scryer releases, which would replace this fork and
+  then refuse to start on its database.
 - `SCRYER_PUBLIC_URL` is the address people use in the browser. Single
   sign-on needs it to build its redirect URI.
 - When Scryer listens on an address other than localhost, it asks for a
