@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" role="img" aria-label="Tessera">
+  <g>
+    <rect x="32.0" y="32.0" width="156.0" height="156.0" rx="28.0" fill="#14B8A6"/>
+    <rect x="212.0" y="32.0" width="156.0" height="156.0" rx="28.0" fill="#0EA5E9"/>
+    <rect x="224.0" y="224.0" width="146.6" height="146.6" rx="28.0" fill="#F59E0B"/>
+    <rect x="32.0" y="212.0" width="156.0" height="156.0" rx="28.0" fill="#F97316"/>
+  </g>
+  <text x="440" y="262" font-family="Lato, Inter, Roboto, Arial, sans-serif" font-weight="700" font-size="180" letter-spacing="12" fill="#E5E7EB">TESSERA</text>
+</svg>

@@ -10,6 +10,10 @@
 #   packs them into docker/fork.Dockerfile, starts the image and waits for
 #   /health/ready, and on main pushes it to Forgejo's private registry as
 #   git.bloem-studios.com/bloem-studios/scryer:main and :sha-<sha9>.
+#   Then it rebrands the checkout as Tessera (scripts/rebrand.py), rebuilds,
+#   tests that image the same way, and on main pushes it to
+#   ghcr.io/bloem-studios/tessera:main and :sha-<sha9> when the repository
+#   variable GHCR_USER and secret GHCR_TOKEN are set.
 name: build
 
 on:
@@ -27,6 +31,8 @@ env:
   COSIGN_VERSION: v2.6.5
   COSIGN_SHA256: c3b4f5410e608af03a5eb0aaac84a4313d8da131248e08ff1759ac70c79d1644
   IMAGE: git.bloem-studios.com/bloem-studios/scryer
+  PUBLIC_NAME: Tessera
+  PUBLIC_IMAGE: ghcr.io/bloem-studios/tessera
 
 jobs:
   web:
@@ -48,6 +54,9 @@ jobs:
   fork-tests:
     runs-on: bloem-heavy
     timeout-minutes: 60
+    env:
+      # 16 parallel debug rustc jobs ran the 48 GB job VM out of memory (run 236).
+      CARGO_BUILD_JOBS: "8"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install Rust (rust-toolchain.toml picks the version)
@@ -83,7 +92,7 @@ jobs:
 
   image:
     runs-on: bloem-heavy
-    timeout-minutes: 90
+    timeout-minutes: 150
     env:
       AWS_LC_SYS_CMAKE_BUILDER: "0"
       CARGO_PROFILE_RC_STRIP: "true"
@@ -169,3 +178,66 @@ jobs:
           docker push "$IMAGE:sha-${GITHUB_SHA::9}"
           docker push "$IMAGE:main"
           docker logout git.bloem-studios.com
+
+      # The public build: the same code under the name Tessera, because a
+      # distributed fork may not use Scryer's name or logo (TRADEMARK.md).
+      # scripts/rebrand.py rewrites this throwaway checkout only.
+      - name: Rebrand as Tessera
+        run: |
+          set -euo pipefail
+          python3 scripts/rebrand.py --name "$PUBLIC_NAME" --assets branding/tessera/public
+          cd apps/scryer-web
+          npm run typecheck
+          npm run check:i18n
+      - name: Build the Tessera web interface
+        working-directory: apps/scryer-web
+        env:
+          SCRYER_GRAPHQL_URL: /graphql
+          SCRYER_METADATA_GATEWAY_GRAPHQL_URL: https://smg.scryer.media/graphql
+        run: |
+          set -euo pipefail
+          rm -rf dist
+          npm run build
+          grep -q "<title>$PUBLIC_NAME</title>" dist/index.html
+      - name: Build the Tessera server
+        run: |
+          set -euo pipefail
+          export SCRYER_EMBED_UI_DIR="$PWD/apps/scryer-web/dist"
+          cargo build --locked -p scryer --profile rc
+          rm -rf docker-ctx && mkdir -p docker-ctx/amd64
+          install -m 0755 target/rc/scryer target/release-launcher/scryer-launcher docker-ctx/amd64/
+      - name: Build and test the Tessera image
+        run: |
+          set -euo pipefail
+          docker build --file docker/fork.Dockerfile --build-arg TARGETARCH=amd64 \
+            --label org.opencontainers.image.title="$PUBLIC_NAME" \
+            --label org.opencontainers.image.revision="$GITHUB_SHA" \
+            --label org.opencontainers.image.source=https://github.com/RXWatcher/scryer \
+            --label org.opencontainers.image.licenses=GPL-3.0-only \
+            --label org.opencontainers.image.description="$PUBLIC_NAME, a media manager based on Scryer, with OpenID Connect single sign-on. Not an official Scryer build." \
+            --tag "$PUBLIC_IMAGE:sha-${GITHUB_SHA::9}" --tag "$PUBLIC_IMAGE:main" docker-ctx
+          docker rm --force scryer-smoke >/dev/null 2>&1 || true
+          docker run --detach --name public-smoke --publish 127.0.0.1:18081:8080 "$PUBLIC_IMAGE:sha-${GITHUB_SHA::9}"
+          for _ in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:18081/health/ready; then echo; break; fi
+            sleep 2
+          done
+          curl -fsS http://127.0.0.1:18081/health/ready
+          curl -fsS http://127.0.0.1:18081/login | grep -q "<title>$PUBLIC_NAME</title>"
+      - name: Push the Tessera image to ghcr.io
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GHCR_USER: ${{ vars.GHCR_USER }}
+          GHCR_TOKEN: ${{ secrets.GHCR_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "$GHCR_TOKEN" ] || [ -z "$GHCR_USER" ]; then
+            echo "GHCR_USER or GHCR_TOKEN is not set; not publishing the public image"
+            exit 0
+          fi
+          export DOCKER_CONFIG="$RUNNER_TEMP/docker-config-ghcr"
+          mkdir -p "$DOCKER_CONFIG"
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username "$GHCR_USER" --password-stdin
+          docker push "$PUBLIC_IMAGE:sha-${GITHUB_SHA::9}"
+          docker push "$PUBLIC_IMAGE:main"
+          docker logout ghcr.io
