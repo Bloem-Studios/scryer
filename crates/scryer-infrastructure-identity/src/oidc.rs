@@ -837,6 +837,59 @@ mod tests {
         }
     }
 
+    /// Authentik signs ID tokens with RS256 by default.
+    fn rs256_key(kid: &str) -> SigningKey {
+        use aws_lc_rs::encoding::{AsDer, Pkcs8V1Der};
+        use aws_lc_rs::signature::KeyPair as _;
+        use base64::Engine as _;
+        let pair = aws_lc_rs::rsa::KeyPair::generate(aws_lc_rs::rsa::KeySize::Rsa2048)
+            .expect("generate RSA key");
+        let pkcs8: Pkcs8V1Der<'static> = pair.as_der().expect("PKCS#8 DER");
+        let key = EncodingKey::from_rsa_der(pkcs1_from_pkcs8(pkcs8.as_ref()));
+        let public = aws_lc_rs::rsa::PublicKeyComponents::<Vec<u8>>::from(pair.public_key());
+        let b64 = base64::engine::general_purpose::URL_SAFE_NO_PAD;
+        let jwk: Jwk = serde_json::from_value(json!({
+            "kty": "RSA",
+            "kid": kid,
+            "use": "sig",
+            "alg": "RS256",
+            "n": b64.encode(&public.n),
+            "e": b64.encode(&public.e),
+        }))
+        .expect("RSA JWK");
+        SigningKey {
+            kid: kid.to_string(),
+            key,
+            jwk,
+        }
+    }
+
+    /// The `RSAPrivateKey` (PKCS#1) inside a PKCS#8 `PrivateKeyInfo`, which is
+    /// what jsonwebtoken's RSA signer reads.
+    fn pkcs1_from_pkcs8(der: &[u8]) -> &[u8] {
+        fn tlv(input: &[u8]) -> (u8, &[u8], &[u8]) {
+            let tag = input[0];
+            let (len, header) = match input[1] {
+                short if short < 0x80 => (short as usize, 2),
+                long => {
+                    let count = (long & 0x7f) as usize;
+                    let len = input[2..2 + count]
+                        .iter()
+                        .fold(0usize, |acc, byte| (acc << 8) | *byte as usize);
+                    (len, 2 + count)
+                }
+            };
+            (tag, &input[header..header + len], &input[header + len..])
+        }
+        let (tag, info, _) = tlv(der);
+        assert_eq!(tag, 0x30, "PrivateKeyInfo is a SEQUENCE");
+        let (_, _, rest) = tlv(info); // version
+        let (_, _, rest) = tlv(rest); // algorithm
+        let (tag, private_key, _) = tlv(rest);
+        assert_eq!(tag, 0x04, "privateKey is an OCTET STRING");
+        private_key
+    }
+
     fn jwks_body(keys: &[&SigningKey]) -> Value {
         json!({ "keys": keys.iter().map(|k| k.jwk.clone()).collect::<Vec<_>>() })
     }
@@ -949,6 +1002,26 @@ mod tests {
 
     fn requests_to(requests: &[Request], wanted: &str) -> usize {
         requests.iter().filter(|r| r.url.path() == wanted).count()
+    }
+
+    #[tokio::test]
+    async fn oidc_exchange_accepts_rs256_id_tokens() {
+        let server = MockServer::start().await;
+        let key = rs256_key("rsa-1");
+        mount_discovery(&server).await;
+        mount_jwks(&server, &[&key]).await;
+        let mut header = Header::new(Algorithm::RS256);
+        header.kid = Some(key.kid.clone());
+        let token = jsonwebtoken::encode(&header, &base_claims(&server), &key.key)
+            .expect("sign RS256 ID token");
+        mount_token(&server, &token).await;
+
+        let claims = HttpOidcClient::new()
+            .exchange_code(exchange(&server))
+            .await
+            .expect("RS256 token accepted");
+        assert_eq!(claims.subject, "subject-1");
+        assert_eq!(claims.groups, vec!["scryer-admins", "media"]);
     }
 
     #[tokio::test]
