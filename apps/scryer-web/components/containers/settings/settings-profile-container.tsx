@@ -1829,6 +1829,7 @@ export function SettingsProfileContainer({ userId, username }: Props) {
         <ProfileOidcIdentities
           key={userId}
           loginOption={externalAuthSettings.oidc}
+          onReauthenticationRequired={requestSecurityReauthentication}
         />
       ) : null}
       {userId ? <ProfileListAccounts key={userId} /> : null}

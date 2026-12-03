@@ -97,8 +97,14 @@ export function useOidcLinkResult() {
 /** Settings → Profile: the single sign-on accounts linked to the signed-in user. */
 export function ProfileOidcIdentities({
   loginOption,
+  onReauthenticationRequired,
 }: {
   loginOption: OidcLoginOption;
+  /**
+   * Opens the account-security verification dialog when the server asks for
+   * a fresh verification; returns whether it did. The user then retries.
+   */
+  onReauthenticationRequired?: (error: unknown) => boolean;
 }) {
   const client = useClient();
   const t = useTranslate();
@@ -173,12 +179,16 @@ export function ProfileOidcIdentities({
       if (!url) throw new Error(t("profile.oidcLinkFailed"));
       window.location.assign(url);
     } catch (error) {
+      if (onReauthenticationRequired?.(error)) {
+        setLinking(false);
+        return;
+      }
       setActionError(
         userFacingGraphQlErrorMessage(error, t("profile.oidcLinkFailed"), t),
       );
       setLinking(false);
     }
-  }, [client, t]);
+  }, [client, onReauthenticationRequired, t]);
 
   const handleUnlink = useCallback(async () => {
     if (!unlinkTarget) return;
@@ -199,6 +209,7 @@ export function ProfileOidcIdentities({
       );
       toast.success(t("profile.oidcUnlinked"));
     } catch (error) {
+      if (onReauthenticationRequired?.(error)) return;
       setActionError(
         userFacingGraphQlErrorMessage(error, t("profile.oidcUnlinkFailed"), t),
       );
@@ -206,7 +217,7 @@ export function ProfileOidcIdentities({
       setUnlinking(false);
       setUnlinkTarget(null);
     }
-  }, [client, t, unlinkTarget]);
+  }, [client, onReauthenticationRequired, t, unlinkTarget]);
 
   return (
     <div className="pt-4 text-sm text-[var(--scry-body)]">
