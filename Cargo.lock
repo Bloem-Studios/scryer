@@ -5995,6 +5995,7 @@ name = "scryer-infrastructure-identity"
 version = "0.23.3"
 dependencies = [
  "async-trait",
+ "aws-lc-rs",
  "chrono",
  "futures-util",
  "jsonwebtoken",

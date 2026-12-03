@@ -27,4 +27,5 @@ url = "2"
 
 
 [dev-dependencies]
+aws-lc-rs = { workspace = true }
 wiremock = { workspace = true }
